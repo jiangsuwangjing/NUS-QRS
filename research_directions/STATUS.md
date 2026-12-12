@@ -12,7 +12,7 @@
 | Candidates screened | 56 / 56 (Phase 3) + 16 sharpened re-screens (Phase 3b) = 72 files in `02_screening/` |
 | Killed | 7 TAKEN · 24 INCREMENTAL not carried · 3 sharpened stayed INCREMENTAL · 3 NOVEL-but-dropped (feasibility/borderline) — all in `02_screening/rejected.md` |
 | Survivors for Phase 4 | **19** (table below) |
-| Deep dives done | 4 / 19 complete (01, 02, 04, 05); 03 and 06 partial (proposal.md + novelty_check for 06 only) |
+| Deep dives done | 5 / 19 complete (01, 02, 04, 05, 07); 03 and 06 partial (being completed); 08–10 running |
 | Reviews done | 0 |
 | Final directions | 0 / 10 |
 
@@ -62,6 +62,7 @@ ideas were taken in 2026). LLM-agent-type: 16, 17, 18 (and 14) → choose ≤2 i
 7. Phase 7: verification per `phase7_verify.md`; write README.md (ranked table, one paragraph each, recommended order).
 
 ## Tooling notes
+- Run 2: arXiv API often returns 429; subagents then verify ids from the fetched arxiv.org/abs page (allowed by the citation rule). Stooq blocks scripted download (JS check); use Yahoo.
 - Cloud session (2026-12-12): alex approved allowlisting export.arxiv.org, arxiv.org, api.openalex.org,
   api.semanticscholar.org, api.crossref.org, doi.org. Semantic Scholar without a key returns 429 most of the time.
 - Data hosts (sec.gov, Hugging Face, GitHub raw, Binance/Tardis, Ken French, FRED) were blocked in the cloud sandbox, so
