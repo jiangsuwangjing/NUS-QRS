@@ -1,0 +1,45 @@
+# regime-conditional-conformal — Novelty screening
+
+**Idea:** Online conformal risk forecasts (VaR / intervals) whose coverage holds *conditionally on learned latent stress regimes* (e.g., HMM or statistical-jump-model posteriors), using multivalid / group-conditional conformal ideas that still work when there are only a few stress episodes. Clarification: the target failure is that marginal (time-averaged) coverage is on target while coverage in high-stress states is far below it (e.g., 0.76 vs 0.90 on high-VIX dates in Han & Lin).
+
+## Search log
+| # | source | query | hits | relevant hits |
+|---|---|---|---|---|
+| 1 | arXiv API (sort=submittedDate) | `all:conformal AND (regime OR regime-switching OR "hidden Markov" OR "market states" OR stress) AND (value-at-risk OR VaR OR volatility OR financ* OR returns)` | 40 (top 25) | 4 (Han & Lin 2611.04223; Oancea 2608.17079; Schmitt 2602.03903; proxy-reliance VaR recalibration 2603.22569, withdrawn by its author) |
+| 2 | arXiv API | `(multivalid OR group-conditional OR "conditional coverage" OR "conditional guarantees") AND conformal AND (online OR "time series" OR sequential OR adversarial)` | 24 | 3 (multivalid conformal 2206.01067; online multivalid learning 2101.01739; parameter-free group-conditional OCP 2606.00419) |
+| 3 | arXiv API (sort=submittedDate) | `conformal AND ("latent groups" OR "latent regimes" OR "learned groups" OR "unknown groups" OR mixture) AND ("conditional coverage" OR "group coverage")` | 3 | 1 (posterior conformal prediction 2409.19712, method only) |
+| 4 | OpenAlex (from 2025-06-01) | regime-conditional coverage conformal prediction financial stress hidden Markov regimes value-at-risk | 143 (top 15) | 5 (conformal VaR regime-representation SSRN 2026; joint VaR–ES conformal under regime drift, Mathematics 2026; regime-aware conformal transformer, JMFRM 2026; ACI VaR in stress windows, Zenodo 2026; Taming the Tail SSRN 2026) |
+| 5 | WebSearch (Google-style) | "Regime Representation and Base Forecaster Selection in Conformal VaR" Dai SSRN | 10 | 2 (2602.03903; 2603.22569) |
+| 6 | WebSearch-SSRN-style | "Taming the Tail" "Regime-Adaptive Conformal Calibration" VaR ES | 10 | 2 (2602.03903; TCP 2507.05470) |
+| 7 | arXiv API (sharper version) | `conformal AND ("soft groups" OR "fuzzy groups" OR "overlapping groups" OR "learned groups" OR "data-driven groups" OR "group membership") AND (online OR "time series" OR sequential)` | 0 | 0 |
+| 8 | OpenAlex (from 2025-06-01, sharper version) | online conformal prediction coverage conditional on hidden Markov regime posterior probabilities weighted guarantee | 119 (top 10) | 0 |
+| 9 | arXiv API (sharper version) | `conformal AND (cross-country OR countries OR "international markets" OR "emerging markets") AND (VaR OR crisis OR stress OR "tail risk")` | 2 | 0 |
+| 10 | OpenAlex (from 2024-06-01, sharper version) | conformal value-at-risk coverage during crisis episodes across many national stock markets pooling | 183 (top 10) | 0 |
+
+## Citation traversal
+- **Aggregate Calibration Can Mask Stress-State Undercoverage (2611.04223)** — backward refs (38): ACI, AgACI, conformal PID, strongly adaptive OCP, localized and locally weighted conformal (JRSSB 2024), Barber et al. "beyond exchangeability", ResCP (ICLR 2026), Hopfield conformal. No multivalid or group-conditional method is used. Forward cites: none yet.
+- **Taming Tail Risk in Financial Markets: Conformal Calibration for Nonstationary Portfolio VaR (2602.03903)** — forward cites (5): Han & Lin; conformal risk sharing (UAI 2026); a cross-sectional ranker detectability bound (SSRN 2026); *Conformal Prediction Intervals with Tail-Specific Guarantees* (2606.18199, with a financial application); *Geometric Stress Coordinates are not Universal Tail Predictors: Soft Distributional Routing across Equity Markets* (SSRN 2026; title only, abstract not available). The last is the closest new find on "soft regime routing" and should be read in Phase 4.
+
+## Closest prior work
+1. [Aggregate Calibration Can Mask Stress-State Undercoverage: Bounded-Memory Forecast Intervals under Recurrent Financial Stress](https://arxiv.org/abs/2611.04223) (arXiv preprint, 2026) — documents stress-state undercoverage of online conformal (0.76–0.78 on high-VIX dates vs 0.90 overall) and studies bounded-memory calibration. — Diagnoses the problem with a fixed observable state (VIX); no learned regimes and no regime-conditional guarantee.
+2. [Taming Tail Risk in Financial Markets: Conformal Calibration for Nonstationary Portfolio VaR](https://arxiv.org/abs/2602.03903) (arXiv preprint, 2026) — regime-weighted conformal (RWC) VaR with a hand-designed regime map; calls learned/HMM regimes "a natural extension". — Fixed regime map; weighted-marginal, not regime-conditional, guarantees.
+3. [Dynamic Regime-Aware Conformal Calibration for Reliable Economic Forecast Intervals under Multiple Distribution Shifts](https://arxiv.org/abs/2608.17079) (arXiv preprint, 2026) — combines reweighting for several shift sources, including moves between latent regimes. — Macro forecasting intervals; approximate weighted coverage, not per-regime validity.
+4. [Finite-Sample Conformal Risk Bounds for Joint Value-at-Risk and Expected-Shortfall Forecasting Under Non-Exchangeable Financial Time Series](https://doi.org/10.3390/math14152847) (Mathematics, 2026) — conformal risk control for VaR/ES with regimes built causally from FRED-MD vintages and a β-mixing regime-drift bound; gains "concentrate in turbulent regimes". — Marginal risk control with a drift penalty; no coverage guarantee conditional on each regime.
+5. [Parameter-Free and Group Conditional Online Conformal Prediction](https://arxiv.org/abs/2606.00419) (arXiv preprint, 2026) and [Practical Adversarial Multivalid Conformal Prediction](https://arxiv.org/abs/2206.01067) (arXiv preprint, 2022) — online coverage guarantees for each of several (fixed, observable) groups. — These are the generic tools the idea would plug learned regimes into; they assume given groups and long-run averages within each group, which is vacuous with ~13 stress episodes.
+Also crowding the space: [Regime Representation and Base Forecaster Selection in Conformal VaR](https://doi.org/10.2139/ssrn.6941278) (SSRN, 2026) and [Taming the Tail: Regime-Adaptive Conformal Calibration of VaR and ES](https://doi.org/10.2139/ssrn.7738181) (SSRN, 2026). Titles/authors were verified, abstracts were unavailable, and both must be read in Phase 4.
+
+## Delta statement
+None of these gives a coverage guarantee *conditional on learned (soft, posterior-weighted) stress regimes* that is meaningful when stress episodes are few. The open technical point is the few-episode regime: within-group long-run guarantees (group-conditional OCP, multivalid) need many visits to each group.
+
+## Verdict: INCREMENTAL
+The finance-conformal-regime space is crowded in 2026: at least six papers (two arXiv, three SSRN/MDPI-type, one Zenodo) do regime-weighted or regime-adaptive conformal VaR/ES. Group-conditional online conformal already exists, so "plug HMM posteriors into multivalid conformal" would be seen as a straightforward combination. Novelty is medium-low as stated. **Sharper version (could become NOVEL):** *episode-level stress coverage via cross-market pooling*: use the ~90 national equity markets, whose stress episodes are largely asynchronous, as a panel; learn soft stress-regime posteriors per market; give a group-conditional online guarantee whose error scales with the *effective number of stress episodes pooled across markets*; and prove a matching lower bound showing why single-market methods cannot certify stress coverage with ~13 episodes. Extra queries 7–10 found no soft/learned-group online conformal method and no cross-market pooling of stress episodes.
+
+## Feasibility
+- **Data:** daily national market returns from the Jensen–Kelly–Pedersen global factor data (access via [Theis Jensen's data page](https://sites.google.com/view/theis-ingerslev-jensen/data) / [tidyfinance `download_data_jkp`](https://rdrr.io/cran/tidyfinance/man/download_data_jkp.html)); US industry/size portfolios from the [French data library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html); VIX as a stress proxy. No [WRDS].
+- **Compute:** HAR/GARCH/quantile-GBM base models plus HMM / jump models on CPU; one consumer GPU is optional (only for a TSFM base model).
+- **Effort:** about 5 person-months (theory for soft groups and the lower bound is the main cost; empirics are light).
+- **Skills gap:** online learning / multivalid conformal theory and HMM/jump-model regime inference are both new to the researcher; the CFA/bank-risk background helps with the Basel traffic-light evaluation.
+- **Feasibility score: 3/5** (4/5 for an empirical-only version, which would be weak for A/A*).
+
+## Venue fit
+Sharper version: NeurIPS/ICML (group-conditional online conformal with learned soft groups plus a lower bound), or KDD (Research track) with a heavier empirical/regulatory angle. ICAIF for an empirical version. ECML-PKDD is plausible for a method + application paper.

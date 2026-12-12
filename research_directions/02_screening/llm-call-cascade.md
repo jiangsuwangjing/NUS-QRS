@@ -1,0 +1,51 @@
+# llm-call-cascade — Novelty screening
+
+**Idea:** Value-of-computation controller that decides when a trading loop escalates from a cheap model to an expensive LLM, with a regret bound on cost-adjusted PnL. `[LLM-agent]` (gap GM-E5)
+*Clarification:* at each decision (ticker-day or event), a cheap stage (classical signal, FinBERT or a 1–3B model) proposes a position. The controller escalates to an expensive LLM or a full multi-agent debate only when the expected PnL value of the extra call exceeds its token and latency cost, where that value is roughly uncertainty × size of the proposed position change. The controller is learned online with a regret guarantee and evaluated on a net-Sharpe-versus-dollars Pareto frontier.
+
+## Search log
+| # | source | query | hits | relevant hits |
+|---|---|---|---|---|
+| 1 | arXiv API, sort=submittedDate | `(cascade OR routing OR router OR escalat* OR "model selection") AND (LLM OR "language model") AND (trading OR portfolio OR stock OR "financial decision")` | 532 | 3 (2612.13402; 2612.12473 FactorRoute, generic; 2612.07500 cost-aware routing types, generic) |
+| 2 | arXiv API | `("value of computation" OR metareasoning OR "rational metareasoning" OR "when to think" OR "when to call") AND (LLM OR agent)` | 84 | 2, generic (2410.05563 Rational Metareasoning for LLMs; 2505.13379 Thinkless) |
+| 3 | arXiv API, sort=submittedDate | `("selective invocation" OR gating OR trigger OR "event-driven") AND LLM AND (trading OR portfolio) AND (cost OR API)` | 80 | 2 (2612.13402; 2610.07335 SAG gated critique) |
+| 4 | OpenAlex, from 2025-06-01 | `cost-aware LLM invocation trading agent when to call large model cheap model escalation` | 519 | 2, generic (xRouter 2510.08439; 2610.23239 response-informed value estimation for routing) |
+| 5 | arXiv API, sort=submittedDate | `(bandit OR regret) AND (LLM OR "language model") AND (trading OR portfolio OR stock) AND (cost OR query OR budget)` | 31 | 2, generic (2604.05859 "When do we need LLMs?" for language-driven bandits; 2604.00136 ParetoBandit) |
+| 6 | WebSearch (Google-style) | `LLM trading agent "when to call" OR "escalate" OR "cascade" cheap model expensive model cost-adjusted returns arXiv 2026` | 10 | 5 (2605.06350; 2608.27911 TACIT-Switch; 2606.07392; 2607.10286 TradeLens; 2607.19794 TriAgent) |
+| 7 | WebSearch-SSRN | `site:papers.ssrn.com LLM inference cost trading strategy selective LLM calls cost-aware news trading` | 10 | 2 (2609.30705 Price of Thought; 2611.18934) |
+| 8 | WebSearch-SSRN (title lookup) | `"Agents, Not Algorithms: The Tradeoffs of Decision-Time Reasoning in AI Trading"` | 10 | 2 (SSRN 6713620; 2609.30705) |
+| 9 | arXiv API, sort=submittedDate (sharper version) | `(abs:cascade OR abs:escalation OR abs:deferral OR abs:"model routing") AND (abs:trading OR abs:"financial decision" OR abs:portfolio OR abs:stock)` | 604 | 1 (2612.13402); 2612.07094 SLM–LLM step-level risk-aware collaboration is generic |
+| 10 | arXiv API, sort=submittedDate (sharper version, too broad) | `(cascade OR escalation OR routing OR deferral) AND ("delayed feedback" OR "delayed reward" OR position OR stake OR PnL OR profit)` | 4122 | 0 |
+
+Sources used: arXiv API, OpenAlex, WebSearch (general), WebSearch-SSRN. Recent-only queries: #1, #3, #5, #9, #10 (sorted by submission date) and #4 (from 2025-06-01). One WebFetch, on the SSRN abstract page of 6713620.
+
+## Citation traversal
+- **The Price of Thought (arXiv 2609.30705).** Forward citations: 0. Backward references (46) surfaced two SSRN papers on reasoning in trading: Cheng et al., "Agents, Not Algorithms" (SSRN 6713620), and Sitjar, "Reasoning Into Confidence: A Controlled Single-Trader Ablation of In-Decision Chain-of-Thought" (SSRN 6946379, verified via Crossref). They also include "Adaptive Model and Strategy Routing for Cost-Efficient LLM Services" (WWW 2026). None is an adaptive escalation controller in a trading loop. Nothing closer.
+- **What Do Extra LLM Calls Buy? (arXiv 2612.13402).** Forward citations: 0 (paper is from Dec 2026). Backward references (9, as indexed): FrugalGPT. Nothing closer.
+
+## Closest prior work
+1. [The Price of Thought: Does Test-Time Reasoning Pay in LLM Trading?](https://arxiv.org/abs/2609.30705) (arXiv preprint, Sep 2026; Chen, Wang). A controlled study of reasoning-effort levels (DeepSeek, GPT, Gemini) over a year of US equities with more than 800k predictions. Extra reasoning does not reliably raise net portfolio returns, and the effect is non-monotonic and unstable. *Differs:* it compares static effort levels with no per-decision, state-dependent escalation policy and no cost-aware controller.
+2. [What Do Extra LLM Calls Buy? A Break-Even Analysis of Voting, Discussion, and Cascades in Financial Numerical QA](https://arxiv.org/abs/2612.13402) (arXiv preprint, Dec 2026; Zhu et al.). Prices voting, discussion and agreement-gated cascades in dollars on FinQA and TAT-QA. Capped cascades fail non-inferiority, and break-even gains fall below the minimum detectable effect. *Differs:* QA accuracy, not sequential trading PnL; frozen thresholds; no regret analysis.
+3. [Online Pandora's Box for Contextual LLM Cascading](https://arxiv.org/abs/2606.07392) (arXiv preprint, Jun 2026; Belloni, Chen, Wei). An online contextual cascade with output-mediated feedback that achieves Õ(√T) regret. *Differs:* generic. The reward is observed each period, with no position-dependent stakes, no delayed or heavy-tailed PnL and no finance evaluation. **This is the theory a trading version would build on, which lowers the theoretical novelty.**
+4. [Selective Critique for Cost-Aware LLM Agents in Long-Horizon Decision Making](https://arxiv.org/abs/2610.07335) (NeurIPS 2026; Park, Im, Kwon). A training-free gate that approximates the value of information of an expensive critique, using entropy and top-2 margin. *Differs:* ALFWorld-style tasks, no dollar PnL, a heuristic gate without a regret bound.
+5. Cheng, Granger, Shi, Strela, "Agents, Not Algorithms: The Tradeoffs of Decision-Time Reasoning in AI Trading" (SSRN 2026, [DOI 10.2139/ssrn.6713620](https://doi.org/10.2139/ssrn.6713620); the live SSRN page now shows the title "The Tradeoffs of Decision-Time Reasoning in LLM Trading Agents" and adds Gopalakrishna as an author). In a real-time simulator it measures a "reasoning dividend" against a "deliberation tax" (latency) and finds that offloading calculation out of the loop helps. *Differs:* descriptive; no escalation policy.
+- Also relevant: AgenticAITA ([2605.12532](https://arxiv.org/abs/2605.12532)) gates LLM inference on a z-score trigger (5-day proof of concept). [Inside the Trading Loop](https://arxiv.org/abs/2611.11657) compares "selective invocation" designs descriptively. [Is Escalation Worth It? On the Depth of LLM Cascades](https://arxiv.org/abs/2605.06350) gives first-order optimality conditions for generic cascades. [TACIT-Switch](https://arxiv.org/abs/2608.27911) handles cost-aware cheap-to-strong handoff for agents. [TradeLens](https://arxiv.org/abs/2607.10286) diagnoses whether agents pay for their own intelligence.
+
+## Delta statement
+No paper learns *when* to escalate inside a trading loop with a stake-aware value-of-computation rule (expected PnL gain from the expensive call, roughly uncertainty × position change, against token and latency cost). No paper analyses such a rule's regret on cost-adjusted PnL under delayed, noisy rewards or reports the resulting net-Sharpe-versus-dollars frontier.
+
+## Verdict: INCREMENTAL
+Generic cascades with regret bounds (Online Pandora's Box), decision-theoretic escalation depth (2605.06350) and VoI-gated critique (SAG, NeurIPS 2026) already exist. In finance, three findings are in place: static reasoning effort does not pay (Price of Thought), cascades fail for financial QA (2612.13402), and z-score gating was a proof of concept (AgenticAITA). The trading-loop controller itself is open, but a reviewer will see "known cascade theory applied to trading". Novelty is **medium**. A substantive risk follows from Price of Thought: if expensive calls add ~0 net value, the optimal controller is "never escalate". That is a publishable negative result, but a less exciting one.
+> *Sharper version (could be NOVEL):* "Stake-weighted escalation under delayed feedback: a contextual-bandit cascade whose index is cheap-stage disagreement × |proposed position change| × event materiality against dollar cost, with regret proven against a surrogate (next-day abnormal-return sign) that arrives before full PnL. Evaluate on 8-K and earnings events, where expensive LLMs plausibly add value, and on quiet days, where they should not, and show the controller recovers most of the always-escalate return at a fraction of the cost."
+Sharper-version queries #9 and #10 found no stake-weighted or delayed-feedback cascade for trading.
+
+## Feasibility
+- **Data (public):** daily prices from Stooq or yfinance. Event timing from SEC EDGAR 8-K filings (Item 2.02 earnings, free full-text and API). News: [FNSPID](https://arxiv.org/abs/2402.06698) (to 2023; pair it with point-in-time models such as [2502.21206](https://arxiv.org/abs/2502.21206) for leakage control) or a post-cutoff window via GDELT. *Caveat:* sec.gov and HuggingFace were not reachable from this sandbox, so availability was confirmed only through the literature.
+- **Compute:** cheap stage is FinBERT or a 1.5–3B model. Expensive stage is a quantized 8–14B local model on one consumer GPU, or a capped API budget (a few hundred dollars) if a frontier model is needed for a meaningful quality gap. The controller itself is light.
+- **Effort:** 5–6 person-months: theory (regret proof) about 2, experiments about 3, writing about 1.
+- **Skills gap:** **significant.** Bandit and regret proofs (delayed feedback, Pandora's-box indices) are well beyond basic RL. Mitigation: drop or soften the bound to a known-result corollary, emphasise the empirical Pareto frontier, or find a theory co-author.
+- **[WRDS]:** not needed.
+- **Feasibility score: 3/5**
+
+## Venue fit
+KDD Applied Data Science or CIKM applied track (cost-aware deployment, Pareto frontiers) and ICAIF (direct audience; TradeLens and Price of Thought show demand). With a solid regret result, a NeurIPS or ICML submission is conceivable, but unrealistic solo in 6–9 months.
