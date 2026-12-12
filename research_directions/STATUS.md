@@ -5,14 +5,14 @@
 | Field | Value |
 |---|---|
 | Current phase | **Phase 4 — Deep dives (wave 1 running: 01–06).** Phases 0–3b complete. |
-| Last updated | 2026-12-12 ~12:30 UTC (local session on alex's Mac) |
+| Last updated | 2026-12-12 ~13:20 UTC (local session on alex's Mac, run 2) |
 | Branch | `claude/project-thread-htaumy` (pushed) |
 | Areas done (Phase 1) | 12 / 12 + `00_landscape/gaps_master.md` |
 | Candidates generated | 56 (+5 rejected on sight) — `01_candidates/candidates.md` |
 | Candidates screened | 56 / 56 (Phase 3) + 16 sharpened re-screens (Phase 3b) = 72 files in `02_screening/` |
 | Killed | 7 TAKEN · 24 INCREMENTAL not carried · 3 sharpened stayed INCREMENTAL · 3 NOVEL-but-dropped (feasibility/borderline) — all in `02_screening/rejected.md` |
 | Survivors for Phase 4 | **19** (table below) |
-| Deep dives done | 0 / 19 |
+| Deep dives done | 4 / 19 complete (01, 02, 04, 05); 03 and 06 partial (proposal.md + novelty_check for 06 only) |
 | Reviews done | 0 |
 | Final directions | 0 / 10 |
 
@@ -81,4 +81,5 @@ ideas were taken in 2026). LLM-agent-type: 16, 17, 18 (and 14) → choose ≤2 i
 - [ ] Phase 7: verification + README
 
 ## Next actions
+0. Run 2 (13:20Z): finishing 03 & 06 missing files, then 07–19; commit + push after EVERY finished direction.
 1. Wave 1 (01–06) launched locally 2026-12-12 ~12:28 UTC with `tools/prompts/phase4_local_addendum.md` as extra brief header. Next: wave 2 (07–12), wave 3 (13–19).
