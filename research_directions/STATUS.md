@@ -12,7 +12,7 @@
 | Candidates screened | 56 / 56 (Phase 3) + 16 sharpened re-screens (Phase 3b) = 72 files in `02_screening/` |
 | Killed | 7 TAKEN · 24 INCREMENTAL not carried · 3 sharpened stayed INCREMENTAL · 3 NOVEL-but-dropped (feasibility/borderline) — all in `02_screening/rejected.md` |
 | Survivors for Phase 4 | **19** (table below) |
-| Deep dives done | 6 / 19 complete (01, 02, 04, 05, 07, 10); 03 and 06 partial (being completed); 08, 09, 11 running |
+| Deep dives done | 8 / 19 (01, 02, 04, 05, 06, 07, 10 complete; 09 done but DROPPED — taken by ICAIF 2026 ArbCal); 03 being completed; 08, 11, 12 running |
 | Reviews done | 0 |
 | Final directions | 0 / 10 |
 

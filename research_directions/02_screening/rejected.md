@@ -63,3 +63,8 @@ screening agents; details and links are in each `<slug>.md` screening note in th
 | amm-fee-ope (NOVEL, dropped at selection) | arXiv 2607.10960; arXiv 2607.08525 | Feasibility 2.5: dynamic-fee counterfactuals are weakly identified and Uniswap v4 hook volume is unverified. |
 | pooled-episode-regime-conformal (NOVEL-borderline, dropped) | arXiv 2611.04223; Kandinsky CP arXiv 2502.17264 (ICML'25) | Two of three novelty claims fell (soft groups covered; lower bound a special case of Barber et al. 2020); premise weak because major crises are synchronous across markets. |
 | tfm-reject-inference (NOVEL-borderline, dropped) | arXiv 2505.20003; arXiv 2407.13009 | Mechanism does not hold: TabPFN/TabICL context rows need labels, so rejects cannot be placed in context; remaining routes are incremental. |
+
+### Phase 4/5 — deep dives dropped
+| Slug | Killing paper(s) | Reason |
+|---|---|---|
+| arb-free-conformal-iv (deep dive 09) | Herlau & Herlau, "Arbitrage-Free Conformal Prediction Sets and Scenarios for Option Surfaces", ACM ICAIF 2026, doi:10.1145/3858063.3858754 (verified) | TAKEN: projects forecasts onto the no-arbitrage set, restricts the conformal ball to it, proves coverage, uses ACI on SPX. Remaining delta (bid–ask-consistent targets, partial strike observation) is low–medium; free bid/ask history only from ~Dec 2024 (Deribit). Deep-dive score 22.0/37.5. Folder kept in `dropped_deep_dives/`. |
