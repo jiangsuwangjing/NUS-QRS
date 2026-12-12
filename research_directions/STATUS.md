@@ -13,7 +13,7 @@
 | Killed | 7 TAKEN · 24 INCREMENTAL not carried · 3 sharpened stayed INCREMENTAL · 3 NOVEL-but-dropped (feasibility/borderline) — all in `02_screening/rejected.md` |
 | Survivors for Phase 4 | **19** (table below) |
 | Deep dives done | 18 / 19 (01–08, 10–17, 19 complete; 09 done but DROPPED — taken by ICAIF 2026 ArbCal); 18 running |
-| Reviews done | 4 (01: 5/10; 02: 5/10, ~7 if rescoped; 04: 3/10 NeurIPS, 5/10 ICAIF; 05: 5/10, 6 ICAIF); running 03, 06, 07 |
+| Reviews done | 5 (01: 5; 02: 5 (~7 rescoped); 03: 5 EMNLP, ~6 ICAIF; 04: 3 NeurIPS, 5 ICAIF; 05: 5, 6 ICAIF — all /10, no killers); running 06, 07, 08, 10 |
 | Final directions | 0 / 10 |
 
 ## Assumptions (unconfirmed — asked alex 2026-12-12, no answer yet)
