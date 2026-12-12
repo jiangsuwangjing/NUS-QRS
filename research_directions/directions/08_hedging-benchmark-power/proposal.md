@@ -11,13 +11,14 @@
 - **KDD 2027 Datasets & Benchmarks track, cycle 2:** abstract **18 Jan 2027**, paper **25 Jan 2027** (AoE; verified 2026-12-12 on kdd2027.kdd.org, the D&B call lists the same two cycles as the research track). Too early. **KDD 2028 cycle 1** (expect ~late July 2027, by analogy with KDD 2027 cycle 1 = 26 Jul 2026) is the realistic KDD target.
 
 ## Problem & motivation
-**Finance.** A desk that sells options must decide whether to replace its rule-based delta hedger (often a Whalley–Wilmott band) by a learned policy. The published evidence cannot support that decision. On real Deribit BTC options, no deep hedger beat Whalley–Wilmott (WW) after costs, and the WW edge vanished in a calmer period (Kumar, 2608.29025); that study's test window (Sep 2023–Dec 2024) had 11,546 episodes but only 16 independent sampled days, because free Deribit data gives one day per month, and the author attributes the non-significant P&L and CVaR differences to exactly this small effective sample. On SPX, PPO halves P&L standard deviation but the mean difference is not significant (2611.32790); a practical RL framework "stops short of claiming formal dominance" (2512.12420); a TD3 "delta haircut" fails in 2022 (2605.21696). Each paper uses a different data window, cost model and baseline, and each tests its own method against one or two baselines. Nobody knows how much data is needed to tell a 10% CVaR gain from noise, so nobody knows which claims are under-powered.
+**Finance.** A desk that sells options must decide whether to replace its rule-based delta hedger (often a Whalley–Wilmott band) by a learned policy. The published evidence cannot support that decision. On real Deribit BTC options, no deep hedger beat Whalley–Wilmott (WW) after costs, and the WW edge vanished in a calmer period (Kumar, 2608.29025); that study's test window (Sep 2023–Dec 2024) had 11,546 episodes but only 16 independent sampled days, because free Deribit data gives one day per month, and the author attributes the non-significant P&L and CVaR differences to exactly this small effective sample. Most strikingly, a distributional TD3 agent trained on SPX history 1996–2017 cuts CVaR₉₅ by 3.1% vs delta over a six-year test (2018–23), yet the 63-day calendar-block bootstrap CI [−2.1, +8.1] includes zero and the authors note the evidence rests on a single test path (Chen, Cheng, Hull & Li, 2611.10956, Nov 2026). On SPX, PPO also halves P&L standard deviation but the mean difference is not significant (2611.32790); a practical RL framework "stops short of claiming formal dominance" (2512.12420); a TD3 "delta haircut" fails in 2022 (2605.21696). Each paper uses a different data window, cost model and baseline, and each tests its own method against one or two baselines. Nobody knows how much data is needed to tell a 10% CVaR gain from noise, so nobody knows which claims are under-powered.
 
 **ML.** This is the hedging version of a general ML evaluation problem: many methods, few independent test periods, heavy-tailed and serially dependent losses, and tail-risk metrics (CVaR) that are not plain means. Benchmarks with data-snooping control and explicit power analysis are rare in sequential decision making. A clean protocol, with SPA over a model zoo and a minimum-detectable-effect (MDE) curve, transfers to RL for trading, execution and inventory control.
 
 ## Gap in the literature
 - **Kumar (2608.29025)**: Deribit BTC, 3 deep-hedging configurations vs BS-delta, Leland and WW at 5 bps, day-blocked bootstrap, regime conditioning. One underlying, one test window (Sep 2023–Dec 2024, 16 sampled days), no ETH, no joint test, no power analysis, no released benchmark. The author asks for multiple independent regime windows.
 - **FNUG (ICAIF 2026)** and **Conformal Trust Control (ICAIF 2026)**: SPX real quotes, paired moving-block bootstrap with Holm correction, but for *their own* method against delta-vega or a fallback policy. No WW/no-trade-band baselines, not a reusable benchmark.
+- **Chen, Cheng, Hull & Li (2611.10956, Nov 2026)**: empirical-replay RL on SPX 1996–2017, tested 2018–23 against delta, tuned hedge-ratio rules (including a no-trade band) and the same agent trained in GBM/SABR/hybrid simulators; window-clustered and calendar-block bootstrap. The closest new paper: one agent, one test path, one asset; no joint test across published hedgers, no power analysis, no benchmark release. Its own conclusion (gain not distinguishable from zero after six years) is the strongest motivation for the MDE curve.
 - **Neagu, Godin & Kosseim (2504.05521)** and **Huang & Lawryshyn (JRFM 2025)**: many-algorithm horse races, but on simulated paths.
 - **François et al. (2407.14736)**: asks a pairwise question (deep hedging vs delta) about statistical arbitrage.
 - **Ruf & Wang (JBES 2021)**: real S&P 500 / Euro Stoxx data, shows linear regressions match neural hedgers on one-step hedging error; frictionless, no dynamic cost-aware hedging, no crypto.
@@ -48,7 +49,7 @@
 3. Resample M months by stationary bootstrap (keeping cross-hedger and serial dependence), run the paired test and SPA with the full zoo, and record rejection rates.
 4. Report the power curve power(M; δ) and MDE(M) at 80% power, separately for BTC and SPX and per regime type.
 
-This is *design-based* power, not "observed power", so it avoids the post-hoc power fallacy. The retrospective audit takes each published real-data hedging paper (Kumar; 2611.32790; 2605.21696; FNUG; 2504.06208; Mikkilä & Kanniainen), records its number of independent test months and the effect size it claims, and places it on our MDE curve.
+This is *design-based* power, not "observed power", so it avoids the post-hoc power fallacy. The retrospective audit takes each published real-data hedging paper (Kumar; Chen et al. 2611.10956; 2611.32790; 2605.21696; FNUG; 2504.06208; Mikkilä & Kanniainen), records its number of independent test months and the effect size it claims, and places it on our MDE curve.
 
 **"When" map.** Regress d_k,t on regime covariates (realised vol, DVOL/VIX level, observed spread, moneyness, tenor, κ) with HAC errors, and report heat maps of win rates over (κ, realised vol).
 
@@ -115,7 +116,7 @@ All links opened on 2026-12-12 from alex's Mac (curl or WebFetch).
 | "Benchmark of other people's methods" seen as low novelty | Lead with the power/MDE result and the audit; frame SPA-for-CVaR via the RU score as the reusable protocol |
 | Re-implementation unfaithful | Use released code (pfhedge, 2605.21696, 2512.12420); for others, reproduce the original paper's own simulated result first and report it |
 | Overlapping episodes inflate significance | Aggregate to calendar days; stationary bootstrap on calendar time; report effective sample size |
-| Scoop (e.g. Kumar extends 2608.29025) | Two asset classes plus the power audit go well beyond a multi-window extension; post a preprint early (~month 5) |
+| Scoop (e.g. Kumar extends 2608.29025, or Chen–Cheng–Hull–Li add markets as they propose) | Two asset classes plus the power audit go well beyond a multi-window extension; post a preprint early (~month 5) |
 
 ## Compute & timeline
 Compute: ~12 hedgers × ~15 windows × 5 seeds of small MLP/LSTM/TD3/PPO models on one consumer GPU: about 1–2 weeks wall-clock in total; bootstrap power simulations (≈ 10⁴ resamples × grid) on CPU overnight. Storage < 50 GB.
@@ -137,7 +138,7 @@ Skills: stationary/block bootstrap and SPA/StepM/MCS; power simulation under dep
 Reading order:
 1. Buehler, Gonon, Teichmann & Wood, "Deep hedging", Quantitative Finance 2019.
 2. Whalley & Wilmott, Mathematical Finance 1997, and Leland, Journal of Finance 1985 (the classical baselines).
-3. Kumar, 2608.29025 (the BTC study to extend) and Ruf & Wang, JBES 2021 (real-data hedging pitfalls).
+3. Kumar, 2608.29025 (the BTC study to extend), Chen, Cheng, Hull & Li, 2611.10956 (empirical-replay RL on SPX with calendar-block inference) and Ruf & Wang, JBES 2021 (real-data hedging pitfalls).
 4. Politis & Romano, "The Stationary Bootstrap", JASA 1994.
 5. White, "A Reality Check for Data Snooping", Econometrica 2000; Hansen, "A Test for Superior Predictive Ability", JBES 2005.
 6. Romano & Wolf, "Stepwise Multiple Testing as Formalized Data Snooping", Econometrica 2005; Hansen, Lunde & Nason, "The Model Confidence Set", Econometrica 2011.
