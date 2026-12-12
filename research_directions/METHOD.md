@@ -1,0 +1,54 @@
+# METHOD — how the search was done
+
+## Goal
+Find 10 research directions in AI/ML/statistics applied to markets, each novel enough for a CORE A/A* venue
+(KDD, CIKM, ECML-PKDD, ICDM, NeurIPS, ICML, IJCAI, ACL/EMNLP, ACM EC) or ACM ICAIF, and feasible for a solo
+final-year undergraduate (one consumer GPU, public data; WRDS unconfirmed) aiming to submit in 2027.
+Frontier to beat: work published 2024–2026.
+
+## Sources
+| Source | Access route used | Purpose |
+|---|---|---|
+| OpenAlex | `https://api.openalex.org/works?search=...&filter=from_publication_date:YYYY-MM-DD` | systematic search, forward (`filter=cites:W...`) and backward (`referenced_works`) citation traversal |
+| arXiv (q-fin.*, cs.LG, cs.AI, cs.CL, stat.ML, econ.EM) | WebSearch (`site:arxiv.org`) + WebFetch of `arxiv.org/abs/<id>` | discovery and verification |
+| Google Scholar / general web | WebSearch | coverage of SSRN, ACM DL, journals |
+| SSRN | WebSearch (`site:papers.ssrn.com`) | finance/econ working papers |
+| OpenReview | WebSearch (`site:openreview.net`) + WebFetch | ICLR/NeurIPS/ICML submissions |
+| ACL Anthology | WebSearch (`site:aclanthology.org`) + WebFetch | NLP venues |
+| ACM DL | WebSearch (`site:dl.acm.org`) | KDD, CIKM, ICAIF proceedings |
+
+Blocked in this environment (documented, not silently skipped): arXiv API (`export.arxiv.org`, robots/proxy),
+Semantic Scholar API and website, dblp API. OpenAlex indexes arXiv and Semantic Scholar's main sources and was
+used in their place, including for citation traversal.
+
+## Citation rule
+A paper is cited only after its arXiv/DOI/OpenReview/publisher page was fetched and the title/authors/year
+confirmed. Anything not confirmed is marked `[unverified]` and removed before the final list. Phase 7 re-fetches
+every link in the final 10 directions.
+
+## Phases
+1. Landscape and gap mining — one subagent per area (12 areas), each writes `00_landscape/<area>.md`; lead merges into `gaps_master.md`.
+2. Candidate generation — lead writes ≥40 candidates over contribution types (a)–(g).
+3. Novelty screening — subagents, ~5 candidates each; ≥8 queries, ≥3 sources, citation traversal on the 2 closest papers; verdict NOVEL / INCREMENTAL / TAKEN.
+4. Deep dives — one subagent per survivor (15–20).
+5. Adversarial review — fresh subagent per direction acting as Reviewer 2.
+6. Selection — rubric below plus diversity constraints.
+7. Verification — citations, 6-month novelty re-check, format check, README.
+
+## Rubric (Phase 6), each 1–5
+| Criterion | Weight |
+|---|---|
+| Novelty (evidence-backed) | ×2 |
+| Significance and impact | ×1 |
+| Feasibility for this researcher | ×1.5 |
+| Venue fit | ×1 |
+| Risk (higher = lower risk) | ×1 |
+| Time to first result (higher = faster) | ×1 |
+Max weighted score = 5×(2+1+1.5+1+1+1) = 37.5.
+
+## Diversity constraints for the final 10
+≥6 of 12 areas; ≤2 mainly LLM-agent directions; ≥1 industry/firm analysis; ≥1 statistics/methods;
+≥2 feasible on one GPU with fully public data.
+
+## Query log
+Each area file, screening note and novelty check holds its own query log (query, source, date, notable hits).
