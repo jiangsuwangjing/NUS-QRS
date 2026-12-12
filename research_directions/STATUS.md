@@ -4,7 +4,7 @@
 
 | Field | Value |
 |---|---|
-| Current phase | **Phase 4 — Deep dives (wave 1 running: 01–06).** Phases 0–3b complete. |
+| Current phase | **Phase 5 — Adversarial reviews (running).** Phases 0–4 complete. |
 | Last updated | 2026-12-12 ~13:20 UTC (local session on alex's Mac, run 2) |
 | Branch | `claude/project-thread-htaumy` (pushed) |
 | Areas done (Phase 1) | 12 / 12 + `00_landscape/gaps_master.md` |
@@ -12,7 +12,7 @@
 | Candidates screened | 56 / 56 (Phase 3) + 16 sharpened re-screens (Phase 3b) = 72 files in `02_screening/` |
 | Killed | 7 TAKEN · 24 INCREMENTAL not carried · 3 sharpened stayed INCREMENTAL · 3 NOVEL-but-dropped (feasibility/borderline) — all in `02_screening/rejected.md` |
 | Survivors for Phase 4 | **19** (table below) |
-| Deep dives done | 18 / 19 (01–08, 10–17, 19 complete; 09 done but DROPPED — taken by ICAIF 2026 ArbCal); 18 running |
+| Deep dives done | 19 / 19 (18 kept; 09 DROPPED — taken by ICAIF 2026 ArbCal, folder in 02_screening/dropped_deep_dives/) |
 | Reviews done | 5 (01: 5; 02: 5 (~7 rescoped); 03: 5 EMNLP, ~6 ICAIF; 04: 3 NeurIPS, 5 ICAIF; 05: 5, 6 ICAIF — all /10, no killers); running 06, 07, 08, 10 |
 | Final directions | 0 / 10 |
 
@@ -76,7 +76,7 @@ ideas were taken in 2026). LLM-agent-type: 16, 17, 18 (and 14) → choose ≤2 i
 - [x] Phase 2: candidates.md (56)
 - [x] Phase 3: 56 screening notes + rejected.md
 - [x] Phase 3b: 16 sharpened ideas re-screened → 13 NOVEL (medium), 3 INCREMENTAL; 19 survivors selected
-- [ ] Phase 4: deep dives (19)
+- [x] Phase 4: deep dives (19; 09 dropped)
 - [ ] Phase 5: adversarial reviews
 - [ ] Phase 6: scoring + selection of 10
 - [ ] Phase 7: verification + README
