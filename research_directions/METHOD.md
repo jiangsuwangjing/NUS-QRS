@@ -29,6 +29,7 @@ confirmed. Anything not confirmed is marked `[unverified]` and removed before th
 every link in the final 10 directions.
 
 ## Phases
+(3b) Sharpened INCREMENTAL ideas were re-screened with ≥8 new queries focused on the sharpened delta.
 1. Landscape and gap mining — one subagent per area (12 areas), each writes `00_landscape/<area>.md`; lead merges into `gaps_master.md`.
 2. Candidate generation — lead writes ≥40 candidates over contribution types (a)–(g).
 3. Novelty screening — subagents, ~5 candidates each; ≥8 queries, ≥3 sources, citation traversal on the 2 closest papers; verdict NOVEL / INCREMENTAL / TAKEN.
@@ -54,3 +55,9 @@ Max weighted score = 5×(2+1+1.5+1+1+1) = 37.5.
 
 ## Query log
 Each area file, screening note and novelty check holds its own query log (query, source, date, notable hits).
+
+## Phase 3 outcome (2026-12-12)
+56 screened → 7 TAKEN, 9 NOVEL (medium), 40 INCREMENTAL. 16 promising INCREMENTAL ideas were sharpened and re-screened →
+13 NOVEL (medium), 3 INCREMENTAL. 3 NOVEL ideas were dropped at selection for feasibility or borderline novelty, leaving
+19 survivors. No idea reached "high" novelty: 2025–26 output (esp. ICAIF 2026 proceedings, Nov 2026) closed many gaps
+the Phase 1 landscape still listed as open.

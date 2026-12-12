@@ -96,6 +96,7 @@ def text(aid, grep=None):
             print("...", t[max(0, m.start()-400): m.end()+600].replace("\n", " "), "...\n")
     else: print(t[:6000])
 if __name__ == "__main__":
+    if len(sys.argv) < 3: print(__doc__); sys.exit(0)
     c, a = sys.argv[1], sys.argv[2:]
     kw = dict(s.split("=", 1) for s in a[1:] if "=" in s)
     if c == "arxiv": arxiv(a[0], int(kw.get("max", 15)), kw.get("sort", "relevance"))

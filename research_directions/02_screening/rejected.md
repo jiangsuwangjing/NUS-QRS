@@ -53,3 +53,13 @@ screening agents; details and links are in each `<slug>.md` screening note in th
 
 ## Phase 3b (re-screening of sharpened ideas) and Phase 5 (review) kills
 *(appended below as they happen)*
+
+### Phase 3b — sharpened ideas that stayed INCREMENTAL or were deprioritised
+| Slug | Closest / killing paper(s) | Reason |
+|---|---|---|
+| fidelity-metric-critique | STEB, arXiv 2505.21160; arXiv 2608.20842 | STEB already tests 41 time-series metrics against 13 graded degradations incl. training-copy ("segment leaking"); remaining delta (link to decision error) is medium-low. |
+| consistent-abstain-loss-lob | arXiv 2502.19522; arXiv 2310.14772 (ALT'24); TLOB arXiv 2502.15757; ICAIF'21 doi:10.1145/3490354.3494379 | The headline claim was wrong: with costs linear in the move, regression + cost threshold is already consistent; the inconsistency of 3-class labels is a small observation. |
+| survivorship-conformal-fundamentals | Forma arXiv 2608.11327; Lei & Candès doi:10.1111/rssb.12445; arXiv 2604.00504 | The fix is standard reweighted conformal for missing outcomes; delisted firms' future fundamentals do not exist. |
+| amm-fee-ope (NOVEL, dropped at selection) | arXiv 2607.10960; arXiv 2607.08525 | Feasibility 2.5: dynamic-fee counterfactuals are weakly identified and Uniswap v4 hook volume is unverified. |
+| pooled-episode-regime-conformal (NOVEL-borderline, dropped) | arXiv 2611.04223; Kandinsky CP arXiv 2502.17264 (ICML'25) | Two of three novelty claims fell (soft groups covered; lower bound a special case of Barber et al. 2020); premise weak because major crises are synchronous across markets. |
+| tfm-reject-inference (NOVEL-borderline, dropped) | arXiv 2505.20003; arXiv 2407.13009 | Mechanism does not hold: TabPFN/TabICL context rows need labels, so rejects cannot be placed in context; remaining routes are incremental. |
