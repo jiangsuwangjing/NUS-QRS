@@ -1,0 +1,55 @@
+# Rejected ideas
+
+Every killed idea, the paper(s) that killed it, and why. Paper IDs were confirmed with `tools/lit.py verify` by the
+screening agents; details and links are in each `<slug>.md` screening note in this folder.
+
+## Rejected on sight at generation (Phase 2, "apply X to Y")
+| Idea | Reason |
+|---|---|
+| TSFM for realized volatility (GM-F6 as stated) | Model-swap with no insight; also covered by doi:10.1016/j.finr.2026.100199. |
+| LLM option-strategy agent (G-DV-7) | New agent framework; area saturated (llm_agents.md). |
+| LLM-written stress narratives (GM-G7) | Evaluation design unclear; uses the LLM-agent quota for little insight. |
+| Auction design robust to LLM bidders (GM-J8) | Mechanism-design theory beyond the solo/undergrad profile for 2027. |
+| GNN for supply-chain momentum | Pure model application; no insight beyond existing work. |
+
+## Phase 3 — TAKEN
+| Slug | Killing paper(s) | Reason |
+|---|---|---|
+| firm-reidentification-attack | AlphaLeak, ICAIF'26, doi:10.1145/3858063.3858725; arXiv 2511.15364; arXiv 2612.05165 | Already shows LLMs name the issuer on 71% of masked rows (99.8% with retrieval) and recover identity from numeric profiles. The certified-anonymization residual is low–medium novelty and off-profile. |
+| anytime-valid-es-backtest | E-backtesting, Management Science, doi:10.1287/mnsc.2023.01659 (arXiv 2209.00991); arXiv 2610.17681; doi:10.3390/math14152847 | ES e-backtest and ES-only e-process both exist; conformal joint VaR–ES calibration published. |
+| credit-fairness-partial-id | Rambachan, Coston & Kennedy, REStat 2026, doi:10.1162/rest.a.1815; Coston et al., ICML'21, arXiv 2101.00352; arXiv 2611.12713 (NeurIPS'26) | Partial-identification fairness bounds under selective labels in credit are done. Residual (two-sided missingness HMDA×GSE) is novel but needs graduate econometrics — infeasible for the profile. |
+| tail-faithful-scenario-bench | Sit, ICAIF'26, doi:10.1145/3858063.3858873; doi:10.21203/rs.3.rs-11498528/v1 | Tail-dependence diagnostic for GAN/diffusion/copula generators linked to ES understatement already published. |
+| lob-gen-interventional | LOB-Impact, arXiv 2610.27100 (ICAIF'26); "Interventional Evaluation of a Generative LOB Model", doi:10.1145/3858063.3858820; arXiv 2612.11367; arXiv 2608.19227 | Interventional impact tests of generative LOB models exist, with an open harness. |
+| differentiable-backtester-apg | IJCNN 2026, doi:10.1109/ijcnn69854.2026.11729518; JRFM 2026, doi:10.3390/jrfm19110855; arXiv 2112.02944; EIIE arXiv 1706.10059 | Direct policy optimisation through the backtest vs RL is established (back to Moody & Saffell 2001). |
+| llm-monoculture-event-study | He 2026, "When ChatGPT Stops Talking", doi:10.2139/ssrn.6350140; AIDA, arXiv 2611.01656 | Multi-outage identification of LLM-induced correlated retail trading already done; AIDA covers address-level outages. |
+
+## Phase 3 — INCREMENTAL, not carried forward
+| Slug | Closest / killing paper(s) | Why not sharpened further |
+|---|---|---|
+| tsfm-membership-inference | arXiv 2611.35071; arXiv 2605.26161 (TSFMAudit); arXiv 2609.20554 | Loss-based membership gaps for TSFMs already measured (<5%); finance testbed would be medium at best. |
+| tsfm-cutoff-live-bench | doi:10.1016/j.finr.2026.100199; arXiv 2608.17299 (LiveHouse-TS); arXiv 2512.20761 (TS-Arena, KDD'26) | Post-release evaluation exists; the statistical-resolution angle overlaps `agent-eval-power` / `seed-mcs` sharpened versions, which carry it. |
+| staggered-cutoff-did | arXiv 2608.02985 (TMLR'26 RD/DiD leakage estimators); arXiv 2603.11838; arXiv 2612.03106 | Estimators exist; folded as a tool into the sharpened `multilingual-lookahead-audit`. |
+| equal-budget-multiagent | arXiv 2607.10286 (TradeLens, Findings EMNLP'26); arXiv 2604.02460 | Sharpened version possible but LLM-agent quota (≤2) reserved for stronger ideas. |
+| llm-call-cascade | arXiv 2609.30705; arXiv 2606.07392 | Generic cascades with regret bounds exist; LLM-agent quota. |
+| llm-signal-plus-classical | arXiv 2605.16895; arXiv 2609.00187 (ICAIF'26) | Medium-low; LLM-agent quota. |
+| retrain-trigger-drift | ICAIF'26 doi:10.1145/3858063.3858710; arXiv 2512.23596; arXiv 2608.30502 | Window selection with guarantees done; residual is low novelty. |
+| countries-as-environments | Hellum, Pedersen & Rønn-Nielsen, doi:10.2139/ssrn.4620157; doi:10.1093/rapstu/raaf005; doi:10.1016/j.econlet.2025.112641 | Global-vs-local cross-country transfer already studied; stock-level data needs WRDS. |
+| analogue-context-tsfm | arXiv 2511.09754 (History Rhymes); doi:10.3905/jpm.2025.1.798; arXiv 2606.04135 (SARAF, KDD'26) | Regime-analogue retrieval for forecasting exists; residual benchmark is medium-low. |
+| online-fdr-factor-discovery-oosp | arXiv 2609.27051; arXiv 2611.03384 (ICAIF'26); arXiv 2611.14539; arXiv 2209.13623 | Anytime-valid FDR referees for factor miners exist; post-publication decay is weak ground truth. |
+| network-reconstruction-uq | Gandy & Veraart, doi:10.1287/mnsc.2016.2546; arXiv 2410.07222; ICAIF'26 doi:10.1145/3858063.3858892 | General idea taken for classical contagion; residual low. |
+| ppi-text-panels | arXiv 2612.02996; arXiv 2610.09601 | Theory for AI-generated covariates in clustered panels just appeared; empirical residual needs [WRDS] for publication-grade panels. |
+| generator-memorization | arXiv 2512.21791; arXiv 2605.26161; arXiv 2611.35071 | Merged into sharpened `fidelity-metric-meta-eval` as one degradation. |
+| sim2real-posterior-randomization | ICAIF'25 arXiv 2510.22206; arXiv 2106.10024; BayesSim arXiv 1906.01728 | Deferred as a follow-on to `sbi-misspecified-abm`. |
+| lob-sae-interpretability | arXiv 2610.28753 (ICAIF'26, names SAEs as future work); arXiv 2611.18599 | High scoop risk from the originating group. |
+| lob-ope-execution | arXiv 2609.13597; arXiv 2409.06514 | Sharp bounds version is theory-heavy for the profile; scoop risk. |
+| dfl-constraint-gradients | arXiv 2307.16304; arXiv 2602.03461 (NeurIPS'26); arXiv 2612.02021 | Fixes exist; portfolio DFL crowded in 2026. |
+| cost-turnover-dfl | arXiv 2512.11273 (IPMO); Jensen–Kelly–Malamud–Pedersen RFS 2026 doi:10.1093/rfs/hhag022; arXiv 2605.01176 | Cost-aware ML portfolios published in RFS; sharpened capacity version needs [WRDS]. |
+| online-regime-dfl | arXiv 2505.13564; ReCAP KDD'26 doi:10.1145/3770855.3817620; NeurIPS'25 doi:10.52202/085713-2762 | Regime-gated continual portfolio learning exists. |
+| no-trade-band-offline-hedging | arXiv 2603.29994; ICAIF'26 doi:10.1145/3858063.3858697 (FNUG); doi:10.1145/3858063.3858769 | Merged as a method arm into sharpened `hedging-reality-check`. |
+| iv-transfer-illiquid | HyperIV (ICML'25, PMLR v267; doi:10.2139/ssrn.5078198); arXiv 2609.22893; arXiv 2512.11731 | Cross-asset IV generalisation already claimed; crypto data depth unverified. |
+| ma-temporal-link-prediction | arXiv 2404.07298 (TDIN); Li et al. ICAIF'21 | Method close to taken; benchmark idea folded into `edgar-supply-chain-graph` as a second task. |
+| vintage-text-nowcast | arXiv 2611.21554; Adämmer et al. arXiv 2302.13999 (IJF 2025) | Core taken in Nov 2026. |
+| polymarket-manipulation | doi:10.2139/ssrn.5714122; arXiv 2605.00493; doi:10.51685/jqd.2026.011 | Crowded 2026 surveillance wave; comment-history data availability unverified. |
+
+## Phase 3b (re-screening of sharpened ideas) and Phase 5 (review) kills
+*(appended below as they happen)*
