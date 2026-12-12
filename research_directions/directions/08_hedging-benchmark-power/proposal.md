@@ -95,7 +95,7 @@ All links opened on 2026-12-12 from alex's Mac (curl or WebFetch).
 ## Experiments & evaluation
 - **Baselines:** the 4 tuned classical rules; untuned BS delta as a floor.
 - **Metrics:** CVaR₉₅ and CVaR₉₉ of loss (RU score), mean P&L, P&L std, mean-variance utility, total cost, turnover, max drawdown of the hedged book.
-- **Statistical tests:** paired stationary-bootstrap CIs per hedger vs WW; SPA (consistent and lower/upper p-values) and White RC across the zoo; Romano–Wolf StepM; MCS at 90%; Holm across windows. Block length by the Politis–White automatic rule, with sensitivity at ½× and 2×.
+- **Statistical tests:** paired stationary-bootstrap CIs per hedger vs WW; SPA (consistent and lower/upper p-values) and White RC across the zoo; Romano–Wolf StepM; MCS at 90%; Holm across windows. Block length by an automatic block-length selection rule (Politis–White-type; reference not yet verified), with sensitivity at ½× and 2×.
 - **Power:** power(M; δ) and MDE(M) curves for BTC and SPX; audit table of published claims.
 - **Direct replication check:** rerun Kumar's setting (Sep 2023–Dec 2024, 5 bps, BS-delta/Leland/WW/LSTM) on (a) only the 16 first-of-month days and (b) every trading day from OptionsDX + the Deribit API (Oct–Nov 2024 missing). This shows concretely how the conclusion and CI widths change when the effective sample grows.
 - **Leakage safeguards:** surfaces built only from quotes at or before each decision time; no vendor-smoothed surfaces as features (Ruf & Wang's warning about cleaning leakage); simulator calibration and hyper-parameters fixed on pre-test data; gap of one maximum tenor between validation and test; all window boundaries and seeds pre-registered in the repo before the first test run.
