@@ -4,8 +4,8 @@
 
 | Field | Value |
 |---|---|
-| Current phase | **Phase 4 — Deep dives (not started).** Phases 0–3b complete. |
-| Last updated | 2026-12-12 ~12:20 UTC (cloud session; handing off to alex's local machine) |
+| Current phase | **Phase 4 — Deep dives (wave 1 running: 01–06).** Phases 0–3b complete. |
+| Last updated | 2026-12-12 ~12:30 UTC (local session on alex's Mac) |
 | Branch | `claude/project-thread-htaumy` (pushed) |
 | Areas done (Phase 1) | 12 / 12 + `00_landscape/gaps_master.md` |
 | Candidates generated | 56 (+5 rejected on sight) — `01_candidates/candidates.md` |
@@ -81,4 +81,4 @@ ideas were taken in 2026). LLM-agent-type: 16, 17, 18 (and 14) → choose ≤2 i
 - [ ] Phase 7: verification + README
 
 ## Next actions
-1. Resume on alex's machine (Remote Control). Start Phase 4 wave 1: survivors 01–06.
+1. Wave 1 (01–06) launched locally 2026-12-12 ~12:28 UTC with `tools/prompts/phase4_local_addendum.md` as extra brief header. Next: wave 2 (07–12), wave 3 (13–19).
