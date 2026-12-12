@@ -25,7 +25,7 @@ Queries 1–28 come from the two Phase 3 screening notes and are summarised here
 | 31 | **today**, last 6 months | OpenAlex from 2026-06-01 | LLM training data language coverage memorization domestic firms Chinese models versus Western models finance | 18 | 0 (generic surveys and policy papers) |
 | 32 | **today**, last 6 months | OpenAlex from 2026-06-01 | knowledge cutoff financial knowledge Chinese English language models market-specific look-ahead | 473 (top 15 read) | 1: FinCutBench again. Adjacent: ICAIF'26 Taiwan–US cross-market sentiment (doi 10.1145/3858063.3858704), which has no memorisation test |
 | 33 | **today** | OpenAlex from 2025-01-01 | bilingual announcements Hong Kong large language model stock return prediction | 18 | 1 adjacent, from accounting: **"Differential Communication and Local Information Advantage: Revelations from Translation Differences"** (The Accounting Review 2026), on differences between language versions of disclosures; no LLMs |
-| 34 | **today** | arXiv API (by date) | `all:"look-ahead" AND all:LLM AND (all:Japanese OR all:Korean OR all:"Hong Kong")` | 1 | 0 (2603.27539 multi-agent evaluation taxonomy) |
+| 34 | **today** | arXiv API (by date) | `all:"look-ahead" AND all:LLM AND (all:Japanese OR all:Korean OR all:"Hong Kong")` | 1 | 0 (2603.27539, a multi-agent evaluation taxonomy; arXiv listing only, not cited) |
 | 35 | **today** | Semantic Scholar | memorization language model financial knowledge home market Chinese English | — | **did not run: S2 HTTP 429** |
 | 36 | **today** | WebSearch | LLM memorization look-ahead bias Japanese OR Korean OR Hong Kong stocks language model origin 2026 | 10 | 0 new (LAP 2512.23847, Look-Ahead-Bench, FinCAD, MemGuard-Alpha; all US) |
 | 37 | **today** | WebSearch | "look-ahead bias" LLM Qwen Llama Chinese stocks English vs Chinese news memorization premium 2026 | 10 | 0 new. It found a May 2026 SKBI-conference version of Cao–Wang–Xiang (both models report the same cutoff, so the authors rule out cutoff timing as the explanation). Not a memorisation design. |
@@ -73,7 +73,7 @@ FinCutBench is a **tool** here (boundary estimation, and its public CN/US questi
 
 **When LLMs Go Abroad (Cao, Wang & Xiang, SSRN 5440116)**
 - *Forward (18 citers, OpenAlex, today):*
-  - Motoki & Pinto (J. Bus. Ethics 2026), "Your AI, Not Your View" (ICAIF'25), "Your AI, On a Dial" (2608.22852), Kong et al. (ICML'26, 2602.14233), an ICAIF'26 bias-detection framework, currency-bias embeddings (Findings ACL'26), "The Analyst in the Prompt" (EMNLP'26), and a Financial Innovation fairness review (Nov 2026).
+  - Motoki & Pinto (J. Bus. Ethics 2026), "Your AI, Not Your View" (ICAIF'25), "Your AI, On a Dial" (2608.22852; OpenAlex listing only, lit.py verify failed), Kong et al. (ICML'26, 2602.14233), an ICAIF'26 bias-detection framework, currency-bias embeddings (Findings ACL'26), "The Analyst in the Prompt" (EMNLP'26), and a Financial Innovation fairness review (Nov 2026).
   - **None** measures memorisation or look-ahead by model origin, market or language.
 - *Backward (screening, 35 refs):* home-bias classics plus the US look-ahead papers. The paper's own design is out-of-sample only.
 
