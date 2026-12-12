@@ -61,15 +61,15 @@ This is *design-based* power, not "observed power", so it avoids the post-hoc po
 - All components are standard and well understood (stationary bootstrap, SPA, StepM, MCS), so the risk is in engineering and data, not in theory.
 
 ## Novelty delta
-| Dimension | Kumar 2608.29025 | FNUG (ICAIF 2026) | Neagu et al. 2504.05521 | François et al. 2407.14736 | Ruf & Wang (JBES 2021) | **This work** |
-|---|---|---|---|---|---|---|
-| Real quotes | BTC, 16 sampled test days | SPX 2018–25 | no (GJR-GARCH sim) | sim + real | SPX/Euro Stoxx | BTC 2021–26 (daily), ETH 2024–26, SPX 2010–23 |
-| Independent regime windows | 1 test (+1 val) | several regimes, one method | — | — | 1 split | ≥6 BTC + ≥6 SPX |
-| Tuned cost-aware classical baselines | WW, Leland, BS-delta (5 bps only) | delta-vega, IV grid | BS delta | delta | BS delta | WW, Leland, band, BS delta, all tuned walk-forward |
-| Number of learned hedgers | 3 | 1 (own) | 8 DRL | 1 | 2–3 | ~8 published |
-| Data-snooping control across hedgers | no (pairwise bootstrap) | Holm, own method only | no | no | no | SPA / RC, StepM, MCS |
-| Power / MDE analysis | no | no | no | no | no | yes, + audit of published claims |
-| Rebuildable release | no | no | code + sim | no | no | yes (scripts + code) |
+| Dimension | Kumar 2608.29025 |Chen et al. 2611.10956| FNUG (ICAIF 2026) | Neagu et al. 2504.05521 | François et al. 2407.14736 | Ruf & Wang (JBES 2021) | **This work** |
+|---|---|---|---|---|---|---|---|
+| Real quotes | BTC, 16 sampled test days |SPX, test 2018–23 (one path)| SPX 2018–25 | no (GJR-GARCH sim) | sim + real | SPX/Euro Stoxx | BTC 2021–26 (daily), ETH 2024–26, SPX 2010–23 |
+| Independent regime windows | 1 test (+1 val) |1 test path, regime splits| several regimes, one method | — | — | 1 split | ≥6 BTC + ≥6 SPX |
+| Tuned cost-aware classical baselines | WW, Leland, BS-delta (5 bps only) |delta, tuned hedge-ratio rules incl. no-trade band| delta-vega, IV grid | BS delta | delta | BS delta | WW, Leland, band, BS delta, all tuned walk-forward |
+| Number of learned hedgers | 3 |1 agent × 4 training envs| 1 (own) | 8 DRL | 1 | 2–3 | ~8 published |
+| Data-snooping control across hedgers | no (pairwise bootstrap) |no (window-clustered + calendar-block CIs)| Holm, own method only | no | no | no | SPA / RC, StepM, MCS |
+| Power / MDE analysis | no |no| no | no | no | no | yes, + audit of published claims |
+| Rebuildable release | no |no| no | code + sim | no | no | yes (scripts + code) |
 
 ## Data
 All links opened on 2026-12-12 from alex's Mac (curl or WebFetch).
