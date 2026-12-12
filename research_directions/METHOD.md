@@ -17,9 +17,11 @@ Frontier to beat: work published 2024–2026.
 | ACL Anthology | WebSearch (`site:aclanthology.org`) + WebFetch | NLP venues |
 | ACM DL | WebSearch (`site:dl.acm.org`) | KDD, CIKM, ICAIF proceedings |
 
-Blocked in this environment (documented, not silently skipped): arXiv API (`export.arxiv.org`, robots/proxy),
-Semantic Scholar API and website, dblp API. OpenAlex indexes arXiv and Semantic Scholar's main sources and was
-used in their place, including for citation traversal.
+At the start, the arXiv API, Semantic Scholar and Crossref were blocked by the sandbox network, so wave A of Phase 1
+used WebSearch + OpenAlex-through-WebFetch (budget-limited). From 2026-12-12 ~10:45Z these hosts were allowlisted and
+all later work uses `tools/lit.py`, a small CLI over the arXiv API, OpenAlex (search + forward/backward citation
+traversal), Semantic Scholar (rate-limited, no key) and Crossref (DOI verification). dblp and Google Scholar were not
+queried directly; Google-style search goes through WebSearch.
 
 ## Citation rule
 A paper is cited only after its arXiv/DOI/OpenReview/publisher page was fetched and the title/authors/year
