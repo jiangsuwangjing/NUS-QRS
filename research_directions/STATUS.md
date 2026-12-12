@@ -4,11 +4,11 @@
 
 | Field | Value |
 |---|---|
-| Current phase | Phase 1 — Landscape and gap mining (starting) |
+| Current phase | Phase 3 — Novelty screening (wave 1: batches B1–B6) |
 | Last updated | 2026-12-12 |
 | Branch | `claude/project-thread-htaumy` |
-| Areas done (Phase 1) | 6 / 12 (asset_pricing, ts_forecasting, microstructure, portfolio, derivatives, risk) |
-| Candidates generated | 0 |
+| Areas done (Phase 1) | 12 / 12 |
+| Candidates generated | 56 (+5 rejected on sight) |
 | Candidates screened | 0 |
 | Killed | 0 |
 | Surviving (screening) | 0 |
@@ -28,8 +28,8 @@
 
 ## Phase log
 - [x] Phase 0: folder structure, STATUS, METHOD created.
-- [ ] Phase 1: 12 area files + gaps_master.md
-- [ ] Phase 2: candidates.md (40+)
+- [x] Phase 1: 12 area files + gaps_master.md
+- [x] Phase 2: candidates.md (56)
 - [ ] Phase 3: screening notes + rejected.md
 - [ ] Phase 4: deep dives (15–20)
 - [ ] Phase 5: adversarial reviews
@@ -37,5 +37,5 @@
 - [ ] Phase 7: verification + README
 
 ## Next actions
-1. Phase 1 wave B (areas 7–12) running.
-2. Then merge into gaps_master.md.
+1. Phase 3 screening: wave 1 = batches B1–B6, wave 2 = B7–B11 (batch column in candidates.md).
+2. Lead writes rejected.md from screening verdicts, sharpens INCREMENTAL ideas, picks 15–20 survivors.
