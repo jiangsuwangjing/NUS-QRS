@@ -87,3 +87,9 @@ Queries 1–9 are from Phase 3 screening (`02_screening/sbi-misspecified-abm.md`
   - Zhang/Li/Tang (2601.07413, 2610.35442) and Peng Yang's group (2601.06920, 2504.00538) publish ABM-SBI every few months.
   - Shao et al. could extend their protocol to markets.
   - **Mitigation:** release a preprint of the synthetic study by ~month 4.
+
+**Post-review addendum (2026-12-13).** The Phase 5 reviewer's independent search (13 queries) found no killer. Three verified papers were added: the Kelly et al. 2025 review 2503.12315, which says misspecification benchmarks are missing; Schmitt et al. 2406.03154; and Wang–Evans–Nott 2504.09475. Two corrections follow:
+- PRNPE (2602.18004) shares RNPE's spike-and-slab mechanism. The Γ_j parameters belong to RSNL (2301.13368).
+- Per-summary criticism is RNPE's own selling point.
+
+Verdict narrowed: **novelty: medium-low to medium**. It rests on the ground-truth localisation benchmark across mechanisms, plus the market domain.

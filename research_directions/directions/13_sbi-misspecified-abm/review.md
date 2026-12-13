@@ -126,3 +126,43 @@ Sources used: OpenAlex, WebSearch (general, extended, SSRN), Semantic Scholar, a
    - Target ICAIF 2027 only, and cite 2503.12315, 2406.03154 and 2504.09475.
 
 ## Author response
+
+**Novelty attack**
+- *Per-summary criticism is RNPE's pitch; PRNPE also claims diagnosis.* **Accepted** — changed the title, pitch, Contribution type, Gap and Scores. The contribution is now framed as a systematic ground-truth localisation benchmark across mechanisms, plus the market domain, not as a new "fingerprint" idea. Novelty is justified as "medium, low end".
+- *The finance finding may already be known (BH clustering, ZI memory).* **Accepted** — changed Problem & motivation and Expected results. The known gaps now serve as pipeline checks. The claimed finance contribution is regime-dependence, and facts reachable only at boundary θ.
+- *Missing related work: 2503.12315, 2406.03154, 2504.09475.* **Accepted** — all three verified with `lit.py verify` (2026-12-13) and added to related_work.md (§3), references.bib, Gap, Novelty delta and the reading list. 2503.12315's statement that benchmarks are missing now motivates the paper. 2406.03154 and 2504.09475 form the global detection/conflict gate (arm F).
+- *Arm D mis-described: PRNPE uses spike-and-slab, Γ belongs to RSNL; GB-NPE and MMD statistics give no per-summary output.* **Accepted** — confirmed with `lit.py text 2602.18004`, which says it "precondition[s] simulations… then fit[s]" RNPE with spike-and-slab. Changes:
+  - PRNPE is now a variant of the RNPE arm.
+  - RSNL (2301.13368) is the independent Γ_j arm (D).
+  - GB-NPE is optional and used for calibration only.
+  - Huang et al.'s MMD statistics are dropped from the arms.
+  - The Gap and related_work.md text are fixed.
+
+**Evaluation attack**
+1. *Ill-defined culprit labels.* **Accepted** — changed Proposed approach. Labels are now operational and pre-registered: marginal and conditional (QRF) 1−α support of m's prior-predictive simulations, with an α sweep, committed before E2. They are independent of the injection, so cross-model data now has labels. Two single-summary injections were added: sign permutation within volatility buckets, and volatility rescaling. Extra flagged summaries are reported.
+2. *θ\* differs across arms.* **Accepted** — the primary metric is now arm-neutral predictive CRPS / energy score. Coverage is reported against each arm's own target. NPE is scored predictively only.
+3. *Next-window PPC confounds drift.* **Accepted** — added three things to E3: a within-window alternate-block check, a GARCH-t/HAR-RV adequacy reference on the same summaries, and sharpness (width, CRPS, energy score) reported with coverage. **Partially addressable only:** drift can be bounded by these contrasts, not removed. This is stated in the Scores (Risk 3→2).
+4. *Power / ~2-window sealed hold-out.* **Accepted** — changed E3 and Data:
+   - 125-day windows over 2000–2026 on S&P 500 plus 3–4 indices;
+   - crypto weekly 1-minute windows (Chiarella) as the main statistical test bed, with ~200 sealed hold-out weekly windows.
+   - Caveat: the daily equity hold-out is still small (~4 windows per index). Equity claims are therefore descriptive. The extra Yahoo index tickers are marked [unverified] until cached in M1.
+5. *Arbitrary thresholds / Beta aggregation.* **Accepted** — the hierarchical Beta model is dropped. Thresholds are pre-registered, and maps are shown over a sweep (0.3–0.9; 50–95%).
+6. *Missing baselines.* **Accepted** — per-summary prior- and posterior-predictive p-values are now a full arm (E). (C)/(D) vs (E) is the key test, and failure mode (b) says plainly that if p-values match, robust-SBI adds nothing to localisation. The Schmitt MMD detector was added as a gate. Wasserstein ABC-SMC is kept. The SMD baseline was dropped for length.
+7. *Dev slices inside the evaluation period.* **Accepted** — the 2015–16 and 2020 dev slices are excluded from reported E3 numbers.
+8. *Transaction costs.* No change needed (agreed: N/A).
+
+**Feasibility attack**
+1. *FRED starts 2016-12; bookTicker only ~2023-06→2024-03.* **Accepted** — the Data section was corrected:
+   - The earlier claim ("last 10 years", bookTicker "exists for 2024… 404 Nov 2026") was incomplete. The reviewer's dates are now used.
+   - Yahoo is cached in M1.
+   - bookTicker is used only in the PGPS/ZI appendix, with no regime claims.
+2. *LOB models have no matching equity data; U-shape ill-defined for crypto.* **Accepted** — PGPS/ZI moved to an appendix with trade/kline summaries. The U-shape summary was dropped. FI-2010 and LOBSTER were removed.
+3. *Compute underestimated.* **Accepted** — recomputed in Compute & timeline:
+   - E2 is reduced to 2 ABMs × 5 injections × 3 severities. That gives ≈150 CPU-h for RNPE (100 obs/cell), a similar amount for PRNPE, and ≈225 CPU-h for RSNL (30 obs/cell, ~15 min each).
+   - E3 is ≈400–600 CPU-h.
+   - The total is ~1,000 CPU-h (~5–6 days on 8 cores).
+   - The RSNL per-observation time is my estimate [unverified until M3].
+4. *Scope too large for solo, 7 months.* **Accepted** — adopted the reviewer's MVP: BH + Chiarella daily; NPE, noise-NPE, RNPE (+PRNPE variant), RSNL and the p-value arm; GB-NPE optional; LOB models in an appendix.
+5. *NeurIPS 2027 main track unrealistic.* **Accepted** — dropped. ICAIF 2027 is the only primary target. The fallback is KDD 2028 ADS cycle 1 or a NeurIPS workshop.
+
+**Score:** 26.0 → 25.0/37.5 (Novelty 3, Significance 3, Feasibility 4, Venue 4, Risk 2, Time 4).

@@ -8,7 +8,7 @@ Where an author revision already ran, its post-review score was used. Deep-dive 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 01 | graph-placebo-test | industry/firm + stats | 3 | 3 | 4 | 4 | 3 | 4 | **26.0** | 5 (6–7 ICAIF) | keep |
 | 2 | 08 | hedging-benchmark-power | derivatives | 3 | 3 | 4 | 4 | 3 | 4 | **26.0** | 5 | keep |
-| 3 | 13 | sbi-misspecified-abm | generative/simulation | 3 | 3 | 4 | 4 | 3 | 4 | **26.0** | 5 (3 NeurIPS) | keep |
+| 3 | 13 | sbi-misspecified-abm | generative/simulation | 3 | 3 | 4 | 4 | 2 | 4 | **25.0** | 5 (3 NeurIPS) | keep |
 | 4 | 05 | post-publication-survival-audit | stats + asset pricing | 3 | 3 | 4 | 4 | 3 | 3 | **25.0** | 5 (6 ICAIF) | keep |
 | 5 | 02 | edgar-supply-chain-graph | industry/firm | 3 | 3 | 4 | 4 | 3 | 3 | **25.0** | 5 (~7 rescoped) | keep |
 | 6 | 16 | report-judge-validity | NLP/LLM agents | 3 | 3 | 4 | 4 | 2 | 4 | **25.0** | 5 | keep (LLM-agent #1) |
