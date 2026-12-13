@@ -25,10 +25,10 @@ Every entry was verified on 2026-12-12 with `lit.py verify` (arXiv or Crossref) 
 7. [InterCorpRel-LLM: Enhancing Financial Relational Understanding with Graph-Language Models](https://arxiv.org/abs/2510.09735) (arXiv preprint, 2025), by Sun et al.
    - What it does: GNN+LLM supply-relation prediction trained on FactSet.
    - Relation: shows the demand for supply-relation labels. EDGAR-SCG offers a public substitute.
-8. [FinReflectKG: Agentic Construction and Evaluation of Financial Knowledge Graphs](https://arxiv.org/abs/2508.17906) (ACM ICAIF, 2025), by Arun et al.
+8. [FinReflectKG: Agentic Construction and Evaluation of Financial Knowledge Graphs](https://arxiv.org/abs/2508.17906) (ACM ICAIF, 2025, [doi](https://doi.org/10.1145/3768292.3770363)), by Arun et al.
    - What it does: an open KG from the latest S&P 100 10-Ks.
    - Relation: open, but a single year, a small universe, and not focused on supply chains.
-9. [CompanyKG: A Large-Scale Heterogeneous Graph for Company Similarity Quantification](https://arxiv.org/abs/2306.10649) (IEEE Trans. Big Data; arXiv 2023), by Cao et al.
+9. [CompanyKG: A Large-Scale Heterogeneous Graph for Company Similarity Quantification](https://arxiv.org/abs/2306.10649) (arXiv preprint, 2023; arXiv comment says IEEE Trans. Big Data), by Cao et al.
    - What it does: a static company-similarity graph with benchmark tasks.
    - Relation: a format precedent for a released firm graph with tasks. It is static and has no customer–supplier edges.
 10. [EDGAR-CORPUS: Billions of Tokens Make The World Go Round](https://arxiv.org/abs/2109.14394) (ECONLP @ EMNLP, 2021), by Loukas et al.
