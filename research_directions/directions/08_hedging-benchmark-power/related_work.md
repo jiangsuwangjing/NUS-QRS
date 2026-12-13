@@ -38,7 +38,7 @@ Every entry was checked on 2026-12-12: DOIs with `lit.py verify` (Crossref), arX
 
 ## D. Inference tools
 25. [A Reality Check for Data Snooping](https://doi.org/10.1111/1468-0262.00152) (Econometrica, 2000). White. **Relation:** RC across hedgers.
-26. [A Test for Superior Predictive Ability](https://doi.org/10.1198/073500105000000063) (JBES, 2005). Hansen. **Relation:** main joint test.
+26. [A Test for Superior Predictive Ability](https://doi.org/10.1198/073500105000000063) (JBES, 2005). Hansen. **Relation:** joint test for mean-type scores only (the primary ES test uses StepM; corrected in Phase 7).
 27. [Stepwise Multiple Testing as Formalized Data Snooping](https://doi.org/10.1111/j.1468-0262.2005.00615.x) (Econometrica, 2005). Romano, Wolf. **Relation:** identifies which hedgers beat WW.
 28. [The Model Confidence Set](https://doi.org/10.3982/ECTA5771) (Econometrica, 2011). Hansen, Lunde, Nason. **Relation:** set of best hedgers per window.
 29. [The Stationary Bootstrap](https://doi.org/10.1080/01621459.1994.10476870) (JASA, 1994). Politis, Romano. **Relation:** resampling for all tests and power simulations.

@@ -73,3 +73,80 @@ Sources: arXiv (API + web), OpenAlex, Semantic Scholar (screening), Google-style
 - **Long-window counterexample:** 2510.09247 (nearly 17 years OOS, Sharpe/IR metrics) is now in the gap section and the novelty table.
 - **2608.20842** (generator choice reorders hedgers) now motivates running each hedger under its own and the common protocol.
 - The verdict is unchanged (**novelty: medium**). No killer was found by the reviewer or in this revision.
+
+## Phase 7 citation audit (2026-12-13)
+Method: DOIs via `lit.py verify` (Crossref); arXiv ids via the arXiv abstract page (`citation_title`/`citation_author`/`citation_date` meta tags; the export API returned HTTP 429 → "verified via abs page"); other URLs fetched once. Every id found in proposal.md, related_work.md, novelty_check.md, review.md and references.bib was checked against the title/authors/year claimed.
+
+**arXiv ids (34; all verified via abs page, all match title/authors/year in the bib and text):**
+
+| id | status | fix |
+|---|---|---|
+| 1911.05620 Ruf & Wang review 2019 | OK | — |
+| 2004.08891 Ruf & Wang (arXiv of JBES 2021) | OK | — |
+| 2103.01775 Imaki et al. NTBN | OK | — |
+| 2107.12041 Alexander, Chen, Imeraj | OK | — |
+| 2111.03477 Chen & Li, "Data-driven Hedging of Stock Index Options via Deep Learning" (review.md search log only) | OK | — |
+| 2407.14736 François et al. | OK; FRL venue confirmed via OpenAlex (doi:10.1016/j.frl.2024.106590) | — |
+| 2407.21138 François et al., IV-surface feedback (search logs only) | OK | — |
+| 2504.05521 Neagu, Godin, Kosseim | OK | — |
+| 2504.06208 François et al. | OK | — |
+| 2505.06383 Paskaramoorthy et al. | OK | — |
+| 2506.07299 Buehler, Horvath, Limmer, Schmidt (review.md log only) | OK | — |
+| 2508.14757 He, Sutter, Gonon | OK; "NeurIPS 2025" confirmed by abs-page comment | — |
+| 2510.09247 Bracha, Sakowski, Michańków | OK | — |
+| 2512.12420 Lucius et al. (6 authors) | OK | — |
+| 2603.10137 Poddar | OK | — |
+| 2603.29994 Arzel, Lehdili | OK | — |
+| 2604.15531 Nikolopoulos | OK | — |
+| 2605.21696 Zernikov | OK | — |
+| 2607.13353 Godin | OK | — |
+| 2607.25258 Sakuma | OK | — |
+| 2608.18120 Guo, Wang, Zhang, Tradable Itô Signatures (review.md log only) | OK (abs page/OpenAlex date 2026-07-14) | — |
+| 2608.20842 Hashimoto et al. | OK | — |
+| 2608.27734 Gençay | OK | — |
+| 2608.29025 Kumar | OK | — |
+| 2609.02014 Zhang, Godin | OK | — |
+| 2609.13402 Han et al., diffusion vol surfaces (review.md log only) | OK | — |
+| 2609.34474 Dupret, Hainaut, Motte | OK | — |
+| 2610.07162 Schneider et al. | OK | — |
+| 2611.00958 Zhong | OK | — |
+| 2611.10956 Chen, Cheng, Hull, Li, Poulos, Shi, Veneris, Wang | OK (8 authors) | — |
+| 2611.25870 Aaslund et al. | OK | — |
+| 2611.26652 Cherrat, Kazdaghli, Kerenidis | OK | — |
+| 2611.32790 Colombi, Di Francesco, Rossi | OK | — |
+| 2611.40654 Bhambu et al. | OK | — |
+
+**DOIs (28; all `lit.py verify` OK, title/authors/year/venue match):** 10.1007/s10479-025-06867-3 (Cont & Vuletić), 10.1007/s10614-026-11415-7 (Liu et al.), 10.1016/j.ijforecast.2018.09.010 (Kazak & Pohlmeier), 10.1016/j.jbankfin.2021.106277 (Nian et al.), 10.1016/j.jeconom.2018.10.008 (Patton, Ziegel, Chen), 10.1016/j.jfs.2026.101535 (Egebjerg), 10.1080/01621459.1994.10476870 (Politis & Romano), 10.1080/07350015.2021.1931241 (Ruf & Wang), 10.1080/14697688.2019.1571683 (Buehler et al.), 10.1080/14697688.2022.2136037 (Mikkilä & Kanniainen), 10.1111/1467-9965.00034 (Whalley & Wilmott), 10.1111/1468-0262.00152 (White), 10.1111/j.1468-0262.2005.00615.x (Romano & Wolf), 10.1111/j.1540-6261.1985.tb02383.x (Leland), 10.1145/3768292.3770347 (ProtoHedge), 10.1145/3858063.3858697 (FNUG), 10.1145/3858063.3858759 (Benhamou et al.), 10.1145/3858063.3858769 (Li, Guo, Luk), 10.1198/073500105000000063 (Hansen SPA), 10.1214/16-aos1439 (Fissler & Ziegel), 10.1214/aos/1176347265 (Künsch), 10.21314/jor.2000.038 (Rockafellar & Uryasev), 10.2139/ssrn.3000465 (Patton et al. SSRN 2017), 10.2139/ssrn.7764318 (Shcherbyna), 10.3390/jrfm18090497 (Huang & Lawryshyn), 10.3905/jfds.2020.1.052 (Cao et al.), 10.3905/jfds.2023.1.125 (Imaki et al.), 10.3982/ECTA5771 (MCS; Crossref lists no authors, Hansen/Lunde/Nason per OpenAlex — consistent).
+
+**Other URLs:** optionsdx.com BTC and SPX product pages → HTTP 200 (`curl -sIL`); Deribit history API (`get_last_trades_by_currency_and_time`, BTC options, 2024-11-30/12-01 window) → GET returned trade JSON, so Nov–Dec 2024 data are still retained today (HEAD returns 400).
+
+**Fixes:** 1 — related_work.md #26 said SPA is the "main joint test"; corrected to "mean-type scores only" to match the revised proposal (StepM is primary). No wrong title/author/year/venue found; nothing removed; references.bib already matches (all 54 entries verified above). No [unverified] item is used as evidence.
+
+## Phase 7 novelty re-check (2026-12-13)
+arXiv export API returned HTTP 429, so arXiv was searched through arxiv.org advanced search with a submitted-date filter 2026-06-13 → 2026-12-13, sorted newest first.
+
+| # | source | query (window 2026-06-13→2026-12-13) | hits | relevant |
+|---|---|---|---|---|
+| P7-1 | arxiv.org advanced search | hedging benchmark | 74 | 0 threats. Hedging-related: 2611.32790, 2608.29025, 2609.02014, 2609.13402, 2608.18120 (known); new: 2611.10333 (Chan & Chu, objective-diversified hedge ratios for stock–market hedging, ES among objectives; not options, no benchmark/joint test/power), 2606.26731 (Sakuma, robust HVA for no-trade bands; simulated), 2612.02887 (MOT robust pricing) |
+| P7-2 | arxiv.org advanced search | deep hedging | 23 | 0 threats; all known except 2609.33767 (Tan, Roberts, Zohren, options *trading* with Greek-neutrality penalty; not a hedging benchmark), 2608.01208 (XVA deep hedging) |
+| P7-3 | arxiv.org advanced search | option hedging transaction costs | 4 | 0 new relevant (2612.01659 superhedging theory) |
+| P7-4 | arxiv.org advanced search | hedging "statistical power" | 0 | 0 |
+| P7-5 | arxiv.org advanced search | expected shortfall test power | 1 | 0 (energy paper) |
+| P7-6 | arxiv.org advanced search | deep hedging real data expected shortfall bootstrap | 0 | 0 |
+| P7-7 | arxiv.org advanced search | Whalley Wilmott | 1 | 2608.29025 only |
+| P7-8 | OpenAlex (from 2026-06-13) | benchmark deep hedging real option data statistical power expected shortfall multiple testing | 227 (top 15) | 0 threats: known arXiv items (2610.07162, 2608.18120), Comp. Econ. diffusion RL (known), and low-quality/unrelated journal items |
+
+New papers looked at by abstract (abs page): 2611.10333, 2609.33767, 2606.26731. None proposes a real-quote multi-hedger benchmark, a joint ES test across published hedgers, or an ES power/design table.
+
+**Verdict: unchanged — NOVEL (novelty: medium). No new threat.** 2611.10956 (Chen et al.) and Kazak & Pohlmeier (2019) remain the closest work.
+
+## Phase 7 format check (2026-12-13)
+| # | criterion | result | reason |
+|---|---|---|---|
+| 1 | proposal follows template, ≤2,800 words, Scores with weighted total | PASS | All 13 template headings + header fields present; `wc -w` = 2,800 (at the limit); Scores table ends with weighted total 25.0/37.5 |
+| 2 | related_work ≥15 annotated, verified papers incl. closest 3–5 | PASS | 44 annotated entries, all verified in the audit above; closest (Kumar, Chen et al., FNUG, Neagu et al., Bracha et al.) included |
+| 3 | novelty_check ≥8 queries, ≥3 sources, ≥2 last-6-months, traversal on 2 closest, comparison table, verdict | PASS | 33 + 8 Phase-7 queries over arXiv, OpenAlex, Semantic Scholar, WebSearch; 7 + 8 restricted to last 6 months; forward/backward on Kumar and FNUG; table and verdict present |
+| 4 | every dataset link opened, cost and licence stated, WRDS flagged | PASS (caveat) | OptionsDX pages 200 and Deribit API live today; Tardis/Yahoo/VIX checked in Phase 5; costs stated; OptionsDX licence stated as "not stated by vendor; written request" with fallback; OptionMetrics flagged [WRDS] |
+| 5 | every citation passes verification | PASS | 34 arXiv ids + 28 DOIs + 3 URLs verified; 0 failures |
+| 6 | fresh-reviewer review.md with Author response covering every required change | PASS | Required changes 1–3 (all sub-items) answered in Author response |
+| 7 | timeline reaches a first submittable result for a 2027 deadline on one consumer GPU | PASS | Classical-pair design table by Mar 2027; ICAIF 2027 submission Aug 2027; ~2 GPU-weeks of small models |
