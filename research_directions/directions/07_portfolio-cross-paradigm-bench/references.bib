@@ -1,4 +1,5 @@
 % Built from `lit.py verify` (Crossref / arXiv) output and fetched arxiv.org/abs and NeurIPS proceedings pages, 2026-12-12.
+% Phase 7 (2026-12-13): every arXiv id and DOI re-run through `lit.py verify` (all OK); venues/DOIs added for PyEPO, INISTA, FinWorld, Costa-Iyengar, TradeMaster.
 % Long author lists abbreviated with "and others" where the source listed more than ~8 authors.
 
 % ---- Closest work ----
@@ -47,7 +48,7 @@
   title={TradeMaster: A Holistic Quantitative Trading Platform Empowered by Reinforcement Learning},
   author={Sun, Shuo and Qin, Molei and Zhang, Wentao and Xia, Haochong and Zong, Chuqiao and Ying, Jie and Xie, Yonggang and Zhao, Lingxuan and Wang, Xinrun and An, Bo},
   booktitle={Advances in Neural Information Processing Systems 36 (NeurIPS 2023) Datasets and Benchmarks Track},
-  year={2023},
+  year={2023}, doi={10.52202/075280-2576},
   url={https://proceedings.neurips.cc/paper_files/paper/2023/hash/b8f6f7f2ba4137124ac976286eacb611-Abstract-Datasets_and_Benchmarks.html}
 }
 @misc{liu2022finrlmeta,
@@ -61,15 +62,17 @@
   author={Wang, Keyi and Holzer, Nikolaus and Xia, Ziyi and Cao, Yupeng and Gao, Jiechao and Walid, Anwar and Xiao, Kairong and Liu, Xiao-Yang},
   year={2025}, eprint={2504.02281}, archivePrefix={arXiv}
 }
-@misc{zhang2025finworld,
+@inproceedings{zhang2025finworld,
   title={FinWorld: An All-in-One Open-Source Platform for End-to-End Financial AI Research and Deployment},
   author={Zhang, Wentao and Zhao, Yilei and Zong, Chuqiao and Wang, Xinrun and An, Bo},
-  year={2025}, eprint={2508.02292}, archivePrefix={arXiv}
+  booktitle={Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1},
+  year={2026}, doi={10.1145/3770854.3785689}, eprint={2508.02292}, archivePrefix={arXiv}
 }
-@misc{velay2023robustness,
+@inproceedings{velay2023robustness,
   title={Benchmarking Robustness of Deep Reinforcement Learning approaches to Online Portfolio Management},
   author={Velay, Marc and Doan, Bich-Li{\^e}n and Rimmel, Arpad and Popineau, Fabrice and Daniel, Fabrice},
-  year={2023}, eprint={2306.10950}, archivePrefix={arXiv}, note={INISTA 2023}
+  booktitle={2023 International Conference on Innovations in Intelligent Systems and Applications (INISTA)},
+  year={2023}, doi={10.1109/inista59065.2023.10310402}, eprint={2306.10950}, archivePrefix={arXiv}
 }
 @misc{lin2026ppo,
   title={Beyond Model Capacity: An Empirical Study of PPO for Portfolio Allocation},
@@ -89,10 +92,12 @@
   journal={Journal of Artificial Intelligence Research},
   year={2024}, volume={80}, pages={1623--1701}, doi={10.1613/jair.1.15320}
 }
-@misc{tang2022pyepo,
+@article{tang2022pyepo,
   title={PyEPO: A PyTorch-based End-to-End Predict-then-Optimize Library for Linear and Integer Programming},
   author={Tang, Bo and Khalil, Elias B.},
-  year={2022}, eprint={2206.14234}, archivePrefix={arXiv}
+  journal={Mathematical Programming Computation},
+  year={2024}, volume={16}, pages={297--335}, doi={10.1007/s12532-024-00255-x},
+  eprint={2206.14234}, archivePrefix={arXiv}
 }
 @misc{agrawal2019cvxpylayers,
   title={Differentiable Convex Optimization Layers},
@@ -101,13 +106,14 @@
 }
 @misc{wang2026spo,
   title={Smart Predict--then--Optimize Paradigm for Portfolio Optimization in Real Markets},
-  author={{Wang Yi} and Hasuike, Takashi},
-  year={2026}, eprint={2601.04062}, archivePrefix={arXiv}
+  author={Wang, Yi and Hasuike, Takashi},
+  year={2026}, eprint={2601.04062}, archivePrefix={arXiv},
+  note={arXiv lists the first author as ``Wang Yi''; same author as arXiv:2605.01176}
 }
 @inproceedings{lee2025dflmvo,
   title={Return Prediction for Mean-Variance Portfolio Selection: How Decision-Focused Learning Shapes Forecasting Models},
   author={Lee, Junhyeong and Jeon, Haeun and Bae, Hyunglip and Lee, Yongjae},
-  booktitle={Proceedings of the ACM International Conference on AI in Finance (ICAIF)},
+  booktitle={Proceedings of the 6th ACM International Conference on AI in Finance (ICAIF)},
   year={2025}, doi={10.1145/3768292.3770423}, note={arXiv:2409.09684}
 }
 @misc{abouhamad2026constrained,
@@ -115,10 +121,11 @@
   author={Abou Hamad, Christian and Delacour, Dorian and Gourgues-Nassans, Theodore and Handouka, Carl and Pena, Lucien and Bongiorno, Christian},
   year={2026}, eprint={2612.02021}, archivePrefix={arXiv}
 }
-@misc{costa2022dre2e,
+@article{costa2022dre2e,
   title={Distributionally Robust End-to-End Portfolio Construction},
   author={Costa, Giorgio and Iyengar, Garud N.},
-  year={2022}, eprint={2206.05134}, archivePrefix={arXiv}
+  journal={Quantitative Finance},
+  year={2023}, doi={10.1080/14697688.2023.2236148}, eprint={2206.05134}, archivePrefix={arXiv}
 }
 @article{uysal2023e2erb,
   title={End-to-end risk budgeting portfolio optimization with neural networks},
@@ -233,4 +240,17 @@
   author={Li, Bin and Hoi, Steven C. H.},
   booktitle={Proceedings of the 29th International Conference on Machine Learning (ICML)},
   year={2012}, eprint={1206.4626}, archivePrefix={arXiv}
+}
+
+% ---- Added in Phase 7 novelty re-check (lit.py verify OK, 2026-12-13) ----
+@inproceedings{jeon2026sparsetangent,
+  title={Decision-focused Sparse Tangent Portfolio Optimization},
+  author={Jeon, Haeun and Choi, Seunghoon and Bae, Hyunglip and Lee, Yongjae and Kim, Woo Chang},
+  booktitle={International Conference on Machine Learning (ICML)},
+  year={2026}, eprint={2607.00581}, archivePrefix={arXiv}, note={Venue from arXiv comment ``ICML 2026''}
+}
+@misc{wang2026gove2e,
+  title={Learning tilt intensity and direction in end-to-end portfolio optimization with dual-space governance},
+  author={Wang, Huijia and Stefanidis, Angelos and Jiang, Zhengyong and Su, Jionglong},
+  year={2026}, eprint={2612.12578}, archivePrefix={arXiv}
 }

@@ -32,7 +32,7 @@ I ran these independently of novelty_check.md, with different phrasings. Sources
 - **No paper kills the idea.** FinCutBench 2611.11588 remains the closest neighbour, and its language = market confound is real, per the author's own full-text read. I did not re-read FinCutBench myself, but its stated limitations match the proposal's summary.
 - **Missing citations:**
   - Yao et al. EMNLP 2024 (cross-lingual contamination). It directly predicts that leakage passes through translation, so β₃ ≈ 0. Pair it with OWL.
-  - MemGuard-Alpha 2603.26797 (Roy & Roy, arXiv 2026, verified). It is a US memorisation filter that also discusses Cao et al.'s foreign bias.
+  - MemGuard-Alpha 2603.26797 (Roy & Roy, arXiv 2026, verified). It is a US memorisation filter that also discusses Cao et al.'s foreign bias. [Phase 7: the Cao et al. link is not in the abstract and no arXiv HTML full text was available, so it is unconfirmed; it is not used as evidence.]
 - **The novelty is modest for an NLP audience.** An EMNLP reviewer will see "cross-lingual memorisation, already shown (OWL, Yao et al., 2502.17955), now on finance text". The finance outcome and the timed-fact design are the real novelty and must be put up front.
 - **Scoop risk is moderate.** The FinCutBench group already has CN/EN boundaries per model and has the obvious next step in its limitations.
 
@@ -114,3 +114,5 @@ _Author revision, 2026-12-13. Pre-review score 25.5 → post-review 25.0 / 37.5.
 - *Over-scoped timeline.* **Accepted.** HK-only, 5 months to ARR. M1 is budgeted for the econometrics (DiD, RI). KR/US/JP move to an ICAIF extension.
 
 **Required changes 1–3:** all **Accepted** as above. The one exception is the retry of the older LAP citers (tool cap), which stays partly open.
+
+_Phase 7 (2026-12-13):_ the open item is closed. `lit.py cites 2512.23847 n=100` listed all 46 LAP citers; the 21 older ones were screened by title (abstracts via OpenAlex where available), and none varies language with the market fixed or contrasts model origin. See novelty_check.md, "Phase 7 novelty re-check".

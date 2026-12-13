@@ -6,23 +6,23 @@
 **Contribution type:** (d) benchmark / resource + (f) evaluation / negative-result audit
 
 **Target venues + 2027 deadlines:**
-- **ACM ICAIF 2027 (primary).** 2027 TBA, expect ~early Aug 2027 (ICAIF 2026: 2 Aug, extended to 9 Aug). Its finance-literate reviewers value cost and mandate realism. The data are all existing public data, so the resource is a protocol plus a package, which fits ICAIF better than a D&B track.
+- **ACM ICAIF 2027 (primary).** 2027 TBA, expect ~early Aug 2027 (ICAIF 2026: 2 Aug, extended to 9 Aug). Its finance-literate reviewers value cost and mandate realism; a protocol-plus-package resource on existing public data fits ICAIF better than a D&B track.
 - **NeurIPS 2027 Evaluations & Datasets:** 2027 TBA, expect ~early May 2027 (2026: 6 May). US-only, 2-mandate cut only.
 - **KDD 2028 D&B cycle 1** (2028 TBA, expect ~late Jul 2027), after graduation, if a live leaderboard and datasheet are maintained. KDD 2027 D&B cycle 2 (paper 25 Jan 2027, verified 2026-12-12) is infeasible.
 
 ## Problem & motivation
 **Finance.** Allocators choose between four families: (i) optimization-layer DFL, which trains a predictor *through* a mean-variance problem; (ii) direct E2E policies, which map features to weights under a utility loss; (iii) model-free deep RL; (iv) classical rules. Out of sample, 1/N is hard to beat ([DeMiguel, Garlappi & Uppal, RFS 2009](https://doi.org/10.1093/rfs/hhm075)). Recent evidence repeats this piecemeal:
 - DRL does not beat 1/N ([Kruthof & Müller, FRL 2025](https://doi.org/10.1016/j.frl.2025.106866)), and seed variance swamps leaderboard gaps ([Grądzki, JFDS 2026](https://doi.org/10.1016/j.jfds.2026.100205)).
-- E2E rankings flip net of costs ([Pollok & Robik, 2607.00475](https://arxiv.org/abs/2607.00475)).
-- Forecasters behind a constrained QP lose money at 20 bps ([2606.09420](https://arxiv.org/abs/2606.09420)); calibrated MVO beats DL/DRL hybrids ([2604.24486](https://arxiv.org/abs/2604.24486)).
+- E2E policies beat simple rules only unevenly, and their ranking flips net of costs ([Pollok & Robik, 2607.00475](https://arxiv.org/abs/2607.00475)).
+- Forecasters behind a constrained QP lose money at 20 bps ([2606.09420](https://arxiv.org/abs/2606.09420)); calibrated MVO edges DL hybrids on Sharpe (1.09 vs ≤ 1.07, untested; [2604.24486](https://arxiv.org/abs/2604.24486)).
 
 So "classical wins" is not new. Unknown: whether *DFL layers* change it, and whether family rankings depend on the mandate.
 
-**ML.** DFL portfolio papers compare almost only against predict-then-optimize (PtO) ([2601.04062](https://arxiv.org/abs/2601.04062)); DRL papers against other RL agents ([TradeMaster, NeurIPS 2023 D&B](https://proceedings.neurips.cc/paper_files/paper/2023/hash/b8f6f7f2ba4137124ac976286eacb611-Abstract-Datasets_and_Benchmarks.html)). The ML question: where should structure be injected (loss, layer or reward) when the objective is known exactly?
+**ML.** DFL portfolio papers compare mainly against predict-then-optimize (PtO) and max-Sharpe MVO ([2601.04062](https://arxiv.org/abs/2601.04062)); DRL papers against other RL agents ([TradeMaster, NeurIPS 2023 D&B](https://proceedings.neurips.cc/paper_files/paper/2023/hash/b8f6f7f2ba4137124ac976286eacb611-Abstract-Datasets_and_Benchmarks.html)). The ML question: where should structure be injected (loss, layer or reward) when the objective is known exactly?
 
 ## Gap in the literature
 - **DFL benchmarks use stylised portfolios.** [Geng et al. (2311.07633, NeurIPS 2024 D&B)](https://arxiv.org/abs/2311.07633) benchmark 11 PtO/PnO methods on 8 problems, one of them a Markowitz QP on 50 Quandl stocks scored by regret. It finds PnO beats PtO on 7 of 8. It has no costs, mandates, RL/E2E/classical arms, or Sharpe/utility inference. [Mandi et al. (JAIR 2024)](https://doi.org/10.1613/jair.1.15320) is similar.
-- **Finance benchmarks are single-paradigm.** TradeMaster and FinWorld ([2508.02292](https://arxiv.org/abs/2508.02292)) are RL-centred. QuantBench ([2504.18600](https://arxiv.org/abs/2504.18600)) has E2E allocation and MVO but no differentiable-layer DFL. 2606.09420 is the most rigorous: CRSP, a constrained QP with turnover/beta/industry controls, cost sweeps and SMAA. It is still PtO-only, with no DFL, E2E or RL arm.
+- **Finance benchmarks are single-paradigm.** TradeMaster and FinWorld ([2508.02292](https://arxiv.org/abs/2508.02292)) are RL-centred. QuantBench ([2504.18600](https://arxiv.org/abs/2504.18600)) has E2E allocation and MVO but no differentiable-layer DFL. 2606.09420 is the most rigorous: CRSP, a constrained QP with turnover/beta/industry controls, cost sweeps, SMAA and MCS among its forecasters. It is still PtO-only, with no DFL, E2E or RL arm.
 - **Cross-family comparisons lack inference and fairness.** 2604.24486 compares DL/DRL families to EW, 60/40 and MVO, but has no costs in training, no significance tests and one mandate. Other studies are two-paradigm (DRL vs MVO, [2602.17098](https://arxiv.org/abs/2602.17098); SPO vs PtO, 2601.04062).
 - **DFL arms are rarely tuned for turnover.** [Wang & Hasuike (2605.01176)](https://arxiv.org/abs/2605.01176) show that SPO-trained portfolios inflate predictions and over-trade unless clipped or partially adjusted. A benchmark that omits this builds a straw-man DFL arm.
 - **Mandates are ignored.** [Abou Hamad et al. (2612.02021)](https://arxiv.org/abs/2612.02021) show long-only training starves covariance gradients and mandate mismatch raises realised variance by ~30%. Every benchmark uses one mandate.
@@ -49,7 +49,7 @@ Missing: DFL, E2E, DRL and classical arms under one cost model and tuning budget
 **Mandates.**
 - *Core:* M1 long-only; M2 dollar-neutral with gross ≤ 2 and a 25 bps/yr borrow fee on short notional; M4 long-only with an L1 turnover cap τ per rebalance.
 - *Secondary, US only:* M3 cardinality ≤ 10. Because M3 is non-convex, each family needs its own stated relaxation:
-  - DFL/classical: convex solve → keep the top-10 weights → re-solve on that support (gradient through the second solve only).
+  - DFL/classical: convex solve → keep the top-10 weights → re-solve on that support (gradient through the second solve only), or the smooth top-k DFL layer of [Jeon et al. (ICML 2026)](https://arxiv.org/abs/2607.00581).
   - E2E: sparsemax-then-top-k with a straight-through gradient.
   - DRL: action masking.
 - M3 is never in the primary test.
@@ -84,10 +84,10 @@ Missing: DFL, E2E, DRL and classical arms under one cost model and tuning budget
 | Work | Paradigms | Strong classical | Mandates | Costs in training | Inference unit / multiplicity | Real market data |
 |---|---|---|---|---|---|---|
 | Geng et al. 2311.07633 (NeurIPS'24 D&B) | 11 PtO/PnO (DFL) | none | 1 (budget) | no | regret only | 50 Quandl stocks, stylised |
-| Zhang et al. 2606.09420 | 15 forecasters → QP (PtO) | decile/QP | constraints, 1 mandate | QP penalty | SMAA ranks, no tests vs classical | CRSP 2018–24 |
+| Zhang et al. 2606.09420 | 15 forecasters → QP (PtO) | decile/QP | constraints, 1 mandate | QP penalty | SMAA; MCS among forecasters only | CRSP 2018–24 |
 | Ozechi et al. 2604.24486 | GNN, DRL, Transformer, AE | EW, 60/40, MVO | 1 | no | none | equities/ETFs/bonds |
 | QuantBench 2504.18600 | pipeline, E2E, MVO; no DFL | some | 1 | no | none | CN/US stocks |
-| Unstable Gains (JFDS 2026) | DRL only | 1/N-type | 1 | reward | seeds; perm., FWER, DSR | equities |
+| Unstable Gains (JFDS 2026) | DRL only | unclear (abstract) | 1 | reward | seeds; perm., FWER, DSR | equities, crypto |
 | **This work** | **DFL + E2E + DRL + classical** | **8 incl. NL-GMV, OLMAR** | **3 core + 1** | **all arms, same model** | **dates; 1 primary SPA/mandate; power-planned** | **US + ETFs (+CSI300)** |
 
 ## Data
@@ -95,8 +95,8 @@ Missing: DFL, E2E, DRL and classical arms under one cost model and tuning budget
 |---|---|---|---|
 | [Ken French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html): 49 industries daily, 100 size×BM daily, FF factors | US market (+ robustness set) | Free; vintage pinned by hash; script, no redistribution | checked 2026-12-13: zips HTTP 200 (4.18 / 15.8 MB) |
 | 12 rule-selected ETFs via Yahoo chart API (`yfinance`) | ETF market, 2007–2026 | Free; unofficial API; Yahoo ToS bars redistribution | checked 2026-12-13: HTTP 200 |
-| CSI300 bars + membership, Qlib format, [chenditc/investment_data](https://github.com/chenditc/investment_data/releases) | secondary market | Free; [Qlib](https://github.com/microsoft/qlib) MIT | release tag 2026-12-12 (575 MB). **Dated membership in `instruments/csi300.txt` not yet verified**; if absent, CSI300 is dropped |
-| [FRED](https://fred.stlouisfed.org/) DTB3, VIXCLS, USREC | risk-free; regime labels (reporting only) | Free | checked 2026-12-12: OK |
+| CSI300 bars + membership, Qlib format, [chenditc/investment_data](https://github.com/chenditc/investment_data/releases) | secondary market | Free; [Qlib](https://github.com/microsoft/qlib) code MIT; data-repo licence to confirm in M1 | release tag 2026-12-12 (575 MB). **Dated membership in `instruments/csi300.txt` not yet verified**; if absent, CSI300 is dropped |
+| [FRED](https://fred.stlouisfed.org/) DTB3, VIXCLS, USREC | risk-free; regime labels (reporting only) | Free; FRED terms (VIXCLS is Cboe data); scripts, no redistribution | checked 2026-12-12: OK |
 | Code: [cvxpylayers](https://github.com/cvxgrp/cvxpylayers), [PyEPO](https://github.com/khalil-research/PyEPO) (reproduction only), SB3 | arms | open source | checked 2026-12-12: OK |
 
 **[WRDS]:** not needed.
@@ -161,7 +161,7 @@ Skills: cvxpylayers; SB3; block bootstrap, SPA/MCS (`arch`); Sharpe-difference p
 ## Scores
 | Criterion | Score | Justification |
 |---|---|---|
-| Novelty (×2) | 2.5 | No cross-paradigm DFL+E2E+DRL+classical benchmark, but 2311.07633, 2606.09420 and 2604.24486 narrow the delta to DFL-on-the-leaderboard, the mandate axis and date-unit inference |
+| Novelty (×2) | 2.5 | No cross-paradigm DFL+E2E+DRL+classical benchmark, but 2311.07633, 2606.09420 and 2604.24486 narrow the delta to DFL-on-the-leaderboard, the mandate axis and power-planned cross-family inference |
 | Significance | 3 | The "classical wins" headline is already established; the value is the DFL comparison, the mandate dependence and a reusable, power-planned protocol |
 | Feasibility (×1.5) | 3.5 | Data free and checked; ~2,500 trainings ≈ 3–4 GPU-weeks after the cut; heavy solo engineering (differentiable env, M3 relaxations, two reproductions) |
 | Venue fit | 4 | ICAIF 2027 fits a finance-realistic benchmark; KDD D&B is weaker (no new data) |

@@ -1,13 +1,13 @@
 # Related work — memorisation-home-bias
 
-Every entry passed `lit.py verify` (arXiv or Crossref) on 2026-12-12/13. Venues come from the verify output or the arXiv comment field; where none is given, the entry says "arXiv preprint". The **closest** papers are marked ★.
+Every entry passed `lit.py verify` (arXiv or Crossref) on 2026-12-12/13 and again in the Phase 7 audit (2026-12-13; see novelty_check.md). Venues come from the verify output or the arXiv comment field; where none is given, the entry says "arXiv preprint". The **closest** papers are marked ★.
 
 ## A. Look-ahead / memorisation in LLM financial signals
 1. ★ [FinCutBench: A Continually Updated Benchmark for Measuring the Temporal Boundaries of LLM Financial Knowledge](https://arxiv.org/abs/2611.11588) (arXiv preprint, Nov 2026; Li, Wan, Hou, Deng, Yuan)
    - *What it does:* monthly CN-in-Chinese and US-in-English multiple-choice questions give per-model knowledge boundaries. It adds a downstream 30-asset ranking and earnings-recall pre/post test. App. D.3 reports home-market boundary shifts with mixed direction.
    - *Relation:* the main threat and a **tool**. We reuse its boundary estimator and question bank, and we break its language = market confound with parallel text and event fixed effects.
 2. ★ [Detecting Lookahead Bias in LLM Forecasts](https://arxiv.org/abs/2512.23847) (arXiv preprint, 2025; Gao, Jiang, Yan)
-   - *What it does:* the Lookahead Propensity (LAP) statistic and a LAP × forecast interaction test, applied to US headlines and returns.
+   - *What it does:* the Lookahead Propensity (LAP) statistic and a LAP × forecast interaction test, applied to US news headlines → returns and earnings calls → capital expenditures.
    - *Relation:* the premium definition and the third outcome view; US/English only.
 3. [The Memorization Problem: Can We Trust LLMs' Economic Forecasts?](https://arxiv.org/abs/2504.14765) (arXiv preprint, 2025; Lopez-Lira, Tang, Zhu)
    - *What it does:* shows that LLMs memorise macro and market data, and that pre-cutoff forecasting ability is not identified.
@@ -38,22 +38,31 @@ Every entry passed `lit.py verify` (arXiv or Crossref) on 2026-12-12/13. Venues 
     - *Relation:* direct motivation.
 
 32. [MemGuard-Alpha: Limits of Membership Inference for Detecting and Filtering Memorization-Contaminated Signals in LLM-Based Financial Forecasting](https://arxiv.org/abs/2603.26797) (arXiv preprint, 2026; Roy, Roy) — added after Phase 5 review
-    - *What it does:* builds a composite contamination score from five membership-inference attacks plus a temporal-proximity feature, and asks whether filtering signals on it helps once realistic costs are included. US setting.
-    - *Relation:* the closest *detection* approach. It is single-market and single-language with no origin contrast. We use natural cutoff timing with parallel text instead of MIA scores.
+    - *What it does:* builds a composite contamination score from five membership-inference attacks plus a temporal-proximity feature, and a Cross-Model Memorization Disagreement score that exploits training-cutoff variation across models; asks whether filtering signals on them helps once realistic costs are included. Seven LLMs (124M–7B), 50 S&P 100 stocks. MIA discrimination is largely a between-model scale effect (near chance after within-model normalisation), and no filter beats the unfiltered ensemble after costs. (Phase 7: wording corrected from the abstract; the earlier note omitted the cross-model cutoff score.)
+    - *Relation:* the closest *detection* approach, and it already uses cross-model cutoff variation. It is single-market and single-language with no origin contrast. Our delta is parallel text with the market fixed, an origin contrast and event fixed effects; its scale finding supports our model-level inference.
 33. [Reading or Remembering? Measuring Temporal Contamination in Language Models](https://arxiv.org/abs/2611.21554) (arXiv preprint, Nov 2026; V, G. R., Senthilkumar) — found in the LAP forward-citation check, 2026-12-13
     - *What it does:* measures memory of FOMC-text outcomes against chronologically consistent checkpoint ladders. It counts novel spans in OLMo-2's infini-gram-indexed stage-1 corpus, and finds that look-ahead premia on US GDP fall below the MDE.
     - *Relation:* (i) evidence that OLMo-2 exposure counts are obtainable; (ii) a warning that return/forecast premia are underpowered, which supports making recall M primary and pre-registering MDEs. It is US/English only.
 34. [Do AI Models Remember Indian Company Financials? Evidence on Look-Ahead Bias by Firm Size](https://doi.org/10.2139/ssrn.7666459) (SSRN working paper, 2026; Chandavarapu) — found in the LAP forward-citation check; verified title and author only, abstract not read
     - *What it does (from the title):* look-ahead bias in recall of Indian firms' financials, split by firm size.
-    - *Relation:* a non-US look-ahead study. It supports the floor-effect concern (recall concentrated in large firms) and the HSI/HSCEI gate. It has no language or origin contrast as far as the title indicates [content unverified].
+    - *Relation:* a non-US look-ahead study whose firm-size split bears on the floor-effect concern and the HSI/HSCEI gate. Its findings were not read (no abstract via OpenAlex, Crossref or Semantic Scholar in Phase 7), so it is **not used as evidence**; no language or origin contrast as far as the title indicates [content unverified].
+36. [FinForesight: A Diagnostic Backtesting Benchmark for Deep Research Systems in Financial Forecasting](https://arxiv.org/abs/2611.01621) (arXiv preprint, Nov 2026; Liu, Li, You, Zheng, Min, Zhang, Chen, Liu) — added in the Phase 7 novelty re-check
+    - *What it does:* a backtest benchmark for retrieval-based deep-research systems on Chinese, US and Hong Kong markets (sources include HKEXnews), with four forecasting tasks including event direction. Instances are generated relative to each model's cutoff; pretraining-era scores exceed post-cutoff scores in most comparisons. Its market-level appendix is descriptive (DeepSeek V4 Flash leads in CN), and its limitations note that markets differ in language coverage, so cross-market gaps are not causal.
+    - *Relation:* the first look-ahead-style benchmark found that covers HK events. It has retrieval, no language variation with the market fixed, no origin contrast and no identification of memorisation. Adjacent, not a scoop.
+37. [Temporal Leakage in LLM Backtesting: Measurement, Validation, and Adjusted Scores](https://arxiv.org/abs/2608.02985) (Transactions on Machine Learning Research, 2026; Zhang, Stadie) — added in the Phase 7 novelty re-check
+    - *What it does:* shows that comparing scores before and after a model's cutoff is uninformative on its own, because models know more about times near their cutoff ("recency mimics leakage"). It identifies leakage from a known cutoff or a matched clean control and proposes leakage-adjusted scores.
+    - *Relation:* a direct methodological warning for β₁ (the Pre main effect). Our event fixed effects compare models on the same event, and the donut and fake-cutoff placebo address recency; cited in Risks.
+38. [HindsightBench: A Black-Box Behavioral Audit Protocol for Parametric Hindsight in Time-Indexed LLM Decision Tasks](https://arxiv.org/abs/2607.18867) (arXiv preprint, Jul 2026; Jia) — listed in the Phase 4 FinCutBench traversal as "verify failed"; verified in Phase 7
+    - *What it does:* a black-box audit (date manipulation, date-recovery and outcome-recall probes) over 15 models from seven vendors on a 258-node vintage-correct macro panel. Behaviourally effective cutoffs span 22 months across vendors and precede reported dates by up to eight months.
+    - *Relation:* supports estimating ĉ_{m,ℓ} externally rather than trusting reported cutoffs; no language, market or origin contrast is reported.
 
 ## B. Model origin and country effects in LLM financial judgement
 12. ★ [When LLMs Go Abroad: Foreign Bias in AI Financial Predictions](https://doi.org/10.2139/ssrn.5440116) (SSRN working paper, 2025; Cao, Wang, Xiang)
     - *What it does:* the US model (GPT) is more optimistic and less accurate on Chinese firms than DeepSeek; injecting Chinese news removes the gap.
     - *Relation:* the same origin × market contrast, but the outcome is bias, not memorisation, and there is no cutoff design.
 13. [Impartial Intelligence? Evidence of Country-Label Sensitivity in AI Financial Analysis](https://doi.org/10.1007/s10551-026-06385-7) (Journal of Business Ethics, 2026; Motoki, Pinto)
-    - *What it does:* LLM judgements shift with the firm's country label.
-    - *Relation:* label bias; it motivates keeping firm identity fixed while varying language.
+    - *What it does:* on 30,000 synthetic transactions that differ only in country attribution (US, GB, China), LLMs assign higher fraud probabilities to China-attributed ones; the gap persists with Chinese-language prompts and across Llama and DeepSeek. (Phase 7: wording corrected from the abstract; the earlier note said only "judgements shift with the country label".)
+    - *Relation:* label bias, with a language-vs-label check but no timing or memorisation; it motivates keeping firm identity fixed while varying language.
 
 ## C. Multilingual and cross-market financial NLP
 14. [Aligning Multilingual News for Stock Return Prediction](https://arxiv.org/abs/2510.19203) (ICAIF'25 AI for Finance Symposium workshop; Wu et al.)
@@ -100,4 +109,4 @@ Every entry passed `lit.py verify` (arXiv or Crossref) on 2026-12-12/13. Venues 
 ## F. Econometrics
 29. [Difference-in-Differences with multiple time periods](https://doi.org/10.1016/j.jeconom.2020.12.001) (J. Econometrics, 2021; Callaway, Sant'Anna): heterogeneity-robust staggered DiD.
 30. [Difference-in-differences with variation in treatment timing](https://doi.org/10.1016/j.jeconom.2021.03.014) (J. Econometrics, 2021; Goodman-Bacon): why two-way-FE staggered DiD can mislead; motivates the stacked 2×2 design.
-31. [Bootstrap-Based Improvements for Inference with Clustered Errors](https://doi.org/10.1162/rest.90.3.414) (Rev. Econ. Stat., 2008; Cameron, Gelbach, Miller): wild cluster bootstrap for the few-cluster JP/KR cells.
+31. [Bootstrap-Based Improvements for Inference with Clustered Errors](https://doi.org/10.1162/rest.90.3.414) (Rev. Econ. Stat., 2008; Cameron, Gelbach, Miller): wild cluster bootstrap for few-cluster inference (within-model quantities; the JP/KR cells it was first cited for are dropped or deferred).

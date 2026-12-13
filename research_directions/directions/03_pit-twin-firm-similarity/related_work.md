@@ -36,8 +36,8 @@ Every entry was checked on 2026-12-12 for title, authors, year and venue. Checks
     - **What it does:** a PIT encoder for earnings calls, found today by arXiv search; only the abstract-page metadata was read.
     - **Relation:** the PIT-encoder line keeps growing, but on calls and returns, not peers.
 11. [Point-in-Time Encoders for Earnings Calls](https://arxiv.org/abs/2611.14325) (IEEE BigData 2026 LLM-for-Finance workshop). Brini.
-    - **What it does:** PIT encoders for earnings calls.
-    - **Relation:** no similarity task.
+    - **What it does:** trains chained and from-scratch earnings-call encoder vintages (2010–2024; Capital IQ transcripts on WRDS) and also fine-tunes ChronoBERT vintages contrastively. It defines a "look-ahead premium", the change in a score when a later vintage replaces the one available at the time. It measures this premium on within-call retrieval, which is an embedding-similarity task, and on a forecast built from "the 50 most similar earlier calls of other firms". A replay control (equal tokens of already-read text) attributes the chained retrieval gain to later text. The premia are small: about +0.009 recall@1 for the chained 2024 vintage and +0.0065 for ChronoBERT with fine-tuning; there is none for from-scratch vintages or for return forecasts. (§III–VII read in full text via `lit.py text`, 2026-12-13.)
+    - **Relation:** *corrected 2026-12-13.* The earlier entry said "no similarity task", which was wrong. This is the closest ML paper: it already separates later text from longer training for an encoder-similarity task. It has no firm-peer sets, no 10-K text, no peer-quality criteria, no event-level localisation, no modern non-PIT embedder and no masking comparison. Our staggered event design replaces the replay control, which released ChronoBERT checkpoints cannot support.
 12. [PALM: Point-in-Time Adaptation for Financial Language Models](https://arxiv.org/abs/2609.30316) (ICAIF 2026 workshop). Lee et al.
     - **What it does:** PIT adaptation of financial LMs.
     - **Relation:** evidence of ICAIF venue fit; it has no peer task.
@@ -140,3 +140,13 @@ Every entry was checked on 2026-12-12 for title, authors, year and venue. Checks
 43. [Do Language Models Know Who Fails? Look-Ahead Bias in LLM Credit-Risk Assessment](https://doi.org/10.2139/ssrn.7429342) (SSRN, 2026). Fang, Hu, Tang, Wallis & Yang.
     - **What it does:** look-ahead in LLM credit-risk assessment.
     - **Relation:** another task-specific look-ahead study, not on similarity.
+
+## F. Added in the author revision (2026-12-13)
+Both entries were verified on 2026-12-13 with `lit.py verify` (Crossref for the DOI, the arXiv API for the arXiv id).
+
+44. [Global Business Networks](https://doi.org/10.1016/j.jfineco.2025.104007) (Journal of Financial Economics, 2025). Breitung & Müller.
+    - **What it does:** uses GPT-3 to generate historical business descriptions for more than 63,000 global firms, then embeds them with OpenAI models to build time-varying business networks. The networks are used for lead–lag return effects and for predicting M&A targets. The authors argue that masking firm-specific details mitigates look-ahead bias from embedders with a recent cutoff. (Abstract read via the OpenAlex API, 2026-12-13; full text not read.)
+    - **Relation:** the main finance precedent for LLM business-description peer networks, and the source of the "masking fixes look-ahead" prior. The revised proposal adds their masking as a baseline on the modern embedder, and tests it with the pre- vs post-cutoff M&A-counterparty and future-peer diagnostics (bridging test, B_mask). It was missing from the deep dive even though He 2611.33458 cites it.
+45. [Scaling Past Memorization](https://arxiv.org/abs/2612.03106) (arXiv preprint, 2026). Levy & Merchant.
+    - **What it does:** a controlled experiment and an observational study of more than 160 checkpoints. Scaling training data for a fixed model capacity attenuates memorisation, but only slowly, so "content or themes that appear repeatedly—such as macro trends, major events, or headline financial results—are very likely to be memorized" (abstract read via `lit.py text`, 2026-12-13).
+    - **Relation:** the prior on effect size. For ChronoBERT (149M parameters, ~2.6B new tokens per yearly vintage), firm-specific hindsight should be small for obscure firms, but not for widely reported events such as large mergers. This motivates the event-level tests, the positive control and the bridging test on a modern embedder.

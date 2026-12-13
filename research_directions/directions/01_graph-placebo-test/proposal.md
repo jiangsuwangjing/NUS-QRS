@@ -11,12 +11,12 @@
 - Fallback: **KDD 2028 ADS / Datasets & Benchmarks**, cycle 1 expected ~late July 2027 (TBA). KDD 2027 research (25 Jan 2027) is dropped: too early, and method novelty too low.
 
 ## Problem & motivation
-**Finance.** Since RSR (Feng et al., TOIS 2019), many papers add firm-relation graphs to stock predictors and report gains. Before paying for a graph feed, a quant team asks: *does this graph add out-of-sample information beyond the features, the architecture and a free graph?* The evidence is thin. GAPNet (2026) reports that a randomly initialised graph "remains highly competitive" (IRR 0.488 vs 0.632, one run, one test year, no costs). A non-academic backtest (BSIC 2026) found a random-graph GAT beat the real one. The NASDAQ/NYSE Wikidata relations used by RSR, HATS, STHAN-SR and GAPNet were collected after the 2013–2017 sample, so some edges may be look-ahead.
+**Finance.** Since RSR (Feng et al., TOIS 2019), many papers add firm-relation graphs to stock predictors and report gains. Before paying for a graph feed, a quant team asks: *does this graph add out-of-sample information beyond the features, the architecture and a free graph?* The evidence is thin. GAPNet (2026) reports that its learned graph, initialised at random, "remains highly competitive" (IRR 0.488 vs 0.632 from the best predefined graph; one ablation row, one test year, no costs). A non-academic backtest (BSIC 2026) found a random-graph GAT beat the real one. The NASDAQ/NYSE Wikidata relations used by RSR and GAPNet come from a January 2018 dump, after the 2013–2017 sample, and HATS built its S&P 500 graph the same way, so some edges may be look-ahead.
 
 **ML.** Bechler-Speicher et al. (arXiv 2023) show that GNNs fit graph structure even when it is uninformative, so "the model uses the graph" says nothing about whether the graph helps. Campagne et al. (arXiv 2026) give a diagnostic protocol for electricity-load GNNs that separates parameter sharing from neighbourhood access and finds edges explain little of the gain. Finance needs this answered with formal inference, PIT edges and the field's own models.
 
 ## Gap in the literature
-- **Campagne et al. 2026** (2610.35074; electricity load) is the general precedent: per-node vs shared vs no-edge vs degree-preserving rewiring. It reports no Monte Carlo p-values or equivalence bounds, has no PIT audit, and covers no finance models. We adopt its decomposition and do not claim a general relational-time-series test.
+- **Campagne et al. 2026** (2610.35074; electricity load) is the general precedent: per-node vs shared vs no-edge vs degree-preserving rewiring. **Maru et al. 2026** (2610.34611; unemployment, traffic, electricity) adds randomised-graph controls against an own-history GRU. Neither reports Monte Carlo p-values or equivalence bounds, has a PIT audit, or covers finance models. We adopt Campagne's decomposition and do not claim a general relational-time-series test.
 - **Niu et al.** (ICAIF 2024) score graphs *before* prediction by co-movement fit; no null for predictive value-added.
 - **GAPNet** (2602.00888), **HSCA** (CIKM 2026) and **LENS** (CIKM 2026) learn to rewire or reweight edges. Their random/shuffled ablations are single, unmatched controls of their own modules. This proposal does not compete with them.
 - **Huang et al.** (2604.19476) uses one random-graph control for one hand-built signal. **Yang & Zhang** (2607.15640) builds PIT economic edges but does not ask whether published GNN gains survive PIT replacement.
@@ -47,14 +47,14 @@ is an exact Monte Carlo p-value (Besag & Clifford 1989; Phipson & Smyth 2010), c
 ## Why this should work
 - **It can now reject**, and the equivalence arm makes "no value" reportable.
 - **Exactness.** Randomisation is over graphs, with h fixed independently of G* and seeds shared, so size is exact conditional on the windows. Time dependence affects power, not size. Rolling windows give per-window and pooled p-values.
-- **Preliminary evidence:** GAPNet's random-init row, the BSIC result, HATS's note that many relation types hurt, and Campagne et al.'s electricity finding all suggest some published gains will be "no material value". Graphs that survive N4 and beat the free rivals give a useful positive answer.
+- **Preliminary evidence:** GAPNet's random-init row, the BSIC result, HATS's finding that some relation types degrade accuracy, and Campagne et al.'s electricity finding all suggest some published gains will be "no material value". Graphs that survive N4 and beat the free rivals give a useful positive answer.
 
 ## Novelty delta
 | | Null/placebo graphs | Shape-preserving null for typed/weighted/dynamic graphs | Formal p-value + equivalence | PIT edge audit (density-matched) | Sharing vs neighbourhood decomposition | Finance model zoo |
 |---|---|---|---|---|---|---|
 | Campagne et al. 2026 (arXiv, electricity) | no-edge + degree-preserving rewiring | no (simple graphs) | no | no | **yes** | no |
 | Niu et al. 2024 (ICAIF) | no | no | no (descriptive) | no | no | graphs only |
-| GAPNet 2026 (arXiv) | 1 random-init run | no | no | no | no | 6 backbones, 1 test year |
+| GAPNet 2026 (arXiv) | 1 random-init row | no | no | no | no | 6 backbones, 1 test year |
 | HSCA 2026 (CIKM) | shuffled own correction | no | no | no | no | own model |
 | Yang & Zhang 2026 (arXiv) | no | no | no | builds PIT graph | no | no |
 | **This work** | **N4 (confirmatory) + N0–N3 + 3 free rivals** | **yes** | **yes (exact MC, Holm, TOST)** | **yes** | **yes** | **4 models × US/China** |

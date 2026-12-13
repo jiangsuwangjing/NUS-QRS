@@ -6,8 +6,8 @@
 **Contribution type:** (d) empirical study + (f) evaluation/audit + (e) identification and statistical design. It is a measurement paper; no new model.
 
 **Target venues + 2027 deadlines:**
-- **EMNLP 2027 via ACL Rolling Review (primary).** aclrollingreview.org/dates, checked 2026-12-12, lists the January 2027 cycle at 4 Jan 2027, which is for ACL 2027 and too early. The EMNLP 2026 cycle was 25 May 2026. **EMNLP 2027: TBA, expect ~late May 2027.**
-- **ACM ICAIF 2027 (finance extension: return premium, KR/JP cells).** 2027 TBA, expect ~early August 2027. ICAIF 2026 was due 2 Aug, extended to 9 Aug 2026, per earlier deep dives; the official site was not opened.
+- **EMNLP 2027 via ACL Rolling Review (primary).** aclrollingreview.org/dates (checked 2026-12-12): the 4 Jan 2027 cycle is for ACL 2027; the EMNLP 2026 cycle was 25 May 2026. **EMNLP 2027: TBA, expect ~late May 2027.**
+- **ACM ICAIF 2027 (finance extension: return premium, KR/US cells).** 2027 TBA, expect ~early August 2027. ICAIF 2026 was due 2 Aug (extended to 9 Aug) per earlier deep dives; the official site was not opened.
 
 ## Problem & motivation
 **Finance.** LLM signals are now backtested on Hong Kong and mainland Chinese stocks, often with Chinese-origin models (Qwen, DeepSeek) reading Chinese text. The look-ahead literature, however, is almost entirely US-English: LAP (2512.23847), DatedGPT, ChronoGPT, Look-Ahead-Bench, MemGuard-Alpha (2603.26797) and the Memorization Problem. A practitioner needs to know three things:
@@ -22,10 +22,10 @@ The answers set how far after a model's cutoff an Asian-market backtest must sta
 ## Gap in the literature
 - **FinCutBench** (2611.11588; read in full) estimates per-model knowledge boundaries from monthly MCQs on China (in Chinese) and the US (in English). App. D.3 reports home-market boundary shifts with mixed signs. The authors concede that each language corresponds to one market. Its downstream test uses a fixed 30-asset pool, 14 months per market.
   - **Missing:** language separated from market; event-level text; an origin × market × language estimate; control of the calendar regime.
-- **Yao et al. (EMNLP 2024)** show contamination *crosses* language barriers. This predicts β₃ ≈ 0 (no language-specific premium) if leakage is fully cross-lingual. The paper injects contamination by fine-tuning and has no natural timing, no finance outcome and no model-origin contrast.
-- **MemGuard-Alpha** (2603.26797) tests membership-inference filters for US financial signals. It is single-market and single-language and has no origin contrast.
+- **Yao et al. (EMNLP 2024)** show contamination *crosses* language barriers. This predicts β₃ ≈ 0 (no language-specific premium) if leakage is fully cross-lingual. The paper injects contamination by continual pre-training and has no natural timing, no finance outcome and no model-origin contrast.
+- **MemGuard-Alpha** (2603.26797) tests membership-inference filters and a cross-model cutoff-disagreement score for US financial signals. It is single-market and single-language and has no origin contrast.
 - **Cao–Wang–Xiang** contrast GPT and DeepSeek on Chinese firms. Their outcome is optimism, measured out-of-sample only, so there is no memorisation design.
-- **LAP** and **Beyond the Reported Cutoff** (2504.00042) are US-only. **KTD-Fin** (2605.28359) covers A-shares only, with no language or origin contrast.
+- **LAP** and **Beyond the Reported Cutoff** (2504.00042) are US-only. **KTD-Fin** (2605.28359) covers A-shares only, with no language or origin contrast. **FinForesight** (2611.01621) adds HK events and pre- vs post-cutoff scores, but for retrieval-based deep-research systems, with no language or origin contrast.
 
 **Novelty for an NLP audience** is not "cross-lingual memorisation exists", which is known. It is (i) a *timed* fact with an *economic* outcome, (ii) language varied with the market held fixed via official parallel text, and (iii) *language-specific* knowledge cutoffs.
 
@@ -35,7 +35,7 @@ The answers set how far after a model's cutoff an Asian-market backtest must sta
 - Issuer type *k(i)* ∈ {mainland-linked: A+H, H-share, red-chip; HK-local}, coded from the HKEX issuer lists at *t_e*. A+H firms are kept as a separate stratum because their outcome is also discussed in mainland media through the A-share channel.
 - Model *m*: open-weight **base** model with origin *o(m)* ∈ {CN, US}, about 8–10 models with 4–5 per origin.
 
-**Language-specific external cutoffs.** We estimate ĉ_{m,ℓ} **only from external probes, never from our outcome M.** The probes are FinCutBench's public question bank (Chinese questions give ĉ_{m,zh}; English questions give ĉ_{m,en}) plus LLMLagBench-style dated probes, using FinCutBench's decline test with a piecewise fit and bootstrap bands. This is a deliverable in its own right: to our knowledge there is no published per-language cutoff estimate. Then
+**Language-specific external cutoffs.** We estimate ĉ_{m,ℓ} **only from external probes, never from our outcome M.** The probes are FinCutBench's public question bank plus LLMLagBench-style dated probes, scored with FinCutBench's decline test (piecewise fit, bootstrap bands). Each FinCutBench language is one market (its App. D.3 Chinese/English boundaries share this confound), so we score each question set both as released and machine-translated. Per-language cutoffs with the market held fixed are, to our knowledge, unpublished: a deliverable in their own right. Then
 Pre_{m,e,ℓ} = 1[t_e + h < ĉ_{m,ℓ}], with a ±2-month donut around each cutoff.
 
 **Primary outcome: outcome-recall log-odds.**
@@ -60,7 +60,7 @@ M_{m,e,ℓ} = μ_e + λ_{m,k} + κ_{m,ℓ} + β₁·Pre + β₂·Pre·Home + β�
 - Two-way date × firm clustering only for within-model quantities (β₁ per model).
 - **Pre-support matrix** (model × event-month × language). Headline estimates are restricted to the overlap window in which both origins have both Pre states. Models are chosen *after* the external cutoff step to create that overlap: early-cutoff CN bases such as deepseek-llm-7b-base, and the latest-cutoff US bases available.
 
-**Mechanism (exploratory).** OLMo-2's stage-1 corpus is indexed by infini-gram. 2611.21554 queried it for FOMC spans, but the public API returned 403 at its root to our GET, so access is still to be confirmed. We count firm-name and stock-code mentions in EN, ZH-T and ZH-S before each cutoff, and test whether β₃ shrinks once log-exposure is controlled for.
+**Mechanism (exploratory).** OLMo-2's stage-1 corpus is indexed by infini-gram (2611.21554 queried it for FOMC spans); our GET to the public API root returned 403, so access is unconfirmed. We count firm-name and stock-code mentions in EN, ZH-T and ZH-S before each cutoff, and test whether β₃ shrinks once log-exposure is controlled for.
 
 ## Why this should work
 - **The parallel text is official and mechanically paired.** On 2026-12-13 the reviewer checked HKEXnews: the JSON title-search endpoint returns both languages historically (2023-03-01: 1,472 EN / 1,442 ZH documents). The Chinese file is the adjacent NEWS_ID with a `_c.pdf` suffix and the same timestamp.
@@ -74,19 +74,20 @@ M_{m,e,ℓ} = μ_e + λ_{m,k} + κ_{m,ℓ} + β₁·Pre + β₂·Pre·Home + β�
 |---|---|---|---|---|---|---|
 | Outcome | knowledge boundary (MCQ) | benchmark score under injected contamination | MIA contamination score / filtered alpha | forecast optimism | look-ahead premium | timed outcome recall (+ return premium, ICAIF) |
 | Language varied with market fixed | No | translation, no market | No | No | No | **Yes (official EN/ZH-T, + ZH-S)** |
-| Natural timing (cutoffs) | Yes, per model | No (fine-tune injection) | temporal proximity feature | No | proxy | **Yes, per model × language** |
+| Natural timing (cutoffs) | Yes, per model | No (injected) | cross-model cutoff disagreement | No | proxy | **Yes, per model × language** |
 | Origin contrast | descriptive | No | No | 2 closed models | No | **8–10 open bases, model-level RI** |
 | Market axis | CN vs US (= language) | — | US | CN | US | **mainland-linked vs HK-local, A+H separate** |
 
 ## Data
 - **HKEXnews** (https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=en and ?lang=zh; 200, checked 2026-12-12). Free; scrape politely. **Price-sensitive subset:** inside information, results announcements and profit warnings, identified by HKEX headline category. Counted in M1 before any power claim.
-- **Universe:** HSI and HSCEI constituents for the gate (point-in-time lists from Hang Seng Indexes); the full Main Board for the extension. A+H, H-share and red-chip flags come from HKEX issuer lists [point-in-time availability to be verified in M1].
-- **Prices (outcome sign):** HKEX daily quotations as primary, yfinance as a cross-check. Delisted and suspended stocks are flagged, not dropped. Suspension days are excluded, and AR is measured from resumption.
+- **Universe:** HSI and HSCEI constituents for the gate (point-in-time lists from Hang Seng Indexes); the full Main Board for the extension. A+H, H-share and red-chip flags come from HKEX issuer lists [these lists not yet opened; point-in-time availability to verify in M1].
+- **Prices (outcome sign):** HKEX daily quotations as primary [not yet opened], yfinance as a cross-check. Delisted and suspended stocks are flagged, not dropped. Suspension days are excluded, and AR is measured from resumption.
 - **OpenCC** (https://github.com/BYVoid/OpenCC; 200): Traditional→Simplified conversion. **MT:** an open MT model (or <$50 of a commercial API) for VD_e.
 - **Models** (Hugging Face; 200 per the reviewer's check). CN: Qwen2.5-7B, Qwen3-8B-Base, deepseek-llm-7b-base, glm-4-9b (zai-org). US: Llama-3.1-8B (gated), gemma-2-9b (gated), OLMo-2-1124-7B. Further vintages are added after the cutoff step to fill the support matrix. Fallback: 4-bit ~30B bases.
 - **External cutoff probes:** FinCutBench bank (https://github.com/FinCutBench/FinCutBench; 200).
 - **Not used:** TDnet's public viewer is a 31-day rolling window, and EDINET (free API key) holds statutory filings rather than timely-disclosure pairs. The JP cell is therefore dropped. KR (OpenDART, MT only) and US are deferred to the ICAIF extension.
 - **[WRDS]:** not needed. **Cost:** ~$0–50.
+- **Licences** [unverified; hosts unreachable in Phase 7, confirm in M1]: Apache-2.0 (Qwen2.5/3, OLMo-2, OpenCC); custom (Llama-3.1, Gemma-2, DeepSeek, GLM-4); HKEXnews and FinCutBench terms unread.
 
 ## Experiments & evaluation
 **Pre-registered headline (only one):** HK official pairs, outcome M, coefficients β₂ and β₃, with Holm correction over these two. All else is exploratory.
@@ -127,6 +128,7 @@ M_{m,e,ℓ} = μ_e + λ_{m,k} + κ_{m,ℓ} + β₁·Pre + β₂·Pre·Home + β�
 | Circular or language-agnostic cutoffs | ĉ_{m,ℓ} only from external probes; ±6-month robustness |
 | Traditional ≠ "home" script; versions differ in content | OpenCC ZH-S arm; VD_e covariate |
 | A+H leakage through mainland media | Separate A+H stratum |
+| Pre/post gaps may reflect recency, not leakage (Zhang & Stadie, TMLR 2026) | Event FE compare models on the same event; ±2-month donut; fake-cutoff placebo |
 | Forking paths | One pre-registered headline; the rest exploratory |
 | Scoop by the FinCutBench group (they already hold CN/EN boundaries) | Post the per-language cutoff result plus the HK pilot to arXiv by ~M4 |
 | infini-gram access for OLMo-2 | Mechanism is exploratory; drop it if access fails |
@@ -135,7 +137,7 @@ M_{m,e,ℓ} = μ_e + λ_{m,k} + κ_{m,ℓ} + β₁·Pre + β₂·Pre·Home + β�
 **Compute:** 8–10 bases at 7–9B (bf16, vLLM, prompt log-probs) on one 24 GB GPU. Roughly 15k price-sensitive events × 3 text versions × 10 models × 2 prompts ≈ 0.9M passes of ~800 tokens, i.e. 1–3 GPU-days. The ~30B fallback in 4-bit is about 5× slower.
 
 **Timeline:**
-- **M1 (Jan 2027):** HKEX scraper, PDF→text and pairing; price-sensitive count; issuer-type flags. Read the DiD and randomisation-inference material; the econometrics is new to the researcher.
+- **M1 (Jan 2027):** HKEX scraper, PDF→text and pairing; price-sensitive count; issuer-type flags. Read DiD and randomisation-inference material (new to the researcher).
 - **M2:** external cutoff probes for the 4 pilot models; **β₁ gate**; MDE; pre-registration note.
 - **M3:** ĉ_{m,ℓ} for all models; support matrix; final model set.
 - **M4:** main DDD with RI; ZH-S arm and placebos; arXiv preprint.
@@ -168,4 +170,4 @@ M_{m,e,ℓ} = μ_e + λ_{m,k} + κ_{m,ℓ} + β₁·Pre + β₂·Pre·Home + β�
 | Time to first result | 4 | The pilot β₁ gate and per-language cutoffs land in ~2 months. |
 | **Weighted total** | **3×2 + 3 + 4×1.5 + 4 + 2 + 4 = 25.0 / 37.5** | |
 
-Pre-review score: 25.5 → post-review: 25.0. Feasibility rises (3→4) because the scope is HK-only and the infeasible JP cell is dropped. Significance falls (4→3) because the scope is narrower. Risk falls (3→2) because the floor effect and the ~8-unit origin inference are now acknowledged as first-order rather than as power details.
+Pre-review 25.5 → post-review 25.0: Feasibility 3→4 (HK-only, JP cell dropped); Significance 4→3 (narrower); Risk 3→2 (floor effect and ~8-unit origin inference now first-order).

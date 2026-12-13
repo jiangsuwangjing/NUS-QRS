@@ -132,4 +132,67 @@ The arXiv API returned HTTP 429 on every call today, so arXiv ids were verified 
 
 ## Author response
 
-*Lead (2026-12-13):* No point-by-point revision was made. In Phase 6 this direction was re-scored at 23.5/37.5 after this review and was first left out of the final 10 as reserve; it was **brought back** on 2026-12-13 after 16 fell to 21.5 in its revision. A full author revision follows below this note (see `research_directions/03_selection/scores.md`). The reviewer's points are accepted as the main reasons; the folder was moved to `02_screening/dropped_deep_dives/` and kept as a record.
+*Lead (2026-12-13):* In Phase 6 this direction was re-scored at 23.5/37.5 after this review, before any point-by-point revision, and was first left out of the final 10 as reserve. It was **brought back** on 2026-12-13 after 16 fell to 21.5 in its revision (see `research_directions/03_selection/scores.md`). The reviewer's points were accepted as the main reasons for the 23.5. The full author revision follows below this note.
+
+(Author-revision subagent, 2026-12-13. The proposal was revised in place and is now 2,799 words by `wc -w`.)
+
+**Required change 1: identification**
+- **1a, d = 0 is leaky (Evaluation 1).** Accepted. Changed: Proposed approach, "Timing". Only d ≤ −1 is leak-free. d = 0 is treated as leaky, reported split by filing month, and never used as a reference. The grid's indicators now run over d ≥ 0 with reference d ≤ −1, which matches the leakage safeguard (PIT vintage = latest cutoff < filing date).
+- **1b, event diagnostics as the primary identification (Evaluation 2).** Accepted. Changed: a new subsection, "Primary identification: staggered event jumps".
+  - The outcome is *j*'s rank percentile in *i*'s year-*y* similarity list under vintage *v*.
+  - Future-peer, M&A-counterparty and SIC-change events in year e = y + k should produce a jump at v = e, that is, at exactly d = k. Future peers are now defined with the encoder-free TNIC-style baseline, so that the event definition is not mechanically tied to the chain.
+  - Matched non-event pairs (same *i*, *y* and PIT-rank decile) absorb the vintage trend within each (*v, y*) cell. Because e is staggered across pairs, the jump is identified without an additive capability model.
+  - Placebos are γ at m = −4…−2. A robustness check drops the 2012→2013 Common Crawl transition.
+- **1c, FE grid secondary, with APC caveat and bounds (Evaluation 2).** Accepted. Changed: "Secondary: the vintage × year grid".
+  - The caveat is stated in the reviewer's terms: β_2024 rests on 2025–26 filings only, and the benign "later-era language" violation loads onto h_d.
+  - Bounds: (i) a breakdown value M̄ for v × y drift; (ii) an old-language subsample; (iii) ChronoBERT vs DatedGPT at equal d, the partial check the reviewer suggested.
+  - The old "hindsight share" headline is dropped.
+- **1d, one pre-registered scalar per criterion (Evaluation 5).** Accepted. Changed: "Pre-registered primary estimands". There are five primaries under Holm:
+  - J_FP, J_MA and J_SIC, each the pooled jump (γ_0 + γ_1)/2;
+  - H_val and H_fund, the mean ĥ_d over d ∈ [3,10] (the reviewer's example).
+
+  Everything else is exploratory with Benjamini–Hochberg: heterogeneity, regimes and the DatedGPT replication. B and B_mask are a pre-registered secondary pair.
+- **Replay-style control (Evaluation 2).** Partially rebutted. Brini's replay needs the encoder's own corpus and training run. ChronoBERT's corpus is not released, so a true replay is not possible here. We add instead a **planted-leak positive control**: at three vintages, ChronoBERT-*v* is continued by MLM either on Item 1 text from v+1…v+3 or on an equal number of tokens of Item 1 text dated ≤ v (under an hour each). This calibrates the diagnostic's sensitivity before any null is read. It does not measure the natural premium, and the proposal says so.
+
+**Required change 2: Brini and Breitung–Müller**
+- **2a, correct the "no similarity task" claim (Novelty 1).** Accepted. Changed: Gap (Brini is now the first bullet; §III–VII read in full text with `lit.py text`), Novelty delta (new row), and related_work.md #11 (rewritten). The claim to be "first to separate capability from hindsight in encoder similarity" is withdrawn.
+- **2b, position against Brini's replay-control premium.** Accepted. Changed: Gap and Novelty delta. Brini's premium is an aggregate later-vs-available score gap, with a replay control, on encoders he trains himself (about +0.009 recall@1 for the chained 2024 vintage; none for from-scratch vintages or returns). Ours localises hindsight to firm-pair relations (which pairs move, and when), on 10-K peers with finance criteria, and carries the test to non-PIT embedders. We agree that Brini covers much of the representation-level claim, hence the ICAIF retarget.
+- **2c, Breitung–Müller and a masking baseline (Novelty 4; Evaluation 8).** Accepted.
+  - Verified with `lit.py verify`: doi:10.1016/j.jfineco.2025.104007, JFE 2025. The abstract was read via OpenAlex: GPT-3-generated descriptions of 63,000 firms, OpenAI embeddings, lead–lag effects and M&A-target prediction, with masking as the look-ahead fix.
+  - Added to the Gap, Novelty delta, reading list, related_work.md #44 and references.bib.
+  - Their style of masking (names, subsidiaries, brands, tickers, people, addresses) is now a baseline on the modern embedder and on ChronoBERT-2024. The former entity-neutering ablation is merged into it.
+- **2d, bridging test on the modern embedder (Evaluation 3).** Accepted. Changed: a new "Bridging test" subsection and E3.
+  - B is the modern embedder's event-pair premium over the PIT vintage for events before vs after its cutoff *c*, matched on k, with a ±1-year donut for uncertain effective cutoffs (2403.12958). B_mask repeats it after masking.
+  - The text now states that Family A bounds hindsight only within the PIT family.
+  - The weakness is listed under Risks: there are few post-cutoff event years. An embedder with c ≤ 2022 is therefore preferred, and B's MDE is reported.
+- **NoLBERT as a single-vintage PIT reference (Evaluation 8).** Accepted.
+
+**Required change 3: survivorship, compute, venue**
+- **3a, XBRL criteria as primary outcomes, with a filed-date filter (Evaluation 4 and 7).** Accepted.
+  - The primary criteria are now valuation error and fundamental comovement (ΔSales and ROA in t+1).
+  - Valuation uses float-to-book and float-to-sales multiples. Market value is the cover-page public float (dei:EntityPublicFloat), so no prices are needed. This proxy is new and is flagged for a coverage check in M1.
+  - Every fact, for *i* and for peers, is the first-filed value with filed date ≤ τ = f(i,t) + 15 months; restatements are ignored.
+  - The event diagnostics use EDGAR filings only, which EDGAR keeps for delisted firms, so they are survivorship-free.
+- **3b, peer attrition by vintage (Evaluation 4).** Accepted. Attrition is reported by v and d, with trimming bounds on H_c.
+- **3c, Stooq comovement and E5 trading demoted (Evaluation 9; Feasibility).** Accepted. Return comovement and peer-momentum trading run only with CRSP [WRDS]. Stooq is out of the pipeline because its bulk endpoint is bot-checked and it lacks delisted firms. The main E5 is now comparables valuation.
+- **3d, compute re-budget (Feasibility).** Accepted. With 8 chunks of 1,024 tokens, Family A is ≈27M forward passes, ≈3 GPU-days. ChronoGPT is dropped, as recommended. DatedGPT is kept on 2010–2026 filings at 2 × 2,048-token chunks (≈3–4 GPU-days). The modern embedder with and without masking is ≈1 GPU-day. All figures are marked as estimates.
+- **3e, venue and timeline (Feasibility).** Accepted. ICAIF 2027 is the main target. EMNLP via ARR is pursued only if E2/E3 are strong by late May. The pipeline now takes two months (M1–M2), and the first result moves to M3.
+
+**Other points**
+- **Absolute SESOIs and an MDE gate (Evaluation 6).** Accepted. The SESOIs are absolute: 1 rank-percentile point, 0.01 mean absolute log error, and 0.005 R². The MDE is computed on the M3 pilot before DatedGPT and the modern embedder are run.
+- **Historical SIC (Evaluation 7).** Accepted. SIC is read from each filing's own header. The text notes that the submissions API gives only the current SIC.
+- **SEC User-Agent (Feasibility).** Accepted; noted under Data.
+- **Levy & Merchant prior (Novelty 5; Evaluation 6).** Accepted, with a partial rebuttal.
+  - Verified as arXiv 2612.03106. The prior is stated in the Gap and Risks, and the paper is added as related_work.md #45 and to references.bib.
+  - Its abstract also says that repeated themes such as major events and headline financial results stay memorised even at extreme data-to-capacity ratios. So the near-zero prior applies to obscure firm detail, not to widely reported mergers. This is why J_MA is a primary estimand and visibility heterogeneity is kept.
+- **He, Gawronsky & Huang, and 2611.21554 (Novelty 2, 3 and 6).** No change beyond a shorter Gap. The Peng (2025) working paper from R9 is not cited, because it could not be read and stays [unverified].
+
+**New-threat check (2026-12-13).** No new paper was found beyond those in this review. The checks were:
+- `lit.py arxiv`, newest first, for look-ahead × peer/industry/firm similarity, PIT encoder/ChronoBERT × similarity/10-K, and look-ahead/temporal contamination × embeddings;
+- OpenAlex forward citations of 2611.14325 and 2611.33458 (0 each).
+
+**Scores.** Re-scored: Novelty 2.5 (from 3), Significance 3, Feasibility 3, Venue fit 4, Risk 2.5 (from 3), Time 3. Total: 2.5×2 + 3 + 3×1.5 + 4 + 2.5 + 3 = **22.0/37.5** (from 23.5).
+- The identification fixes are necessary but do not raise the ceiling.
+- Novelty narrows once Brini's premium and Breitung–Müller's masking are credited.
+- The headline now depends on a bridging test with few post-cutoff event years.
+- Feasibility is unchanged: dropping Stooq and ChronoGPT is offset by counterparty linking, the bridging and masking runs, and the first-filed XBRL panel.
