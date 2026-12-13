@@ -1,6 +1,6 @@
 # Hindsight in the Peer Set: Event-Level Tests of Look-Ahead in LLM Firm Similarity with Vintage-Twin Encoders
 
-**One-line pitch:** Encode every 10-K business description (2000–2026) with 26 yearly ChronoBERT vintages and test whether a vintage moves a firm toward its *future* peers, merger partners or new SIC group exactly when its training text first covers that event; staggered event years identify hindsight without an additive capability model. Run before vs after a modern embedder's cutoff, with and without Breitung–Müller masking, the same test measures how much of "LLM peers beat TNIC" is look-ahead; survivorship-free XBRL criteria price it.
+**One-line pitch:** Encode every 10-K business description (2000–2026) with 26 yearly ChronoBERT vintages and test whether a vintage moves a firm toward its *future* peers, merger partners or new SIC group exactly when its training text first covers that event; staggered event years identify hindsight without an additive capability model. Run before vs after a modern embedder's cutoff, with and without Breitung–Müller masking, the same test measures how much of the LLM-peer advantage is look-ahead; survivorship-free XBRL criteria price it.
 
 **Area(s):** Industry and firm analysis (primary); NLP/LLMs, temporal validity (secondary).
 **Contribution type:** (f) measurement result; (d) evaluation protocol plus a released PIT peer dataset; (g) bridge between Bhojraj-style peer criteria and LM temporal-validity methods.
@@ -11,25 +11,25 @@
 - **CIKM 2027 applied/short (alternative):** 2027 TBA (2026: May 23 / June 6).
 
 ## Problem & motivation
-**Finance.** Peer groups feed industry controls, comparables valuation and relative-value trading. Several papers report that LLM embeddings find better peers than SIC or Hoberg–Phillips TNIC (2308.08031, 2412.02605, 2509.01590, 2611.33458; Breitung & Müller, JFE 2025). Those encoders read text written after the test years: a 2024 model reading a 2005 10-K may "know" the firm later merged with a rival or switched industry. As-of prompting does not fix this (2612.13003; 2611.06808).
+**Finance.** Peer groups feed industry controls, comparables valuation and relative-value trading. LLM-embedding peers reproduce or beat SIC/GICS on some criteria (2308.08031, 2412.02605, 2611.33458) and drive networks that predict M&A targets (Breitung & Müller, JFE 2025), though price clusters (2509.01590) and financial-statement comps (2612.05014) beat them. Those encoders read text written after the test years: a 2024 model reading a 2005 10-K may "know" the firm later merged with a rival or switched industry. As-of prompting does not fix this (2612.13003; 2611.06808).
 
 **ML.** Look-ahead work mostly studies generations or return forecasts. Firm similarity tests what leaks into *representations*, against a dated target: who becomes whose peer or merger partner, and when. ChronoBERT's vintages are each continued from the previous one on one more year of text (2502.21206), so "the first vintage that read about an event" varies across firm pairs within one filing year.
 
 ## Gap in the literature
-- **Brini, 2611.14325 (IEEE BigData 2026 LLM-for-Finance workshop; §III–VII read in full text)** is the closest ML paper. An earlier draft wrongly said it has no similarity task.
+- **Brini, 2611.14325 (IEEE BigData 2026 LLM-for-Finance workshop; full text read)** is the closest ML paper.
   - Brini trains chained and from-scratch call-encoder vintages (2010–2024, Capital IQ via WRDS) and fine-tunes ChronoBERT. His **look-ahead premium** is "the change in a score when a later vintage replaces the one available at the time", measured on within-call retrieval (embedding similarity) and on a forecast from "the 50 most similar earlier calls of other firms".
   - A **replay control** (equal tokens of already-read text) attributes the chained gain to later text. Premia are small: about +0.009 recall@1 (chained 2024 vintage) and +0.0065 (ChronoBERT with fine-tuning); none for from-scratch vintages or return forecasts.
-  - *What remains:* his premium is an aggregate gap that does not show *which* firm relations leak; the paper has no 10-K peer sets or peer criteria, no modern non-PIT embedder and no masking test. Replay needs the training corpus, which ChronoBERT's checkpoints lack.
-- **Breitung & Müller, *Global Business Networks* (JFE 2025; abstract read via OpenAlex).** GPT-3-generated business descriptions of 63,000 firms are embedded into time-varying networks that drive lead–lag returns and *predict M&A targets*. They argue that masking firm-specific details mitigates look-ahead. Our masked vs unmasked, pre vs post-cutoff M&A diagnostic tests that claim.
-- **He, 2611.33458 (full text read).** News-headline embeddings from RoBERTa, Llama-2 and ChronoGPT-1999; firm identity carries pretraining memory; one P/B peer row per encoder. Cross-encoder comparisons "cannot distinguish these effects"; no 10-K text, TNIC, events or vintage chain.
-- **Other vintage comparisons:** news→returns ("modest" premium, 2502.21206); an FOMC checkpoint ladder with intervals that "all include zero" (2611.21554); a non-causal ChronoBERT robustness check on news peers for 100 firms (2608.29669).
+  - *What remains:* his premium is an aggregate gap that does not show *which* firm relations leak; the paper has no 10-K peers, peer criteria, modern non-PIT embedder or masking test. Replay needs the training corpus, which ChronoBERT's checkpoints lack.
+- **Breitung & Müller, *Global Business Networks* (JFE 2025; abstract read).** GPT-3-generated business descriptions of 63,000 firms are embedded into time-varying networks that drive lead–lag returns and *predict M&A targets*. They argue that masking firm-specific details mitigates look-ahead, yet LLMs name 82–87% of firms from anonymised financials (2612.05014). Our masked vs unmasked, pre vs post-cutoff M&A diagnostic tests that claim.
+- **He, 2611.33458 (full text read).** News-headline embeddings from RoBERTa, Llama-2 and ChronoGPT-1999; firm identity carries pretraining memory; peer R² vs SIC-3 (Table 5) and a P/B R² row per encoder (Table 9). Cross-encoder comparisons "cannot distinguish these effects"; no 10-K text, TNIC, events or vintage chain.
+- **Other vintage comparisons:** news→returns ("modest" premium, 2502.21206); an FOMC checkpoint ladder with intervals that "all include zero" (2611.21554); a non-causal ChronoBERT robustness check on news peers for 100 firms (2608.29669); forecasting-model vintages whose post-origin training mostly *lowers* accuracy (2609.20554).
 - **Prior on size.** Levy & Merchant (2612.03106) find memorisation fades only slowly with data per parameter, and repeated themes such as major events stay memorised. ChronoBERT (149M, ~2.6B new tokens a year) has a near-zero prior for obscure detail but not for widely reported mergers.
 - **LLM firm-similarity papers are non-PIT** (2308.08031; 2412.02605; 2509.01590; 2604.19476) or prompt "as of" (Cao et al., RAST 2025).
 
 **Missing:** event-level identification of hindsight in 10-K firm similarity, carried to modern embedders and masking, with survivorship-free peer-quality consequences.
 
 ## Proposed approach
-**Timing.** Firm *i*'s fiscal-*t* 10-K is filed on *f(i,t)* in calendar year *y*; the text is Item 1. Vintage *v* read text to 31 December *v*; leak distance *d = v − y*. **Only d ≤ −1 is leak-free.** A d = 0 vintage has read ~9 months past a March filing, most of any outcome window, so d = 0 is leaky (reported by filing month, never a reference).
+**Timing.** Firm *i*'s fiscal-*t* 10-K is filed on *f(i,t)* in calendar year *y*; the text is Item 1. Vintage *v* read text to 31 December *v*; leak distance *d = v − y*. **Only d ≤ −1 is leak-free.** A d = 0 vintage has read ~9 months past a March filing, so d = 0 is leaky (reported by filing month, never a reference).
 
 **Encoders and baselines.**
 - **Family A (main):** ChronoBERT 1999–2024 (149M parameters, 1,024-token context, chained).
@@ -59,7 +59,7 @@ with m ≤ −1 pooled as reference and two-way clustering by *i* and *j*. Place
 
 **Outcome criteria (survivorship-robust, no WRDS).** EDGAR keeps filings of later-delisted firms, so the event diagnostics are survivorship-free. Peer criteria use XBRL (filing years 2010+, full coverage from 2012):
 1. *Valuation (primary):* absolute log error of *i*'s float-to-book and float-to-sales multiples predicted by the peer median. Market value is cover-page public float (dei:EntityPublicFloat), so no prices are needed [coverage to be checked in M1].
-2. *Fundamentals (primary):* cross-sectional R² of *i*'s ΔSales and ROA in fiscal *t+1* on peer means (He, Table 5).
+2. *Fundamentals (primary):* cross-sectional R² of *i*'s ΔSales and ROA in fiscal *t+1* on peer means (cf. He, Table 5).
 3. *Stability (exploratory):* Jaccard overlap of *P_v(i,t)* and *P_v(i,t+1)*.
 
 Every fact, for *i* and peers, is the **first-filed** value for the fiscal year ending within 12 months of *f(i,t)*, with filed date ≤ τ = *f(i,t)* + 15 months (companyfacts `filed`); later restatements are ignored. **Peer attrition** (share of *P_v(i,t)* with no qualifying filing by τ) is reported by *v* and *d*, with trimming bounds on H_c; a rise with *d* is itself a hindsight signature. CRSP return comovement and E5 trading are **[WRDS]-conditional robustness**; Stooq is dropped (see Data).
@@ -76,14 +76,14 @@ Every fact, for *i* and peers, is the **first-filed** value for the fiscal year 
 ## Novelty delta
 | | Text / task | Encoders | Hindsight vs capability | Peer criteria | Event / masking test |
 |---|---|---|---|---|---|
-| He 2611.33458 | News; returns, peers secondary | RoBERTa, Llama-2, ChronoGPT-1999 | Cross-encoder, pre/post cutoff ("cannot distinguish") | Peer R²; P/B row vs SIC-3 | No |
+| He 2611.33458 | News; returns, peers secondary | RoBERTa, Llama-2, ChronoGPT-1999 | Cross-encoder, pre/post cutoff ("cannot distinguish") | Peer R² vs SIC-3; P/B R² per encoder | No |
 | Brini 2611.14325 | Earnings calls; retrieval, 50-NN forecast | Own vintages; ChronoBERT+FT | Later-vintage premium + replay (aggregate) | None | No |
 | Breitung–Müller JFE 2025 | Generated descriptions; networks, M&A | OpenAI (non-PIT) | Masking only | Lead–lag, M&A prediction | Masking, no PIT comparison |
 | Gawronsky–Huang 2608.29669 | News, 100 firms | Qwen3 + 8 ChronoBERT | Robustness, "not causal" | Factor fit | No |
 | **This work** | **10-K Item 1; peers** | **26 ChronoBERT + 12 DatedGPT; modern ± masking** | **Staggered event jumps at d = k; grid with bounds; planted leak** | **XBRL valuation, fundamentals (survivorship-free)** | **Future peers, M&A, SIC; pre/post-cutoff bridge; masking** |
 
 ## Data
-Links checked 2026-12-12 (`curl -sIL` or HF API) unless stated.
+Links checked 2026-12-12 (`curl -sIL` or HF API) unless stated. Non-[WRDS] sources are free.
 - **EDGAR-CORPUS** (Item 1, 1993–2020), [huggingface.co/datasets/eloukas/edgar-corpus](https://huggingface.co/datasets/eloukas/edgar-corpus), Apache-2.0. *OK.*
 - **SEC EDGAR full index** (2021–2026 10-Ks, per-filing headers, merger filings), [sec.gov/Archives/edgar/full-index/](https://www.sec.gov/Archives/edgar/full-index/), public domain; needs a declared User-Agent (403 without, review 2026-12-13). *OK.*
 - **XBRL companyfacts / Financial Statement Data Sets** (2009+), [sec.gov/dera/data/financial-statement-data-sets](https://www.sec.gov/dera/data/financial-statement-data-sets), `data.sec.gov/api/xbrl/...`. *OK (frames 200).*
@@ -132,11 +132,11 @@ Reading, in order: (1) Bhojraj, Lee & Oler (JAR 2003); (2) Hoberg & Phillips (JP
 | Criterion | Score | Justification |
 |---|---|---|
 | Novelty (×2) | 2.5 | Brini already measures a vintage premium on similarity with a replay control; He and Breitung–Müller cover memory and masking. New: staggered event identification on 10-K peers, the modern-embedder/masking bridge, survivorship-free criteria. |
-| Significance | 3 | Changes how "LLM peers beat TNIC" and the masking fix are read; free PIT peer resource; still a measurement paper. |
+| Significance | 3 | Changes how LLM-peer gains and the masking fix are read; free PIT peer resource; still a measurement paper. |
 | Feasibility (×1.5) | 3 | Stooq removed, compute re-budgeted; counterparty linking, the 2021–26 parser and the first-filed XBRL panel are heavy solo work. |
 | Venue fit | 4 | Natural ICAIF paper; EMNLP only if strong. |
 | Risk (higher = lower) | 2.5 | Near-zero prior for Family A; few post-cutoff event years for the bridge; three active groups nearby. Positive control and TOST keep a null publishable. |
 | Time to first result | 3 | First event result at M3, after a two-month pipeline. |
 | **Weighted total** | **2.5×2 + 3 + 3×1.5 + 4 + 2.5 + 3 = 22.0 / 37.5** | |
 
-Deep-dive 26.0 → Phase 6 post-review 23.5 → post-revision 22.0. The identification is now correct and no longer rests on additivity, but Novelty falls 3 → 2.5 (the "first to separate capability from hindsight" claim is withdrawn in favour of Brini) and Risk 3 → 2.5 (near-zero prior for Family A; the headline depends on the bridge).
+Deep-dive 26.0 → Phase 6 post-review 23.5 → post-revision 22.0. Identification no longer rests on additivity, but Novelty falls 3 → 2.5 (Brini credited) and Risk 3 → 2.5 (near-zero Family A prior; headline rests on the bridge).

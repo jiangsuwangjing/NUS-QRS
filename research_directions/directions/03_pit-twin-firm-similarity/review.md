@@ -15,13 +15,13 @@ The arXiv API returned HTTP 429 on every call today, so arXiv ids were verified 
 
 | # | Source | Query / action | Result |
 |---|---|---|---|
-| R1 | OpenAlex (from 2026-05-01) | `temporal leakage language model embeddings industry peers 10-K vintage checkpoints` | ICAIF'26 "When Text Complements the Return Path: A Strong Baseline for Behavioral Equity-Peer Retrieval" (doi:10.1145/3858063.3858838; non-PIT peer retrieval, title/venue from OpenAlex only); nothing on vintages |
+| R1 | OpenAlex (from 2026-05-01) | `temporal leakage language model embeddings industry peers 10-K vintage checkpoints` | ICAIF'26 "When Text Complements the Return Path: A Strong Baseline for Behavioral Equity-Peer Retrieval" (doi:10.1145/3858063.3858838; non-PIT peer retrieval; Phase 7: Crossref-verified, Henao, ICAIF 2026); nothing on vintages |
 | R2 | OpenAlex (from 2025-06-01) | `chronologically consistent embeddings product market competition text similarity` | He SSRN 7751285 (= 2611.33458); Molinari ACL'25; nothing new |
 | R3 | Semantic Scholar | `look-ahead bias firm embeddings peer identification pretraining` | 2611.33458 only |
 | R4 | arXiv API | `ChronoBERT OR ChronoGPT OR DatedGPT` (newest) and `10-K/business description × look-ahead/PIT/hindsight × embedding` | **HTTP 429 (both)** |
 | R5 | WebSearch | `ChronoBERT vintages 10-K firm similarity industry classification look-ahead bias 2026` | Surfaced **Brini 2611.14325** (vintage premium in retrieval); no 10-K peer paper |
 | R6 | WebSearch | `"hindsight" OR "look-ahead" LLM embeddings "peer firms" "text-based network industries" point-in-time encoder` | Breitung & Müller "Global Business Networks" (masking for look-ahead, vs TNIC); Peng 2025 working paper on look-ahead control in business networks (PDF 404, unreadable); 2607.15640; 2604.19476 |
-| R7 | WebSearch | `temporal contamination representation embeddings checkpoint vintage company similarity knowledge cutoff arXiv 2026` | 2602.17234 (claim-level leakage, EMNLP'26 Findings per snippet [unverified]), 2611.21554, 2607.11889; nothing on peers |
+| R7 | WebSearch | `temporal contamination representation embeddings checkpoint vintage company similarity knowledge cutoff arXiv 2026` | 2602.17234 (claim-level leakage; Phase 7: *All Leaks Count, Some Count More*, Zhang, Chen & Stadie, verified; the EMNLP'26 Findings venue is not in the arXiv record [unverified]), 2611.21554, 2607.11889; nothing on peers |
 | R8 | WebSearch | `Breitung Müller "Global Business Networks" LLM look-ahead bias masking TNIC` | Confirms the masking approach (AEA 2024 poster); OpenAlex: *Global Business Networks*, JFE 2025, doi:10.1016/j.jfineco.2025.104007 |
 | R9 | WebSearch | `Peng "Next-Generation Global Financial Business Networks" ... look-ahead bias control` | Working paper (June 2025) exists, but the PDF returned 404, so its content could not be read [unverified] |
 | R10 | OpenAlex (from 2026-09-01) | `point-in-time language model peer firm similarity hindsight vintage` | Noise; nothing relevant |

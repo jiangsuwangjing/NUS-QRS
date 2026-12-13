@@ -4,12 +4,12 @@ Every entry was checked on 2026-12-12 for title, authors, year and venue. Checks
 
 ## A. Closest work: look-ahead or PIT encoders applied to firm identity and peers
 1. [The Information Content of News Embeddings](https://arxiv.org/abs/2611.33458) (arXiv preprint, 2026; also [SSRN 7751285](https://doi.org/10.2139/ssrn.7751285)). Chun He.
-   - **What it does:** builds news-headline embeddings with RoBERTa, Llama-2 and ChronoGPT-1999 and splits them into event-category, firm-identity and idiosyncratic parts. It forms top-10 embedding peers and compares them with SIC-3/NAICS-4/GICS-6, and includes a P/B peer-network row per encoder. Llama-2's firm-identity *return-predictability* edge largely disappears by its pretraining cutoff. It also says "Comparisons across encoders alone cannot distinguish these effects" (full text checked today).
+   - **What it does:** builds news-headline embeddings with RoBERTa, Llama-2 and ChronoGPT-1999 and splits them into event-category, firm-identity and idiosyncratic parts. It forms top-10 embedding peers and compares their characteristics with SIC-3/NAICS-4/GICS-6 peers (Table 5; mixed: better on OI/Assets, worse on ΔSales and betas for RoBERTa), and reports a firm-identity P/B R² row per encoder (Table 9). Llama-2's historical-level (mainly firm-identity) return-predictability advantage over RoBERTa largely disappears from 2021, before its September 2022 pretraining cutoff (corrected in Phase 7 from "a P/B peer-network row" after re-reading Tables 5 and 9). It also says "Comparisons across encoders alone cannot distinguish these effects" (full text checked today).
    - **Relation:** the known threat and the closest paper. It uses news rather than 10-Ks and compares across architectures. It has no vintage grid, no TNIC benchmark and no future-peer diagnostic.
 2. [Who Are a Firm's Economic Peers? Mapping a Latent Information Field with Language Models](https://arxiv.org/abs/2608.29669) (arXiv preprint, 2026; v3 Nov 2026). Gawronsky & Huang. **New today.**
    - **What it does:** builds Wasserstein-barycentric peer weights from 2018–2022 news embeddings for 100 large-cap firms. Its main encoder is Qwen3-Embedding-8B, and the peer weights feed a spatial factor model. §6.7 and App. D.4 re-run the map with "all eight published ChronoBERT checkpoints with reported 2017–2024 training cutoffs". The authors find a "non-monotone" staircase and state that these comparisons "do not identify a causal leakage effect".
    - **Relation:** the first paper found that runs ChronoBERT vintages through a *peer* construction. It does so only as a robustness check: 100 firms, news text, one evaluation window, and no vintage × year identification. It narrows the "nobody has put PIT vintages on peers" claim but leaves the hindsight-decomposition delta intact.
-3. [Reading or Remembering? Measuring Temporal Contamination in Language Models](https://arxiv.org/abs/2611.21554) (arXiv preprint, 2026). V, R. & Senthilkumar.
+3. [Reading or Remembering? Measuring Temporal Contamination in Language Models](https://arxiv.org/abs/2611.21554) (arXiv preprint, 2026). Arunkumar V, Gangadharan G. R. & S. Senthilkumar.
    - **What it does:** compares modern open models with chronologically consistent models and builds a "checkpoint ladder" for FOMC-text GDP/CPI nowcasts. The ladder's intervals "all include zero", so premia are below detectability at macro sample sizes.
    - **Relation:** the checkpoint-ladder idea already exists. Our cross-sectional target (≈5k firms per year) is the power fix, and this paper's null is the warning behind our MDE and TOST design.
 4. [Chronologically Consistent Large Language Models](https://arxiv.org/abs/2502.21206) (arXiv 2025; [Journal of Financial Economics 2026](https://doi.org/10.1016/j.jfineco.2026.104374)). He, Lv, Manela & Wu.
@@ -28,9 +28,9 @@ Every entry was checked on 2026-12-12 for title, authors, year and venue. Checks
 ## B. Point-in-time / chronologically consistent encoders (no peer task)
 8. [DatedGPT: Preventing Lookahead Bias in Large Language Models with Time-Aware Pretraining](https://arxiv.org/abs/2603.11838) (arXiv preprint, 2026). Yan, Tang, Gao, Jiang & Lu.
    - **What it does:** 12 annual PIT checkpoints (2013–2024).
-   - **Relation:** our replication family C.
-9. [NoLBERT: A No Lookahead(back) Foundational Language Model](https://arxiv.org/abs/2509.01110) (arXiv preprint, 2025). Kakhbod & Li.
-   - **What it does:** an encoder trained on a narrow time window to avoid both look-ahead and "look-back" bias. A web snippet describes a patent-based firm application; we did not read this in full text.
+   - **Relation:** our DatedGPT replication (from-scratch vintages).
+9. [NoLBERT: A No Lookahead(back) Foundational Language Model](https://arxiv.org/abs/2509.01110) (NeurIPS 2025 Workshop on Generative AI in Finance, per the arXiv journal_ref; 2025). Kakhbod & Li.
+   - **What it does:** an encoder pretrained only on 1976–1995 text to avoid both look-ahead and "look-back" bias; its application fine-tunes it contrastively on patent text for firm innovation centrality (abstract and contents checked in the arXiv HTML, Phase 7).
    - **Relation:** a single-vintage PIT encoder and a possible extra baseline. It has no vintage grid.
 10. [NoLBERT-Calls: Reading Earnings Calls Without Hindsight](https://arxiv.org/abs/2611.19849) (arXiv preprint, 2026). Foley, Hartadi, Prakash, Suwanphibun & Vatsal.
     - **What it does:** a PIT encoder for earnings calls, found today by arXiv search; only the abstract-page metadata was read.
@@ -48,7 +48,7 @@ Every entry was checked on 2026-12-12 for title, authors, year and venue. Checks
     - **Relation:** motivates our entity-neutering ablation and the heterogeneity predictions.
 14. [Entity Neutering](https://doi.org/10.2139/ssrn.5182756) (SSRN, 2025). Engelberg, Manela, Mullins & Vulicevic.
     - **What it does:** masks entity identity so the LLM cannot recall outcomes.
-    - **Relation:** the masking ablation in E4.
+    - **Relation:** the masking baseline (E1, E3).
 15. [Look-Ahead Bias and Point-in-Time Modeling in LLM-Based Financial Forecasting: A Survey](https://arxiv.org/abs/2612.13003) (arXiv preprint, 2026). Wu & Yang.
     - **What it does:** a survey of look-ahead in finance LLMs. It notes that "as-of" instructions "do not reliably prevent the use of future knowledge" (checked in full text).
     - **Relation:** the framing and open questions.
@@ -96,11 +96,11 @@ Every entry was checked on 2026-12-12 for title, authors, year and venue. Checks
 29. [Company Similarity using Large Language Models](https://arxiv.org/abs/2308.08031) (arXiv preprint, 2023). Vamvourellis et al.
     - **What it does:** LLM embeddings of SEC business descriptions reproduce GICS and find peers.
     - **Relation:** the typical non-PIT "LLM peers" result (E1).
-30. [Interpretable Company Similarity with Sparse Autoencoders](https://arxiv.org/abs/2412.02605) (arXiv 2024; ACL 2025 Industry Track per OpenAlex). Molinari et al.
+30. [Interpretable Company Similarity with Sparse Autoencoders](https://arxiv.org/abs/2412.02605) (arXiv 2024; ACL 2025 Industry Track, [doi:10.18653/v1/2025.acl-industry.73](https://doi.org/10.18653/v1/2025.acl-industry.73), Crossref-verified in Phase 7). Molinari et al.
     - **What it does:** SAE features of LLM embeddings for company similarity, evaluated on return correlation and pairs.
     - **Relation:** a non-PIT similarity design to haircut.
 31. [Is All the Information in the Price? LLM Embeddings versus the EMH in Stock Clustering](https://arxiv.org/abs/2509.01590) (arXiv preprint, 2025). Wang, Johnson, Hybinette & Balch.
-    - **What it does:** LLM-embedding clusters vs return clusters. Its backtest is restricted to after the model cutoff.
+    - **What it does:** news-headline LLM-embedding clusters vs GICS vs return-correlation clusters on the S&P 500, 2022–2024. Price-based clusters win (RMSE 15.9% below GICS and 14.7% below LLM embeddings). Its backtest is restricted to after the embedder's September 2021 cutoff (abstract and Limitations checked in Phase 7).
     - **Relation:** the post-cutoff-only fix, which our grid generalises.
 32. [Cross-Stock Predictability via LLM-Augmented Semantic Networks](https://arxiv.org/abs/2604.19476) (arXiv preprint, 2026). Huang, Fan, Hu & Ye.
     - **What it does:** a 10-K embedding top-K peer graph refined by LLM relation labels, used for cross-stock predictability.
@@ -150,3 +150,13 @@ Both entries were verified on 2026-12-13 with `lit.py verify` (Crossref for the 
 45. [Scaling Past Memorization](https://arxiv.org/abs/2612.03106) (arXiv preprint, 2026). Levy & Merchant.
     - **What it does:** a controlled experiment and an observational study of more than 160 checkpoints. Scaling training data for a fixed model capacity attenuates memorisation, but only slowly, so "content or themes that appear repeatedly—such as macro trends, major events, or headline financial results—are very likely to be memorized" (abstract read via `lit.py text`, 2026-12-13).
     - **Relation:** the prior on effect size. For ChronoBERT (149M parameters, ~2.6B new tokens per yearly vintage), firm-specific hindsight should be small for obscure firms, but not for widely reported events such as large mergers. This motivates the event-level tests, the positive control and the bridging test on a modern embedder.
+
+## G. Added in Phase 7 verification (2026-12-13)
+Both verified on 2026-12-13 with `lit.py verify` (arXiv API; Crossref for the SSRN DOI); abstracts and the cited passages read in the arXiv HTML.
+
+46. [Financial Versus Industry Comparables: Evidence from Deep Learning and AI](https://arxiv.org/abs/2612.05014) (arXiv preprint, 2026). Jiang, Johnson & O'Cofaigh.
+    - **What it does:** Forma-Comps, a transformer on quarterly histories of 78 financial-statement items, picks valuation comps that explain 62–81% of log multiples, against 15–33% for industry and text-based TNIC/ETNIC comps. Frontier LLMs asked to pick comps for 2025 (deliberately look-ahead-advantaged) reach only 25–29%, and the same LLMs name 82–87% of firms from anonymised statements.
+    - **Relation:** two consequences. (i) On a valuation criterion, text-based peers (TNIC, LLMs) are weak; our valuation criterion must be read against that ceiling, and the proposal no longer says LLM peers simply "beat" classifications. (ii) Anonymisation does not stop firm identification, which is a reason to test Breitung–Müller masking (B_mask) rather than assume it works. It does not measure hindsight in embeddings and has no vintages, so it is not a threat.
+47. [Does Training on Future Data Pay? Look-Ahead Bias in Forecasting with Pretrained Models](https://arxiv.org/abs/2609.20554) (arXiv preprint, 2026; also [SSRN 7486919](https://doi.org/10.2139/ssrn.7486919)). Chen, Chen, Chen, Huang & Zhang.
+    - **What it does:** five sets of financial time-series foundation models, each with independently trained annual vintages. "Rolling" comparisons vary the vintage for a fixed forecast; "fixed-vintage" comparisons move target windows across a vintage's cutoff; an origin-crossing update is compared with an equally long pre-origin update. Post-origin vintages mostly *lower* accuracy for U.S.-trained models.
+    - **Relation:** another vintage-comparison design (numerical series, not text or peers), with a training-length control close to Brini's replay. It adds to the "vintage premia are small or negative" prior and erodes the novelty of our secondary vintage × year grid, not of the event-level design.
