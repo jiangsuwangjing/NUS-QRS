@@ -62,3 +62,74 @@ The publication-date (three-period, staggered) holdout applied to published deep
 
 ## Post-review update (2026-12-13)
 The Phase 5 reviewer found **Azevedo, Hoegner & Velikov, "The Expected Returns on Machine-Learning Strategies"** (SSRN 4702406, verified via `lit.py verify`), which this search missed. It applies post-publication logic to finance ML strategies (through publication-dated anomaly inputs). So the earlier claim that no one had applied the McLean–Pontiff design to ML is withdrawn. The remaining delta is CS-venue architectures audited against the end of their own test windows, with a separated reproduction gap. FinTSB (2502.18834) was also added (benchmark, not a threat). The verdict stays **NOVEL — novelty: medium**, with a narrower claim. The anytime-valid inference is no longer claimed as a contribution.
+
+## Phase 7 citation audit (2026-12-13)
+Scope: every arXiv id, DOI and URL in proposal.md, related_work.md, novelty_check.md, review.md and references.bib. DOIs via `lit.py verify` (Crossref). arXiv ids: the arXiv API returned HTTP 429, so all 36 were verified via abs page (title, citation_author, citation_date meta tags). URLs: one `curl -sIL`.
+
+| id | status | fix |
+|---|---|---|
+| 10.1016/j.jeconom.2020.12.001 (Callaway & Sant'Anna 2021) | OK | — |
+| 10.1016/j.jeconom.2025.106123 (Barde 2026) | OK | — |
+| 10.1081/ETC-120028836 (Politis & White 2004) | OK | — |
+| 10.1093/rfs/hhv059 (Harvey, Liu & Zhu) | OK (Crossref year 2015 = online date; vol. 29 is 2016) | related_work year 2015 → "2016 [vol. 29; Crossref online date 2015]" to match bib |
+| 10.1111/jofi.12365 (McLean & Pontiff 2016) | OK | — |
+| 10.1111/jofi.13249 (Jensen, Kelly & Pedersen 2023) | OK | — |
+| 10.1145/3770854.3785702 (FINSABER, KDD 2026) | OK | — |
+| 10.1145/3858063.3858830 (Klinger, ICAIF 2026) | OK | — |
+| 10.1561/104.00000112 (Chen & Zimmermann 2022) | OK | — |
+| 10.1609/aaai.v36i4.20369 (FactorVAE, AAAI 2022) | OK | — |
+| 10.21203/rs.3.rs-11480555/v1 (Bhatti et al., *Illusion of Accuracy*) | OK | — |
+| 10.2139/ssrn.4702406 (Azevedo, Hoegner & Velikov 2024) | OK | — |
+| 10.2139/ssrn.7653679 (Chernets, *Sealed Before the Open*) | OK | — |
+| 10.2139/ssrn.7687481 (Zhang, *Short Windows …*) | OK | — |
+| 10.2307/1913610 (Newey & West 1987) | OK | — |
+| 10.3982/ECTA5771 (Hansen, Lunde & Nason 2011) | OK | — |
+| 1809.09441, 1902.10811, 1907.06902, 2009.11189, 2010.01265, 2103.03098, 2103.08402, 2105.01380, 2106.12950, 2108.04443, 2110.00115, 2110.13716 | OK (verified via abs page) | — |
+| 2201.04038, 2210.01948, 2212.10317, 2306.09862, 2308.01915, 2312.15235, 2404.18678, 2409.19839, 2502.18834, 2504.20879, 2505.07078, 2510.13654 | OK (verified via abs page) | — |
+| 2504.18600 (QuantBench) | title mismatch: arXiv title (v1 and current) is "QuantBench: Benchmarking AI Methods for Quantitative Investment" | removed "from a Full Pipeline Perspective" in related_work.md and references.bib |
+| 2611.12141 (Upadhyay) | short title in related_work | full title "… A Preregistered Evaluation of Models, Metrics, and Input Representations" (bib already correct) |
+| 2511.03628, 2511.05840, 2603.01820, 2603.16886, 2605.23905, 2609.07122, 2609.32211, 2611.07751, 2611.19530, 2611.37108 | OK (verified via abs page; 2605.23905 current title "Published Return Predictors from Machine Learning to Large Language Models") | — |
+| OFR WP 26-05 (financialresearch.gov page) | HTTP 200; page title matches bib | — |
+| github.com/chenditc/investment_data/releases | HTTP 200 | — |
+| github.com/microsoft/qlib; …/examples/benchmarks | HTTP 200 / 200 | — |
+| github.com/SJTU-DMTai/MASTER; github.com/SJTU-DMTai/DoubleAdapt | HTTP 200 / 200 | — |
+| dblp.org | HTTP 200 | — |
+| PriceSeer, QFRS checklist (search log row 16) | [unverified], appear only in the search log | not cited, not used as evidence; left as is |
+| Two titles in review.md search row 11 (EFM 2025 research-design paper; SSRN 2026 trading-costs paper) | no id; reviewer search notes only | not cited elsewhere, not used as evidence |
+
+Totals: 52 ids checked (36 arXiv + 16 DOI) + 7 URLs; 3 fixed (QuantBench title, Upadhyay title, Harvey year consistency); 0 removed. references.bib (53 entries) matches.
+
+## Phase 7 novelty re-check (2026-12-13)
+arXiv API returned HTTP 429, so queries ran on the arXiv advanced-search listing (all fields, submitted 2026-06-13 → 2026-12-13, newest first).
+
+| # | source | query | hits | relevant |
+|---|---|---|---|---|
+| P1 | arXiv listing (6 mo) | "stock prediction" reproducibility | 2 | 0 |
+| P2 | arXiv listing (6 mo) | stock prediction out-of-sample published models | 1 | 0 (2611.30584, technical indicators) |
+| P3 | arXiv listing (6 mo) | qlib | 1 | 0 (2611.07751, already logged, tangential) |
+| P4 | arXiv listing (6 mo) | CSI300 benchmark | 1 | 0 |
+| P5 | arXiv listing (6 mo) | stock return prediction replication | 3 | 0 |
+| P6 | arXiv listing (6 mo) | post-publication decay machine learning | 2 | 2605.23905 (already known) |
+| P7 | arXiv listing (6 mo) | stock forecasting models revisited | 0 | — |
+| P8 | arXiv listing (6 mo) | cross-sectional return prediction deep learning evaluation | 4 | 0 (2610.33453 convertible-bond "reality check", different object) |
+| P9 | arXiv listing (6 mo) | stock prediction benchmark | 49 (all titles read) | 2612.08834, 2611.27978 (abstracts read, see below) |
+| P10 | arXiv listing (6 mo) | stock prediction random seeds | 5 | 0 |
+| P11 | OpenAlex ≥2026-06-13 | published deep learning stock prediction models re-evaluated after their test period … Qlib | 1 | 0 |
+| P12 | OpenAlex ≥2026-06-13 | replication of machine learning stock return prediction models out-of-sample after publication | 1,833 (top 15) | 0 (reviews, China growth-board OOS study) |
+
+Abstracts read (verified via abs page):
+- **QuantCrew** (2612.08834, Song & Ding, 2026-12-05): multi-agent LLM system for paper-to-code replication of 5 quant-finance studies (online portfolio selection, factor pricing, stock-movement prediction). Same "replicate published claims" spirit, but the contribution is the agent system, it re-runs on the papers' own sample periods, and it does not test the Qlib/CS-venue zoo after their test windows. Adjacent; add to the watch-list.
+- **Sitaula & Opitz** (2611.27978, 2026-11-20): S&P 500 index-level LR/RNN/LSTM benchmark that names sources of performance inflation (denoised targets, no persistence baseline, best-of-N). Genre crowding, not a threat: generic models, one series, no post-test-window design.
+
+**Verdict: no new threat.** No paper from the last 6 months re-runs published cross-sectional stock-prediction models on data after their own test windows or splits reproduction gap from decay. Verdict stays **NOVEL — novelty: medium**. The audit/replication genre keeps getting more crowded (QuantCrew, 2611.27978).
+
+## Phase 7 format check (2026-12-13)
+| # | criterion | result | reason |
+|---|---|---|---|
+| 1 | Template, ≤2,800 words, Scores with weighted total | PASS | All 12 template headings plus header fields present; 2,667 words (`wc -w`); Scores table gives 25.0 / 37.5 |
+| 2 | ≥15 annotated, verified papers incl. closest 3–5 | PASS | 47 annotated papers + 1 repo notice, all verified in Phase 7; section A + #44 cover the closest |
+| 3 | ≥8 queries, ≥3 sources, ≥2 last-6-months, traversal, table, verdict | PASS | 18 Phase 4 rows + 12 Phase 7 rows over arXiv/OpenAlex/WebSearch/WebFetch; last-6-month rows 11–13, P1–P12; traversal on Klinger and Meng & Chen; comparison table; verdict |
+| 4 | Data links opened, cost and licence, WRDS flagged | PASS | investment_data, Qlib, MASTER, DoubleAdapt links HTTP 200 today; free; scripts Apache-2.0 and raw-data redistribution "unclear" stated; US leg flagged [WRDS] and dropped |
+| 5 | All citations verified, no [unverified] used as evidence | PASS | 52 ids + 7 URLs pass after 3 fixes; the [unverified] items appear only in a search log |
+| 6 | Fresh review + Author response covers required changes | PASS | review.md "Author response" answers required changes 1–3 and every attack point |
+| 7 | Timeline to a 2027 submittable result on one consumer GPU | PASS (tight) | First result Month 3 (Mar 2027), write-up for ICAIF 2027 (~Aug); ≈500–1,000 GPU-h = 4–6 GPU-weeks fits Months 3–5, with a stated fallback (biennial HPO refits) |
