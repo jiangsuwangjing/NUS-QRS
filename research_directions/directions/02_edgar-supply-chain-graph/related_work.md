@@ -100,3 +100,27 @@ Every entry was verified on 2026-12-12 with `lit.py verify` (arXiv or Crossref) 
 28. [Extracting supply chain maps from news articles using deep neural networks](https://doi.org/10.1080/00207543.2020.1720925) (Int. J. Production Research, 2020), by Wichmann et al.
     - What it does: pre-LLM NLP supply-chain extraction from news.
     - Relation: an earlier extraction baseline.
+
+## F. Added after Phase 5 review (verified 2026-12-13 with `lit.py verify`)
+
+29. ★ [Proprietary Costs and the Disclosure of Information About Customers](https://doi.org/10.1111/j.1475-679x.2012.00441.x) (Journal of Accounting Research, 2012), by Ellis, Fee & Thomas.
+    - What it does: hand-collects 10-K major-customer disclosures and shows that proprietary costs explain why firms withhold customer identities.
+    - Relation: anonymised customers are a known phenomenon. Our claim is narrowed to scale, open release and a *labelled* de-anonymisation task.
+30. ★ [Sylvester: A Benchmark and Empirical Study of Lifecycle-Aware Entity Resolution on Open Financial Data](https://doi.org/10.1145/3858063.3858732) (ACM ICAIF, 2026), by Li.
+    - What it does: an open ER benchmark over GLEIF + SEC EDGAR + Wikidata with renames and successors. End-to-end Hits@1 is only 21–39%.
+    - Relation: direct evidence that PIT entity resolution is hard. We use it as an ER comparison and motivation for the survivor/non-survivor audit.
+31. [Learning production functions for supply chains with graph neural networks](https://arxiv.org/abs/2407.18772) (arXiv preprint, 2024; arXiv comment says AAAI 2025 AI for Social Impact), by Chang et al.
+    - What it does: temporal GNN forecasting of supply-chain transactions on real data, plus the open SupplySim simulator.
+    - Relation: temporal supply-chain link prediction already exists as a task. Our novelty is open, EDGAR-sourced, firm-level PIT data.
+32. [SupplyGraph: A Benchmark Dataset for Supply Chain Planning using Graph Neural Networks](https://arxiv.org/abs/2401.15299) (arXiv preprint, 2024; AAAI 2024 workshop), by Wasi, Islam & Akib.
+    - What it does: an FMCG company's internal planning graph released as a GNN benchmark.
+    - Relation: an open supply-chain benchmark, but product/plant level, one firm, not inter-firm.
+33. [A Training-Free, Alignment-Free Approach to Corporate Intelligence: Application to SEC Filings](https://arxiv.org/abs/2609.11620) (arXiv preprint, 2026), by Delpech.
+    - What it does: hashing embeddings over 10-K/10-Q/8-K text for firm similarity.
+    - Relation: SEC-text firm similarity, no explicit edges. A possible similarity-graph baseline.
+34. [Improving the Completeness and Comparability of Segment Disclosures: A Large Language Model Approach](https://arxiv.org/abs/2605.23924) (arXiv preprint, 2026), by Liu, Cheng & Lai.
+    - What it does: LLM extraction of business and geographic segment data from filings.
+    - Relation: the same "LLM repairs Compustat Segments" idea, applied to segments, not customers. Not a threat; supports the motivation.
+Note on #18 (Poursafaei et al.): the reviewer points out that T1 must go beyond its EdgeBank finding, so we add a share-trend baseline and reason-coded deaths.
+
+**Commercial product (not a paper):** S&P Global Market Intelligence / RedGraphs, *Business Relationships Analytics* ([redgraphs.com](https://redgraphs.com), product page confirmed 2026-12-13). The vendor states filing-sourced supplier–customer edges from 2005 with as-of stamping. Our novelty claim is restricted to the first *open* PIT graph.

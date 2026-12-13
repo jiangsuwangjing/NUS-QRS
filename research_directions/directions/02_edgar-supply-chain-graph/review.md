@@ -143,3 +143,33 @@ Coverage: 4 sources (OpenAlex, WebSearch, arXiv pages/API, Crossref). There were
    - Restate novelty as "first *open* PIT graph", with S&P BRA/RedGraphs in the comparison table.
 
 ## Author response
+
+All new citations were verified with `lit.py verify` on 2026-12-13: 2407.18772, 2401.15299, 2609.11620, 2605.23924, doi:10.1111/j.1475-679x.2012.00441.x and doi:10.1145/3858063.3858732. The RedGraphs product page was confirmed to exist by curl.
+
+**Novelty attack**
+- **N1 (gap holds).** Accepted. No change needed.
+- **N2 (anonymised customers are not new).** Accepted. Changed in proposal Gap, Novelty-delta row and reading list #2. Ellis–Fee–Thomas (JAR 2012) is added to related_work #29 and the bib. The claim is now "scale + release + labelled inference task".
+- **N3 (PIT is not new commercially).** Accepted. Changed in pitch, Gap and Novelty delta (new S&P BRA/RedGraphs row). The claim is now "first *open* PIT graph". Vendor figures (2005–, ~1.6M relationships, as-of fields) are attributed to the vendor and were not independently checked.
+- **N4 (ER harder than stated).** Accepted. "Hard but bounded" is removed. Why-this-should-work now argues against Sylvester. Failure threshold (a) adds a non-survivor floor of 0.6. Sylvester is related_work #30 and is used as an ER comparison.
+- **N5 (T1 not new as a task).** Accepted. Chang et al. 2407.18772 is added to Gap, Novelty delta and related_work #31. Novelty stays medium, resource-only.
+
+**Evaluation attack**
+1. **Disclosure ≠ relationship.** Accepted. Changed in Approach §5: threshold-aware schema (share, named flag) and death reason codes (i)–(iv). Experiments add share-at-birth/death distributions and the fraction of deaths with last share ≤12%. T1 gets a threshold-conditioned variant (c). The degree cap and near-bipartite structure are documented.
+2. **T1 granularity / EdgeBank restatement.** Accepted. Edge death with the share feature (AUPRC) is now a headline sub-task. Why-this-should-work explains how reason codes extend, rather than restate, 2207.10128. Whether this will satisfy a CIKM reviewer is uncertain.
+3. **ER look-ahead and survivorship.** Accepted. Changed in Approach §4: PIT name table from dated `formerNames`; `company_tickers.json` is no longer used for resolution; Exhibit 21 is taken only from filings before t. Experiments add ER accuracy by survivor vs merged/delisted counterparty, the masking test on the ER verifier, and a PIT-vs-current-name ER pitfall.
+4. **Recall unmeasured.** Accepted. A 100-filing whole-filing recall audit is added, with Wilson CIs on all gold-set metrics. The "3–6k edges/yr" estimate is withdrawn as unsupported.
+5. **De-anonymisation arithmetic and labels.** Accepted. Approach §6 now uses an upper-bound filter (supplier sales to customer ≤ customer's total costs) instead of the COGS identity. Labels come from same-supplier named↔anonymised switches across years and S-1/10-Q/8-K filings, so ECE can be computed. The task is demoted to secondary.
+6. **T3 without CRSP.** Accepted. T3 is now a 2010–2025 sanity check only, with survivorship bias stated. Further changes: size-dependent costs and break-even costs replace the 10–30 bps grid; the acceptance-date vs fiscal-year-lag difference is stated; Holm correction is added; Menzly–Ozbas and an embedding-similarity graph are added as baselines. The full T3 is deferred to the follow-up or to WRDS.
+7. **T2 labels and dating.** Accepted by deferral. T2 is removed from the CIKM paper. The timeline (M6–M7) notes that labels must be dated by the announcement 8-K (Items 7.01/8.01). The TNIC gvkey problem is listed in Data as follow-up only. Not yet solved: there is still no free gvkey↔CIK crosswalk.
+8. **Baselines.** Accepted. The share-trend rule is added to T1. Menzly–Ozbas and a Chung–Tanaka-Ishii-style graph are added to T3.
+
+**Feasibility attack**
+- **Data availability.** Accepted. No change was required.
+- **XBRL concentration-risk facts.** Accepted, conditionally. Financial Statement and Notes Data Sets are added to Data, the quality audit and M2. Whether the tags are present is still **[to verify]**. I did not open a zip in this revision, and Risks treats the source as optional.
+- **User-Agent.** Accepted. Data now requires a real contact User-Agent for bulk crawling.
+- **10-Q/8-K yield.** Accepted. A 200+200 pilot with a ~5% new-edge inclusion rule is added to Approach §1 and M1.
+- **Timeline over-scoped.** Accepted. Scope is cut to 2010–2025 10-Ks + T1 + quality audit for CIKM. 2001–2009, T2 and full T3 move to M6–M7 (ICAIF 2027 / KDD 2028 D&B). NeurIPS E&D is dropped. Compute is re-estimated at under 1 GPU-week for 10-Ks.
+
+**Required changes 1–3.** All accepted as detailed above.
+
+**Score.** Re-scored in proposal: 26.0 → 25.0 / 37.5. Significance fell 4→3.
