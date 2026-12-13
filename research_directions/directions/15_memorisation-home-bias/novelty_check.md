@@ -95,3 +95,19 @@ FinCutBench is a **tool** here (boundary estimation, and its public CN/US questi
   2. The origin × market contrast for LLM forecasts is published (Cao et al.), though for optimism, not memorisation.
   3. Reviewers can argue that "home" simply means "more pretraining tokens". The proposal answers this directly with the Swallow dose arm and OLMo corpus counts, which turns the criticism into a mechanism test.
 - **Scoop risk:** moderate. It comes from the FinCutBench group extending to more languages, and from the Cao–Wang–Xiang group adding a cutoff design.
+
+## Phase 5 author revision (2026-12-13): new prior work and forward-citation retry
+**New prior work raised by the reviewer (both verified with `lit.py verify`):**
+- *Data Contamination Can Cross Language Barriers* (Yao, Zhuang, Sun, Xu, Kumar, Shang; EMNLP 2024; doi 10.18653/v1/2024.emnlp-main.990 / arXiv 2406.13236). Contamination is injected by continued pretraining on translated test sets. It is ML-side prior art for cross-lingual leakage and predicts β₃ ≈ 0. It has no timing, no finance outcome, no parallel official text and no origin contrast. **Not a scoop**, but it lowers the NLP-side novelty of "cross-lingual leakage" per se.
+- *MemGuard-Alpha* (Roy & Roy, arXiv 2603.26797, 2026). Membership-inference contamination scores and signal filtering in a US setting. Single market and language. **Not a scoop.**
+
+**Forward-citation retry (the reviewer's R11 had failed):**
+
+| # | source | query | result |
+|---|---|---|---|
+| F1 | OpenAlex via `lit.py cites` | citers of FinCutBench 2611.11588 | **0 citers** (expected: posted 8–10 Nov 2026) |
+| F2 | OpenAlex via `lit.py cites` | citers of LAP 2512.23847 | 46 total; the 25 most recent were read by title. Relevant: **2611.21554** *Reading or Remembering?* (FOMC temporal contamination; OLMo-2 infini-gram span counts; premia below MDE; US only) and **SSRN 7666459** *Do AI Models Remember Indian Company Financials? … by Firm Size* (non-US, firm-size recall; title-level only). Others are US trading-agent, survey or benchmark papers. **None varies language with the market held fixed, or model origin.** The 21 older citers were not listed by the tool (n=25 cap) and stay unchecked |
+| F3 | OpenAlex via `lit.py cites` | citers of MemGuard-Alpha 2603.26797 | 3: the PIT survey 2612.13003, 2611.04070 (research agents), 2605.23959 (one-switch leakage benchmark). None relevant |
+| F4 | OpenAlex via `lit.py cites` | citers of Yao et al. EMNLP 2024 (filtered on finance/temporal terms) | no finance or temporal-cutoff citer in the returned page |
+
+**Updated verdict:** still **NOVEL — novelty: medium**. The NLP-side claim is narrowed to a *timed, outcome-based, market-fixed* cross-lingual memorisation design plus *per-language* knowledge cutoffs. "Cross-lingual leakage exists" is prior art (Yao et al., OWL). The Swallow dose arm is deferred with the JP cell. The new non-US look-ahead paper (India, firm size) raises mild scoop risk for an "Asian look-ahead" framing, but not for the origin × language design.

@@ -37,6 +37,16 @@ Every entry passed `lit.py verify` (arXiv or Crossref) on 2026-12-12/13. Venues 
     - *What it does:* surveys the PIT literature and lists "market coverage" as an open question.
     - *Relation:* direct motivation.
 
+32. [MemGuard-Alpha: Limits of Membership Inference for Detecting and Filtering Memorization-Contaminated Signals in LLM-Based Financial Forecasting](https://arxiv.org/abs/2603.26797) (arXiv preprint, 2026; Roy, Roy) — added after Phase 5 review
+    - *What it does:* builds a composite contamination score from five membership-inference attacks plus a temporal-proximity feature, and asks whether filtering signals on it helps once realistic costs are included. US setting.
+    - *Relation:* the closest *detection* approach. It is single-market and single-language with no origin contrast. We use natural cutoff timing with parallel text instead of MIA scores.
+33. [Reading or Remembering? Measuring Temporal Contamination in Language Models](https://arxiv.org/abs/2611.21554) (arXiv preprint, Nov 2026; V, G. R., Senthilkumar) — found in the LAP forward-citation check, 2026-12-13
+    - *What it does:* measures memory of FOMC-text outcomes against chronologically consistent checkpoint ladders. It counts novel spans in OLMo-2's infini-gram-indexed stage-1 corpus, and finds that look-ahead premia on US GDP fall below the MDE.
+    - *Relation:* (i) evidence that OLMo-2 exposure counts are obtainable; (ii) a warning that return/forecast premia are underpowered, which supports making recall M primary and pre-registering MDEs. It is US/English only.
+34. [Do AI Models Remember Indian Company Financials? Evidence on Look-Ahead Bias by Firm Size](https://doi.org/10.2139/ssrn.7666459) (SSRN working paper, 2026; Chandavarapu) — found in the LAP forward-citation check; verified title and author only, abstract not read
+    - *What it does (from the title):* look-ahead bias in recall of Indian firms' financials, split by firm size.
+    - *Relation:* a non-US look-ahead study. It supports the floor-effect concern (recall concentrated in large firms) and the HSI/HSCEI gate. It has no language or origin contrast as far as the title indicates [content unverified].
+
 ## B. Model origin and country effects in LLM financial judgement
 12. ★ [When LLMs Go Abroad: Foreign Bias in AI Financial Predictions](https://doi.org/10.2139/ssrn.5440116) (SSRN working paper, 2025; Cao, Wang, Xiang)
     - *What it does:* the US model (GPT) is more optimistic and less accurate on Chinese firms than DeepSeek; injecting Chinese news removes the gap.
@@ -63,6 +73,9 @@ Every entry passed `lit.py verify` (arXiv or Crossref) on 2026-12-12/13. Venues 
 18. [OWL: Probing Cross-Lingual Recall of Memorized Texts via World Literature](https://arxiv.org/abs/2505.22945) (EMNLP 2025 Main; Srivastava et al.)
     - *What it does:* memorised text is recalled across languages.
     - *Relation:* predicts leakage *through* translation, which would make β₃ small.
+35. [Data Contamination Can Cross Language Barriers](https://doi.org/10.18653/v1/2024.emnlp-main.990) (EMNLP 2024 Main; Yao, Zhuang, Sun, Xu, Kumar, Shang; arXiv 2406.13236) — added after Phase 5 review
+    - *What it does:* injects contamination by continued pretraining on *translated* benchmark test sets. It shows that this inflates scores while evading overlap-based detectors, and proposes generalisation-based detection.
+    - *Relation:* direct ML-side prior art that leakage passes through translation, which predicts β₃ ≈ 0. Our delta: natural (not injected) contamination timed by cutoffs, an economic outcome, official human parallel text with the market held fixed, and a model-origin contrast.
 19. [Shared Path: Unraveling Memorization in Multilingual LLMs through Language Similarities](https://arxiv.org/abs/2505.15722) (EMNLP 2025; Luo, Chen, Bjerva, Li)
     - *What it does:* memorisation across 95 languages depends on token share and language similarity.
     - *Relation:* supports the "home = tokens" mechanism arm.
@@ -76,7 +89,7 @@ Every entry passed `lit.py verify` (arXiv or Crossref) on 2026-12-12/13. Venues 
     - *What it does:* n-gram counts over open pretraining corpora.
     - *Relation:* the tool for OLMo firm-mention exposure counts.
 
-## E. Models used (origin and dose arms)
+## E. Models used (origin arm; the Swallow dose arm is deferred to the ICAIF extension after the Phase 5 review dropped the JP cell)
 23. [Qwen2.5 Technical Report](https://arxiv.org/abs/2412.15115) (arXiv preprint, 2024; Qwen Team): Chinese-origin vintage.
 24. [The Llama 3 Herd of Models](https://arxiv.org/abs/2407.21783) (arXiv preprint, 2024; Grattafiori et al.): US-origin base and Swallow parent.
 25. [2 OLMo 2 Furious](https://arxiv.org/abs/2501.00656) (CoLM 2025 short version; Team OLMo): US-origin model with open data.

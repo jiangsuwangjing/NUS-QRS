@@ -88,3 +88,29 @@ Compute is fine: log-prob scoring of 7–9B models on a 24 GB GPU. The 4-bit 32B
 3. **Language-specific, external cutoffs and a Traditional/Simplified control.** Estimate ĉ_{m,ℓ} only from external probes, not from M. Add an OpenCC Simplified-conversion arm and a version-difference covariate (per Lang et al.). Cite and position against Yao et al. EMNLP 2024 (cross-lingual contamination) and MemGuard-Alpha 2603.26797. Retry the FinCutBench and LAP forward-citation check before submission.
 
 ## Author response
+_Author revision, 2026-12-13. Pre-review score 25.5 → post-review 25.0 / 37.5._
+
+**Novelty attack**
+- *Missing citation: Yao et al. EMNLP 2024.* **Accepted.** Verified (doi 10.18653/v1/2024.emnlp-main.990). Added to related_work.md §D, references.bib, the proposal's Problem & motivation, Gap, Novelty-delta table and reading list. It is used as the source of the β₃ ≈ 0 prediction.
+- *Missing citation: MemGuard-Alpha 2603.26797.* **Accepted.** Verified. Added to related_work.md §A, references.bib, Gap and the Novelty-delta table.
+- *Novelty modest for NLP; put the finance outcome and timed facts up front.* **Accepted.** Changed in the Problem & motivation (ML) paragraph and a new closing line in Gap: the claim is now "timed, outcome-based, market-fixed cross-lingual memorisation + per-language cutoffs". Novelty is kept at 3 (medium).
+- *Forward citations of FinCutBench and LAP not checked.* **Accepted — done.** See novelty_check.md, "Phase 5 author revision". FinCutBench has 0 citers. Of LAP's 46 citers, the 25 most recent were read by title, and two new related papers were added (2611.21554; SSRN 7666459). Neither is a scoop. **Partly not addressable:** the 21 older LAP citers were not listed by the tool and remain unchecked.
+- *Scoop risk from the FinCutBench group.* **Accepted.** The early arXiv post of per-language cutoffs + the HK pilot by M4 stays in the plan. The risk cannot be removed.
+
+**Evaluation attack**
+1. *Floor effect; gate on β₁; HSI/HSCEI; count price-sensitive events.* **Accepted.** Changed in Experiments step 1 (β₁ gate: significant in ≥3 of 4 pilot models, MDE ≤ ½·β̂₁; ~30B fallback; pre-defined pivot), Data (price-sensitive subset counted in M1; HSI/HSCEI universe), Risks and Expected results. The "tens of thousands" claim is removed.
+2. *Inference at model level.* **Accepted.** Changed in Proposed approach → "Inference at the model level": RI over origin labels (70 relabellings; minimum p ≈ 0.03 is stated), leave-one-model-out, per-pair β₂ forest plot. Clustering is used only for within-model quantities. Origin collinearity with tokenizer, data and size is listed as a limitation in Risks; it is not solvable with ~10 models.
+3. *Vintage–origin–cutoff collinearity; support matrix.* **Accepted.** A pre-support matrix and an overlap-window headline are added. Models are selected after the external cutoff step so that both origins have both Pre states.
+4. *Language-specific, external cutoffs.* **Accepted.** ĉ_{m,ℓ} is now estimated only from FinCutBench's Chinese and English questions plus LLMLagBench-style probes, never from M. Robustness: ±6 months and a pooled ĉ_m. The circular "own recall profile" probe was removed.
+5. *Traditional vs Simplified; version differences.* **Accepted.** Added an OpenCC ZH-S arm (script vs language contrast) and a VD_e covariate following Lang et al. (numeric mismatch + MT-similarity).
+6. *A+H and red-chip coding.* **Accepted.** With HK-only scope, the market axis is now issuer type (mainland-linked vs HK-local), with A+H as a separate stratum. Point-in-time issuer-type history is flagged [to be verified in M1].
+7. *Return-premium arm (survivorship, benchmark, suspensions, portfolio).* **Accepted.** Moved to the appendix/ICAIF version. HKEX quotations are primary; delisted/suspended stocks are flagged; HSI/HSCI market-model AR from the next open; AR measured from resumption after suspension. Portfolio results go to ICAIF only.
+8. *Multiple testing / forking paths.* **Accepted.** One pre-registered headline (HK official pairs, M, β₂ and β₃, Holm over 2); everything else labelled exploratory.
+9. *Shuffled-language placebo.* **Accepted.** Added to Experiments step 4.
+
+**Feasibility attack**
+- *TDnet history not free; EDINET needs a key and holds statutory filings; the JP cell is infeasible.* **Accepted.** The JP cell is dropped, and the Swallow dose arm is deferred with it. Data states the reasons. The earlier "historical collection must use EDINET/Disclosure Gate" claim is removed as factually wrong.
+- *infini-gram index for olmo-mix [unverified].* **Partly rebutted.** 2611.21554 reports querying "its indexed stage-1 pretraining corpus with infini-gram" for OLMo-2, so an index exists. My GET to api.infini-gram.io/ also returned 403, so programmatic access is still unconfirmed. The mechanism arm is marked exploratory and droppable. Local suffix arrays are removed from the plan.
+- *Over-scoped timeline.* **Accepted.** HK-only, 5 months to ARR. M1 is budgeted for the econometrics (DiD, RI). KR/US/JP move to an ICAIF extension.
+
+**Required changes 1–3:** all **Accepted** as above. The one exception is the retry of the older LAP citers (tool cap), which stays partly open.
