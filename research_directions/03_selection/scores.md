@@ -6,7 +6,7 @@ Where an author revision already ran, its post-review score was used. Deep-dive 
 
 | Rank | NN | slug | Area(s) | N | S | F | V | R | T | **Total** | Review /10 | Decision |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 01 | graph-placebo-test | industry/firm + stats | 3 | 3 | 4 | 4 | 3 | 4 | **26.0** | 5 (6–7 ICAIF) | keep |
+| 1 | 01 | graph-placebo-test | industry/firm + stats | 2.5 | 3 | 3 | 4 | 3 | 4 | **23.5** | 5 (6–7 ICAIF) | keep |
 | 2 | 08 | hedging-benchmark-power | derivatives | 3 | 3 | 4 | 3 | 3 | 4 | **25.0** | 5 | keep |
 | 3 | 13 | sbi-misspecified-abm | generative/simulation | 3 | 3 | 4 | 4 | 2 | 4 | **25.0** | 5 (3 NeurIPS) | keep |
 | 4 | 05 | post-publication-survival-audit | stats + asset pricing | 3 | 3 | 4 | 4 | 3 | 3 | **25.0** | 5 (6 ICAIF) | keep |

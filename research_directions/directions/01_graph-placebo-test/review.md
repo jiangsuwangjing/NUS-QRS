@@ -70,3 +70,29 @@ Overall: the theory is within the profile. The main costs are porting TF1 RSR/HA
 3. **Re-scope and re-position.** Cite and differentiate 2610.35074 and Bechler-Speicher et al. (2309.04332); drop the "general relational-time-series test" and traffic side experiment, or demote them. Cut the zoo to about 4 models with working public data (drop the HIST 2018–25 leg unless PIT concept data are found). Make the PIT audit density-matched. Target ICAIF 2027 / CIKM 2027 rather than KDD 2027.
 
 ## Author response
+
+**Novelty attack**
+- Finding 1, Campagne et al. 2026 (2610.35074). **Accepted.** Verified with `lit.py verify`. Added to related_work.md (26a), references.bib and the novelty_check.md post-review note. In the proposal it appears in Problem & motivation, Gap (as the general precedent), the Novelty delta table (new row and a new "sharing vs neighbourhood" column) and the reading list (#2). The general relational-time-series framing and the METR-LA/NeurIPS D&B leg were removed. The per-node → shared/no-edge → free graph → G* decomposition was added to Proposed approach.
+- Finding 2, Bechler-Speicher et al. (2309.04332). **Accepted.** Verified. Added to related_work.md (26b), references.bib, Motivation and the reading list. Swap-at-inference is reframed as a reliance diagnostic only. It no longer screens where to retrain.
+- Finding 3, novelty medium-low and wrong venue for the KDD research track. **Accepted.** The contribution type is now "audit, not a new test". Venues were retargeted to ICAIF 2027 (primary), CIKM 2027 applied (early option) and KDD 2028 ADS/D&B (fallback). Novelty was rescored 3 → 2.5.
+
+**Evaluation attack**
+- E1, cannot reject. **Accepted.** The confirmatory family is pre-registered as 4 tests (one per model, N4, pooled over windows). Holm's smallest threshold is 0.0125, and B = 99 gives a minimum p of 0.01. A TOST equivalence arm (δ = 0.005 RankIC) with a test-inversion interval gives three labels: value / no material value / inconclusive. All other nulls are exploratory with BH. The "majority fail to reject" headline was removed.
+- E2, compute. **Accepted.** Recounted as graphs × seeds × windows: about 4,650 trainings (call it 5,000), or about 170–420 GPU-hours (Compute & timeline). This is below the reviewer's 10⁴–10⁵ range only because of the cuts (4 models, one confirmatory null, R = 2). The per-run time of 2–5 min is still an estimate, to be measured in Month 2, with R = 1 / B = 79 fallbacks.
+- E3, hyperparameter asymmetry. **Accepted.** Tuning is now graph-agnostic: an equal 8-config budget on validation years using an independent N4 draw, frozen for G* and all nulls, and stated as part of T. Published hyperparameters are a sensitivity arm.
+- E4, nulls ill-defined for typed/weighted/dynamic graphs. **Accepted.** The confirmatory null is now N4 label permutation with one π across all layers, weights and time steps. It is defined identically for RSR, THGNN and HIST. N1–N3 are exploratory, layer-wise with weights carried on edges, and N2/N3 are restricted to static/bipartite graphs. HIST's learned implicit concepts are treated as architecture and left unpermuted (stated in Proposed approach).
+- E5, free rivals missing. **Accepted.** Added a sector graph, a training-window correlation graph and a complete/attention graph, each with 10 seeds. They are included in the GVA intervals and the MCS.
+- E6, PIT confounds density. **Accepted.** G_PIT is compared with 19 density-matched (per relation type) subsamples of G_snapshot. The density effect is reported separately.
+- E7, one test year. **Accepted.** Rolling windows are primary (four 2-year windows 2018–2025, and HIST's 2017–18 and 2019–20). The Feng 2013–17 split is a replication/PIT leg only. p-values are reported per window and pooled. Conditional-on-window validity is stated explicitly.
+- E8, power calibration. **Accepted.** The synthetic study uses ΔRankIC 0.005–0.02 and the seed SD measured in the Month-2 replications. It also checks equivalence-arm power.
+- E9, realism. **Accepted.** US cost sensitivity is now 10/25/50 bp. Stooq is flagged as survivorship-biased, with P&L as a robustness leg only. I argue that the graph-vs-null comparison is within-universe and so less affected. Neutralisation now uses FF5 + momentum + short-term reversal.
+
+**Feasibility attack**
+- HIST concept data only to ~2020 and not PIT. **Accepted.** HIST is tested only on its original 2017–2020 test years, and the 2018–2025 HIST leg was dropped. That leg has no PIT concepts; this is a limitation, not something I can fix.
+- THGNN sample-only data. **Accepted.** Relations are rebuilt from Qlib prices (Data table).
+- SEC "403". **Accepted (correction).** The SEC row now says 200 with a declared User-Agent, but current SIC only. PIT SIC requires parsing full-index filing headers. It is optional, with Feng's sector snapshot as the labelled fallback.
+- Wikidata PIT needs entity content at revision. **Accepted.** The method now specifies `rvprop=content` fetches for about 2,700 entities, planned at 2–3 weeks (Months 3–5).
+- Zoo cut to about 4 models; KDD 2027 not achievable. **Accepted.** The zoo is RSR, GAT, THGNN and HIST. HATS, STHAN-SR, GAPNet, TNIC and CRSP were dropped. KDD 2027 was removed as a target.
+- R10, forward-citation re-check timed out. **Not addressable here.** I did not re-run OpenAlex forward citations on 2410.07216 / 2602.00888 in this revision. The 2026-12-12 list in novelty_check.md stays unconfirmed by a second pass.
+
+**Score:** proposal self-score 27.0 → 23.5 (see Scores).
