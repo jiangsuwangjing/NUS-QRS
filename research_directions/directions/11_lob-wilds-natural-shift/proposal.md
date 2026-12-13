@@ -22,7 +22,7 @@
 - **ICAIF 2026:** [Shuai & Yang](https://doi.org/10.1145/3858063.3858828) (OKX, cost hurdles), [Dutta](https://doi.org/10.1145/3858063.3858713) (gated replacement) and [Mulyawan et al.](https://doi.org/10.1145/3858063.3858710) (recovery fraction) define shift by calendar time on one venue; [METT](https://doi.org/10.1145/3858063.3858779) forecasts equity event streams with no shift causes.
 - **Data:** the Hyperliquid L4 dataset (Albers, Cucuringu, Howison & Shestopaloff, [Zenodo 10.5281/zenodo.18184441](https://doi.org/10.5281/zenodo.18184441), CC-BY-4.0, Dec 2025 book diffs) is a dataset release with no forecasting-under-shift protocol. We use it as S2's second venue.
 - **Transfer evidence** ([Sirignano & Cont](https://arxiv.org/abs/1803.06917); [Pindza 2026](https://doi.org/10.3389/fbloc.2026.1811716): spot↔futures transfers, cross-coin does not; [2611.14117](https://arxiv.org/abs/2611.14117)) never isolates venue, product or tick rule, or tests adaptation.
-- **Crypto tick-size economics** (Dyhrberg et al.; an AUT 7-exchange working paper [unverified]) measures market, not model, effects.
+- **Crypto tick-size economics** (Dyhrberg et al.) measures market, not model, effects.
 
 **Missing:** a real-data LOB benchmark with (i) splits indexed by shift cause, (ii) dated tick-rule natural experiments that identify *model* breakage net of predictability change, (iii) adaptation methods scored per cause under label-shift-controlled metrics, and (iv) a hosted, redistributable component.
 
@@ -61,7 +61,7 @@ measures *model breakage*. The raw-score DiD, Δ_i^market, built from Score_orac
 
 **Models (5).** Logistic/ridge on multi-level OFI; LightGBM; DeepLOB ([Zhang et al.](https://arxiv.org/abs/1808.03668)); MLPLOB and TLOB. LiT ([Xiao et al. 2025](https://doi.org/10.3389/frai.2025.1616485)) is optional.
 
-**Adaptation (4 families, by label-access tier, Wild-Time style).**
+**Adaptation (4 families, by label-access tier, Wild-Time style, [2211.14238](https://arxiv.org/abs/2211.14238)).**
 - *Tier 0 (no target data):* ERM.
 - *Tier 1 (unlabelled target):* normalisation (Dish-TS, [2302.14829](https://arxiv.org/abs/2302.14829)); TTA ([2602.00073](https://arxiv.org/abs/2602.00073); Tent, [2006.10726](https://arxiv.org/abs/2006.10726), with a class-balance prior, since plain entropy minimisation collapses to the "flat" class).
 - *Tier 2 (labelled first N hours of target):* few-shot fine-tune, scored only after hour N.
@@ -90,7 +90,7 @@ Group DRO is dropped, because S1 and S3 have a single source domain. Each method
 | **LOB-WILDS (this)** | ✓ | ✓ (3 causes + null) | ✓ placebo + pre-reg. MDE | ✓ | ✓ (4 families, 3 tiers) | ✓ hosted HL slice + Bybit loaders |
 
 ## Data
-Links checked 2026-12-12/13 (`curl -sIL`, archive listings, Zenodo API).
+Links checked 2026-12-12/13 (`curl -sIL`, archive listings, Zenodo API). Access: free.
 - **Bybit order-book archive (core):** [quote-saver.bycsi.com/orderbook/](https://quote-saver.bycsi.com/orderbook/). **OK.**
   - `linear/`: 2,160 symbols; BTCUSDT `ob500` from 2023-01-18, `ob200` from 2025-08-21, through 2026-12-11. Zips are 88–278 MB/day for BTC.
   - `spot/`: 879 symbols; BTCUSDT from 2025-04-29.
@@ -101,7 +101,7 @@ Links checked 2026-12-12/13 (`curl -sIL`, archive listings, Zenodo API).
   - `book_diffs_202512.tar` is 49.6 GB (BTC/ETH/SOL, Dec 2025).
   - Trades cover 250+ perps, Oct 2025–Jan 2026.
   - Derived features will be hosted on Zenodo with a datasheet.
-- **Binance** ([data.binance.vision](https://data.binance.vision/)): 30 s depth bands only, no full L2; optional coarse check of the 2025-12-22 event.
+- **Binance** ([data.binance.vision](https://data.binance.vision/)): 30 s depth bands only, no full L2; licence unstated; optional coarse check of the 2025-12-22 event.
 - **Event catalogue:**
   - Bybit spot tick changes on 2025-05-29, 2025-06-19 and 2025-11-17 (seen in a search result of the Bybit API Telegram relay); pair lists [unverified].
   - Bybit perp events: not yet found.

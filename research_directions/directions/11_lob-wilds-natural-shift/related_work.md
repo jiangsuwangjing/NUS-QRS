@@ -47,7 +47,7 @@ Every entry was verified today. arXiv ids were checked from the fetched arxiv.or
 14. [Representation Learning of Limit Order Book: A Comprehensive Study and Benchmarking](https://arxiv.org/abs/2505.02139) (arXiv preprint, 2025; Zhong, Lin, Yang)
     - *What it does:* A benchmark of LOB representation learners.
     - *Relation:* A representation baseline. It has no shift taxonomy.
-15. [The Price Impact of Order Book Events](https://arxiv.org/abs/1011.6402) (arXiv 2010; J. Financial Econometrics 2013 per OpenAlex; Cont, Kukanov, Stoikov)
+15. [The Price Impact of Order Book Events](https://arxiv.org/abs/1011.6402) (arXiv 2010; Journal of Financial Econometrics 12(1), 2014, per the arXiv journal-ref; Cont, Kukanov, Stoikov)
     - *What it does:* Defines OFI.
     - *Relation:* Feature definition for our venue-agnostic input.
 16. [Benchmark Dataset for Mid-Price Forecasting of Limit Order Book Data with Machine Learning Methods](https://arxiv.org/abs/1705.03233) (arXiv preprint, 2017; Ntakaris et al.)
@@ -87,7 +87,7 @@ Every entry was verified today. arXiv ids were checked from the fetched arxiv.or
     - *Relation:* Background on cross-asset feature stability.
 
 ## D. Distribution-shift benchmarks and adaptation methods
-27. [WILDS: A Benchmark of in-the-Wild Distribution Shifts](https://arxiv.org/abs/2012.07421) (arXiv preprint 2020, later ICML 2021 [venue unverified]; Koh et al.)
+27. [WILDS: A Benchmark of in-the-Wild Distribution Shifts](https://arxiv.org/abs/2012.07421) (ICML 2021, PMLR v139, verified on proceedings.mlr.press; arXiv 2020; Koh et al.)
     - *What it does:* Real, cause-labelled shift benchmark; robust methods rarely beat ERM.
     - *Relation:* The design template for our benchmark.
 28. [Real World Time Series Benchmark Datasets with Distribution Shifts: Global Crude Oil Price and Volatility](https://arxiv.org/abs/2308.10846) (arXiv preprint, 2023; Pasula)
@@ -137,4 +137,4 @@ Every entry was verified today. arXiv ids were checked from the fetched arxiv.or
 42. [When Bigger is Better: The Impact of a Tiny Tick Size on Undercutting Behavior](https://doi.org/10.1017/S0022109022001077) (Journal of Financial and Quantitative Analysis, 2022 online / 2023; Dyhrberg, Foley, Svec)
     - *What it does:* A tick-size increase on a crypto exchange reduced undercutting, raised depth and lowered short-term volatility.
     - *Relation:* Evidence that tick changes alter the *market*. This motivates separating Δ^market from Δ^model in S3.
-- Tick-size changes across 7 crypto exchanges (420 increases / 434 decreases), Auckland University of Technology working paper, acfr.aut.ac.nz **[unverified: PDF returned 403; title/authors not confirmed]**. Not cited in references.bib.
+- Tick-size changes across 7 crypto exchanges (420 increases / 434 decreases), Auckland University of Technology working paper, acfr.aut.ac.nz **[unverified: PDF returned 403; title/authors not confirmed; not found by an OpenAlex query in Phase 7]**. Not cited in references.bib and, since Phase 7, not cited in proposal.md; not used as evidence.
