@@ -141,3 +141,5 @@ Further G1 problems:
 3. **Redefine G4's null** as "selected by the declared rule S", with S simulated by the supervisor. Show size under honest best-AUC selection (which the current test would reject), power against capital-targeting selection, and add the ensemble-PD baseline. Also update related work (Fisher et al. 2019; Nendel & Streicher) and the Freddie Mac access path (Clarity; embs.com is NXDOMAIN).
 
 ## Author response
+
+*Lead (2026-12-13):* No point-by-point revision was made. In Phase 6 this direction was re-scored at 21.5/37.5 after this review and was **not selected** for the final 10 (see `research_directions/03_selection/scores.md`). The reviewer's points are accepted as the main reasons; the folder was moved to `02_screening/dropped_deep_dives/` and kept as a record.

@@ -139,3 +139,5 @@ Smaller items:
 - Budget the API seeds.
 
 ## Author response
+
+*Lead (2026-12-13):* No point-by-point revision was made. In Phase 6 this direction was re-scored at 22.5/37.5 after this review and was **not selected** for the final 10 (see `research_directions/03_selection/scores.md`). The reviewer's points are accepted as the main reasons; the folder was moved to `02_screening/dropped_deep_dives/` and kept as a record.

@@ -120,3 +120,5 @@ New ids were verified from the arxiv.org/abs meta tags on 2026-12-13: 2608.28948
    - Re-estimate GPU-days with prompt tokens included, and target ICAIF 2027 / a forecasting workshop rather than NeurIPS main.
 
 ## Author response
+
+*Lead (2026-12-13):* No point-by-point revision was made. In Phase 6 this direction was re-scored at 20.0/37.5 after this review and was **not selected** for the final 10 (see `research_directions/03_selection/scores.md`). The reviewer's points are accepted as the main reasons; the folder was moved to `02_screening/dropped_deep_dives/` and kept as a record.

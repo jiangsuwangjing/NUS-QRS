@@ -63,3 +63,33 @@ Sources used: OpenAlex, Semantic Scholar, WebSearch (Google-style; SSRN/AEA/AFA/
 3. **Cut scope to fit the profile and fix positioning.** About 8 models, 5 seeds, one HPO budget, CSI300 primary with CSI800 as robustness. Model costs over time (stamp duty change on 2023-08-28) and pin and hash the data release. Cite and position against Azevedo–Hoegner–Velikov (ML strategies + post-publication inputs), FinTSB and Meng & Chen. Target ICAIF 2027 or KDD 2028 cycle 1, not KDD 2027 cycle 2.
 
 ## Author response
+
+**Novelty attack**
+- Missed Azevedo–Hoegner–Velikov. **Accepted.** Verified (doi:10.2139/ssrn.4702406). Added to related_work.md (#44), references.bib, the novelty_check.md post-review note, the proposal's Problem & motivation, Gap, Novelty delta and reading list. The sentence "No one has applied this design to the ML models themselves" was removed. The claim is narrowed to "CS-venue architectures against their own test-window end". Its content is summarised from the AEA abstract as quoted in this review; I could not read the full text.
+- Inference tools are off-the-shelf. **Accepted.** The proposal now says so in the Novelty delta. The anytime-valid layer is no longer claimed as a contribution.
+- Genre crowding. **Accepted (partly addressable).** FinTSB was verified and added. The answer to "just a later test window" is now the reproduction-gap vs decay split, the claim-vs-architecture split and the powered classification, not publication-date identification. Some crowding risk remains and is reflected in Novelty = 3.
+
+**Evaluation attack**
+1. Publication has no mechanism; P2 windows are tiny. **Accepted.** The event is now the end of each paper's own test window. P2/P3 is descriptive only. The crowding test was removed as untestable (Proposed approach, "Event and periods" and "Regime and style").
+2. Staggered DiD with ~8 clustered units and contaminated not-yet-treated controls. **Accepted.** Callaway–Sant'Anna and Driscoll–Kraay were removed. The cross-model contrast is descriptive, with randomization inference (placebo event dates, permuted labels) against never-treated controls only (Linear, LightGBM, MLP, GRU). Caveat: the controls' Qlib configs were also set on the 2017–2020 window. This is not fully solved; the contrast differences out only shared selection.
+3. P1 not recomputable (MASTER), no FactorVAE config, window mismatch. **Accepted.** I re-read the MASTER README (2026-12-13) and confirmed the notice. Added an explicit three-step decomposition (published → reproduced P1 → POST) with a "reproduction gap" term. MASTER is anchored to the authors' own community-data re-release. Month 1 now checks every paper's own test window. FactorVAE was moved to stretch.
+4. Claim vs claimant's baselines. **Accepted.** There are now two explicit audits: (A) claim as published, using the authors' configs; (B) architecture, with an equal HPO-20 budget.
+5. Anytime validity unmotivated; predictable "unresolved". **Accepted.** HAC (Newey–West) and stationary block bootstrap (Politis–White) are now primary. The MDE table leads, using the reviewer's numbers as the prior. There is a pre-committed four-way classification (including "underpowered"). The headline moved to reproduction gap + δ_m. E-processes and rank CS are restricted to the prospective leaderboard follow-up.
+6. Costs and microstructure; data revisions. **Accepted.** Close cost goes from 0.15% to 0.10% from 2023-08-28. T+1, limit and suspension handling get a spot-audit. Data tag `2026-12-12` is pinned and hashed.
+7. Missing baselines. **Accepted.** Added LightGBM HPO-20 (the main control in the primary estimand), an equal-weighted Alpha158 composite and a 5-seed control ensemble.
+8. Regime confound. **Accepted.** Added size-neutralised RankIC and model × regime interactions. Caveat: size is proxied by traded amount because market cap is not guaranteed in the community data. Industry neutralisation is not addressable with the verified free data.
+9. Forking paths. **Accepted.** One pre-registered primary estimand (CSI300, paper config vs HPO-20 LightGBM, 5-seed averages, δ_m). Everything else is labelled secondary.
+
+**Feasibility attack**
+- Data confirmed; redistribution unclear. **Accepted.** The resource claim is now "prediction panels + harness". The D&B framing applies only if the leaderboard is live.
+- Compute underestimated. **Accepted.** Re-estimated at ≈2,100 fits, ≈500–1,000 GPU-h (4–6 GPU-weeks), after cutting to 5 seeds, one HPO budget, HPO on CSI300 only and CSI800 as robustness.
+- Porting risk. **Accepted.** 6 core treated models have runnable code; DDG-DA and FactorVAE are stretch goals; IGMTF and TCTS dropped.
+- Theory load. **Accepted.** E-processes and staggered DiD were dropped from the core; HAC, bootstrap and randomization inference remain.
+- Timeline vs venue. **Accepted.** KDD 2027 cycle 2 dropped. ICAIF 2027 is primary; KDD 2028 D&B cycle 1 only with a live leaderboard; CIKM 2027 is a stretch.
+
+**Required changes**
+1. Reframe to post-selection-window decay; descriptive DiD / randomization inference with never-treated controls; reproduction gap. **Accepted.** See Proposed approach.
+2. Fixed-sample primary + MDE; one estimand; e-processes to the leaderboard; separate claim vs architecture audits. **Accepted.** See Proposed approach and Experiments.
+3. Scope cut, time-varying costs, pinned data, positioning against Azevedo–Hoegner–Velikov, FinTSB and Meng & Chen, and retargeting. **Accepted.** The model set (4 controls + 6 treated, 2 stretch) is slightly above the reviewer's ~8. The 6 treated are kept because a decomposition needs enough treated units.
+
+Score: 27.0 → 25.0 (see proposal ## Scores).

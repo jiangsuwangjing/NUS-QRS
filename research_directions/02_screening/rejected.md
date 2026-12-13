@@ -68,3 +68,11 @@ screening agents; details and links are in each `<slug>.md` screening note in th
 | Slug | Killing paper(s) | Reason |
 |---|---|---|
 | arb-free-conformal-iv (deep dive 09) | Herlau & Herlau, "Arbitrage-Free Conformal Prediction Sets and Scenarios for Option Surfaces", ACM ICAIF 2026, doi:10.1145/3858063.3858754 (verified) | TAKEN: projects forecasts onto the no-arbitrage set, restricts the conformal ball to it, proves coverage, uses ACI on SPX. Remaining delta (bid–ask-consistent targets, partial strike observation) is low–medium; free bid/ask history only from ~Dec 2024 (Deribit). Deep-dive score 22.0/37.5. Folder kept in `dropped_deep_dives/`. |
+| pit-twin-firm-similarity (03) | Brini arXiv 2611.14325; He arXiv 2611.33458; Gawronsky & Huang arXiv 2608.29669 | Not killed, but narrowed (Brini already measures a vintage look-ahead premium on similarity); d = 0 identification error; Phase 6 23.5/37.5, first reserve. |
+| conformal-fdr-stock-selection (04) | Feldman et al. arXiv 2205.09095; arXiv 2612.14185 | Review 3/10: method reduces to a trailing hit-rate gate; Phase 6 22.0. |
+| factor-zoo-concept-probes (06) | KAPM arXiv 2611.41373; LDFM arXiv 2402.06635; Chen–Lopez-Lira–Zimmermann arXiv 2212.10317 | Review 4/10: circular T1, non-null placebos, needs WRDS; Phase 6 19.5. |
+| rashomon-capital-arbitrage (10) | Fisher, Rudin & Dominici arXiv 1801.01489 (JMLR 2019); Nendel & Streicher arXiv 2303.08217 | Review 4/10: G1 vacuous and not new; capital is concave in PD; Phase 6 21.5. |
+| llm-sim-leakage-protocol (14) | arXiv 2611.22177, 2610.39939, 2603.17692, 2610.18602 | Review 5/10: novelty medium-low; label-swap confounded; overlaps 15; Phase 6 23.5. |
+| agent-eval-power-audit (17) | Chowdhury & Sadat SSRN doi:10.2139/ssrn.7729500; Hardy et al. arXiv 2610.00651 | Review 4/10: noise-band audit pre-empted; logs too thin; Phase 6 22.5. |
+| ncl-llm-forecasters (18) | Stratified Policies arXiv 2611.23154; MoDA arXiv 2609.14896 | Review 4/10: core theory wrong as written; compute 3–5× under; Phase 6 20.0. |
+| probe-order-collusion-test (19) | Arslan et al. arXiv 2609.35402; Tran & Yu arXiv 2610.28787 | Review 4/10: probe not identified for quote-watching rivals; wrong null; Phase 6 20.5. |

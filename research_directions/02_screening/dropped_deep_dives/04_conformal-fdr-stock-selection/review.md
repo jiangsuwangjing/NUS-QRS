@@ -93,3 +93,5 @@ Sources: OpenAlex, WebSearch, arXiv abs pages, Crossref (`lit.py verify`). arXiv
    - Lead with the after-cost economic comparison against top-k, including the empty-book opportunity cost.
 
 ## Author response
+
+*Lead (2026-12-13):* No point-by-point revision was made. In Phase 6 this direction was re-scored at 22.0/37.5 after this review and was **not selected** for the final 10 (see `research_directions/03_selection/scores.md`). The reviewer's points are accepted as the main reasons; the folder was moved to `02_screening/dropped_deep_dives/` and kept as a record.
