@@ -49,3 +49,24 @@ Dropped folders moved to `02_screening/dropped_deep_dives/` and logged in `02_sc
 
 ## Update 2026-12-13 (after author revisions)
 Author revisions lowered every score (by 0.5–5.5 points). 16 fell to 21.5, below the reserve 03 and below 12, so 16 was dropped and 03 brought back from `dropped_deep_dives/`; 03 then received its own author revision. Without 16 the set has **0 LLM-agent directions** (cap ≤2 ✓) and still covers 8 areas. Final ranks are in README.md.
+
+## Final ranking and renumbering (2026-12-13, after all revisions and Phase 7)
+03 was revised (23.5 → 22.0) and stays in at slot 10. It still beats 16 (21.5). 14 (23.5) was never revised and stays dropped
+for the reasons above. Final folders were renumbered by total score. Ties at 25.0 were broken by Risk, then Time to first
+result, then reviewer score; 13 was placed above 15 because 15's HKEX constituent data are still unverified. The tie at 22.0
+went to the old 12 (data check passes in full; only new-method direction).
+
+| New # | Old # | slug | Total |
+|---|---|---|---|
+| 01 | 08 | hedging-benchmark-power | 25.0 |
+| 02 | 02 | edgar-supply-chain-graph | 25.0 |
+| 03 | 05 | post-publication-survival-audit | 25.0 |
+| 04 | 13 | sbi-misspecified-abm | 25.0 |
+| 05 | 15 | memorisation-home-bias | 25.0 |
+| 06 | 11 | lob-wilds-natural-shift | 24.5 |
+| 07 | 01 | graph-placebo-test | 23.5 |
+| 08 | 07 | portfolio-cross-paradigm-bench | 23.25 |
+| 09 | 12 | adverse-selection-conformal-quoting | 22.0 |
+| 10 | 03 | pit-twin-firm-similarity | 22.0 |
+
+Old numbers in the tables above (and in review/novelty files written before renumbering) refer to the Phase 4 numbering.

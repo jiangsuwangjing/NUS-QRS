@@ -4,8 +4,8 @@
 
 | Field | Value |
 |---|---|
-| Current phase | **Phase 6 done (selection of 10, see `03_selection/scores.md`); Phase 5 author revisions running for the 10; then Phase 7.** |
-| Last updated | 2026-12-12 ~13:20 UTC (local session on alex's Mac, run 2) |
+| Current phase | **DONE: all phases (1–7) complete.** Final 10 in `directions/01–10` (renumbered by rank); README.md written. |
+| Last updated | 2026-12-13 ~17:45 UTC (cloud session; Phase 7 for old 01/03/07/15, 03 revision, renumbering, README) |
 | Branch | `claude/project-thread-htaumy` (pushed) |
 | Areas done (Phase 1) | 12 / 12 + `00_landscape/gaps_master.md` |
 | Candidates generated | 56 (+5 rejected on sight) — `01_candidates/candidates.md` |
@@ -14,7 +14,7 @@
 | Survivors for Phase 4 | **19** (table below) |
 | Deep dives done | 19 / 19 (18 kept; 09 DROPPED — taken by ICAIF 2026 ArbCal, folder in 02_screening/dropped_deep_dives/) |
 | Reviews done | 18 / 18 (01: 5; 02: 5 (~7 rescoped); 03: 5 EMNLP, ~6 ICAIF; 04: 3 NeurIPS, 5 ICAIF; 05: 5, 6 ICAIF; 06: 4 ICAIF; 07: 4 KDD, 6 ICAIF; 08: 5 ICAIF; 10: 4 ICAIF (G1 vacuous, credit Fisher et al. 2019); 11: 5 KDD, 6–7 ICAIF; 12: 5 ICAIF; 13: 5 ICAIF, 3 NeurIPS; 14: 5 ICAIF (novelty medium-low); 15: 5 EMNLP (HK-only scope); 16: 5 ARR; 17: 4 ICAIF (SSRN 7729500 pre-empts Layer 2); 18: 4 NeurIPS (theory flawed); 19: 4 EC, ~5 ICAIF — all /10, no killers); reviews complete; author revisions: 02 done (25.0); 11, 12 running |
-| Final directions | 10 selected (not yet renumbered): 01, 05, 08, 13, 02, 16, 07, 11, 15, 12. Reserve: 03. Dropped deep dives in `02_screening/dropped_deep_dives/` |
+| Final directions | **10 / 10**, all through Phase 7. New order: 01 hedging-benchmark-power, 02 edgar-supply-chain-graph, 03 post-publication-survival-audit, 04 sbi-misspecified-abm, 05 memorisation-home-bias, 06 lob-wilds-natural-shift, 07 graph-placebo-test, 08 portfolio-cross-paradigm-bench, 09 adverse-selection-conformal-quoting, 10 pit-twin-firm-similarity (old→new map in 03_selection/scores.md). |
 
 ## Assumptions (unconfirmed — asked alex 2026-12-12, no answer yet)
 - Compute: one consumer GPU (or free/cheap cloud tier).
@@ -79,9 +79,8 @@ ideas were taken in 2026). LLM-agent-type: 16, 17, 18 (and 14) → choose ≤2 i
 - [x] Phase 4: deep dives (19; 09 dropped)
 - [x] Phase 5: adversarial reviews (18/18; author revisions: 02, 11 done; others running)
 - [x] Phase 6: scoring + selection of 10 (renumber by rank after revisions)
-- [ ] Phase 7: verification + README
+- [x] Phase 7: verification + README (2026-12-13)
 
 ## Next actions
-- (2026-12-13) Finish author revisions for 01, 05, 07, 08, 12, 13, 15, 16 → renumber folders 01–10 by rank → Phase 7 per folder → README.md.
-0. Run 2 (13:20Z): finishing 03 & 06 missing files, then 07–19; commit + push after EVERY finished direction.
-1. Wave 1 (01–06) launched locally 2026-12-12 ~12:28 UTC with `tools/prompts/phase4_local_addendum.md` as extra brief header. Next: wave 2 (07–12), wave 3 (13–19).
+- None for the search. Open items for alex are listed in README.md ("Week-1 checks"): licences/lists that the cloud sandbox could not open, and confirmation of GPU and WRDS access.
+- Note: the Phase 4 survivor table above uses the old (Phase 4) numbering.

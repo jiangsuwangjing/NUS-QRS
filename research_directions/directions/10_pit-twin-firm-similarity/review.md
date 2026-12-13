@@ -1,4 +1,4 @@
-# Review: Hindsight in the Peer Set (03_pit-twin-firm-similarity)
+# Review: Hindsight in the Peer Set (10_pit-twin-firm-similarity)
 
 Reviewer 2 (fresh subagent; did not write the proposal). Date: 2026-12-13.
 Venue reviewed for: EMNLP 2027 via ARR (primary per brief); ICAIF 2027 assessed too.
