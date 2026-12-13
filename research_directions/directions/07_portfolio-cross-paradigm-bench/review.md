@@ -84,3 +84,51 @@ The proposal is a benchmark plus an audit. It runs about 12 arms from 4 families
    - Use realistic China frictions (stamp duty, T+1, price limits, no M2) and borrow costs for M2.
 
 ## Author response
+
+*(Author, 2026-12-13.)*
+
+**Novelty findings**
+- 2311.07633: Accepted. Verified (NeurIPS 2024 D&B). Its portfolio task is a 50-stock Quandl Markowitz QP scored by regret. Changed: Gap, Novelty delta row, related_work #7, references.bib.
+- 2606.09420: Accepted. Cited and contrasted in Problem, Gap and the Novelty delta. Cost sweeps and constraint controls are no longer claimed as new.
+- 2604.24486: Accepted. Cited in Problem, Gap and the Novelty delta.
+- 2605.01176: Accepted. Its clipping and partial-adjustment stabilisers are now in the DFL arm's tuning space (Proposed approach, Risks).
+- Novelty is "medium, lower than the table suggests": Accepted. Novelty score 3→2.5. The delta is restated as DFL on the leaderboard + mandate axis + date-unit inference. A post-review addendum was added to novelty_check.md.
+
+**Evaluation attack**
+1. Pseudo-replication: Accepted. The seed-replicate mixed model is removed. The deployed series is now the seed-ensemble per arm. Inference uses a stationary block bootstrap over dates. Seed dispersion is a nested nuisance effect, carried into secondary tests by a two-level bootstrap. Changed: Proposed approach, "Inference (unit = date)".
+2. Hold-out already observed: Accepted. It is renamed "frozen protocol" and pinned by hashes. A genuine forward window has been added, paper-traded from the tag. The tag can only come once the arms exist (Apr 2027), so the window runs about 3 months to submission, not from Jan 2027. It is labelled descriptive with no power.
+3. Power: Accepted. An ex-ante power/MDE analysis on classical arms in Month 1 fixes the design (MDE ≤ 0.3 rule) before any learned arm is trained. The primary test runs on the 37-year US span (MDE ≈ 0.21 at ρ = 0.9). The ETF replication (MDE ≈ 0.32) is likely descriptive. The 4-year window is no longer used for inference.
+4. Two markets, not four: Accepted. 100 size×BM is now a robustness set. The core is US + ETFs, with CSI300 as a secondary market. Partly not addressed: no additional developed-market universe, for compute reasons. CSI300 is the "genuinely different" market, and it depends on the membership check.
+5. Cost realism: Accepted.
+   - Size-graded κ (5–30 bps) on the 100 size×BM set; non-tradability of Ken French portfolios stated as a limitation.
+   - 25 bps/yr borrow fee on M2.
+   - CSI300: stamp duty, limit-locked/suspended stocks untradable, no M2.
+   - No impact term, stated.
+   - The exact historical stamp-duty schedule still has to be checked in M1.
+6. Arm definitions: Accepted.
+   - SPO+ is dropped as an arm and kept only as a reproduction check.
+   - M3 now has a stated relaxation per family and is secondary only (it no longer claims "same projection").
+   - EIIE/PPO runs only under M1/M4.
+7. Selection and survivorship: Accepted.
+   - The ETF list now comes from a slot rule (earliest launch ≤ 2006).
+   - Ken French and Qlib vintages are pinned by SHA-256; scripts are shipped, not data.
+   - Crypto is dropped.
+   - CSI300 dated membership is flagged as unverified, with "drop if absent" as the fallback.
+   - Residual: ETFs that closed before 2026 cannot enter the slot rule, so some survivorship remains. It is now stated in the proposal as a residual bias.
+8. DSR trials: Accepted. DSR now uses the effective number of trials (correlation clusters), not configs × seeds.
+9. Baselines: Accepted.
+   - Added NL-shrinkage GMV (Ledoit–Wolf 2020, verified; now the primary benchmark), norm-constrained MVO (DeMiguel et al. 2009, verified), inverse-vol (Kirby–Ostdiek 2012, verified), buy-and-hold and OLMAR (Li–Hoi 2012, verified).
+   - Naive risk parity, momentum and SAC are cut to stay at 12 arms.
+   - LLM/TSFM exclusion is justified in one paragraph.
+10. No primary hypothesis: Accepted. There is one pre-specified SPA per core mandate (Holm over 3; benchmark NL-GMV) on the US market. MCS, LW tests, the interaction and DSR are labelled secondary.
+
+**Feasibility**
+- Compute underestimate: Accepted. Recounted with tuning × refits (the original design was about 140k trainings).
+  - The new design has 5-year refits, tuning once per decade, S = 5, DRL on M1/M4 only, and 2 core markets × 3 mandates: about 2,500 trainings, or about 3–4 GPU-weeks.
+  - Per-run times are estimates, to be measured in M2. Feasibility score 4→3.5.
+- Engineering load: Accepted in part. Arms were cut (no SAC, no DR-E2E, no Uysal arm). The load is still heavy for one person, which is reflected in the score.
+- Venue timing and KDD D&B fit: Accepted. Primary target retargeted to ICAIF 2027. NeurIPS E&D only as a US-only, 2-mandate cut. KDD 2028 D&B cycle 1 only if a leaderboard and datasheet are maintained. CIKM dropped.
+
+**Not addressable now**
+- Whether the chenditc release has dated CSI300 membership. The release is 575 MB, and it will be checked in Month 1.
+- Scoop risk from QuantBench and FinWorld adding a DFL arm. This can only be reduced by speed and by preprinting the protocol.

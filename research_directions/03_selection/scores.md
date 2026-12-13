@@ -12,7 +12,7 @@ Where an author revision already ran, its post-review score was used. Deep-dive 
 | 4 | 05 | post-publication-survival-audit | stats + asset pricing | 3 | 3 | 4 | 4 | 3 | 3 | **25.0** | 5 (6 ICAIF) | keep |
 | 5 | 02 | edgar-supply-chain-graph | industry/firm | 3 | 3 | 4 | 4 | 3 | 3 | **25.0** | 5 (~7 rescoped) | keep |
 | 6 | 16 | report-judge-validity | NLP/LLM agents | 3 | 3 | 4 | 4 | 2 | 4 | **25.0** | 5 | keep (LLM-agent #1) |
-| 7 | 07 | portfolio-cross-paradigm-bench | portfolio | 3 | 4 | 3 | 4 | 3 | 3 | **24.5** | 4 (6 ICAIF) | keep |
+| 7 | 07 | portfolio-cross-paradigm-bench | portfolio | 2.5 | 3 | 3.5 | 4 | 3 | 3 | **23.25** | 4 (6 ICAIF) | keep |
 | 8 | 11 | lob-wilds-natural-shift | microstructure | 3 | 3 | 3 | 4 | 3 | 4 | **24.5** | 5 (6–7 ICAIF) | keep |
 | 9 | 15 | memorisation-home-bias | NLP/LLM | 3 | 3 | 3 | 4 | 3 | 4 | **24.5** | 5 | keep |
 | 10 | 12 | adverse-selection-conformal-quoting | microstructure + stats | 2 | 3 | 4 | 3 | 2 | 4 | **22.0** | 5 (6–7 fixed) | keep (diversity tiebreak, see below) |
