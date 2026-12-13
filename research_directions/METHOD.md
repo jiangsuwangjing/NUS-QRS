@@ -61,3 +61,16 @@ Each area file, screening note and novelty check holds its own query log (query,
 13 NOVEL (medium), 3 INCREMENTAL. 3 NOVEL ideas were dropped at selection for feasibility or borderline novelty, leaving
 19 survivors. No idea reached "high" novelty: 2025–26 output (esp. ICAIF 2026 proceedings, Nov 2026) closed many gaps
 the Phase 1 landscape still listed as open.
+
+## Acceptance criteria for each final direction (checked in Phase 7)
+The original task gives these criteria only by number; this is how they were applied.
+1. `proposal.md` follows the template: every heading is present, it is ≤2,800 words, and it has a Scores section with the weighted total.
+2. `related_work.md` has ≥15 annotated papers, each verified, including the closest 3–5.
+3. `novelty_check.md` has ≥8 queries over ≥3 sources, ≥2 of them restricted to the last 6 months, forward/backward traversal on the 2 closest papers, a comparison table and a verdict.
+4. Every dataset in "## Data" exists: the link was opened in Phase 4–7, and access cost and licence are stated; WRDS needs are flagged.
+5. Every citation in the folder passes verification (Phase 7 citation audit); no [unverified] item is used as evidence.
+6. A fresh-reviewer `review.md` exists, and its "Author response" addresses every required change.
+7. The timeline reaches a first submittable result for a 2027 deadline with one consumer GPU.
+
+## Phase 5–6 outcome (2026-12-13)
+18 reviews by fresh subagents found no killing paper; review scores were 3–5/10 as written. Author revisions were run for the 10 selected directions; each lowered or kept its score (by 0–2 points) and cut scope.

@@ -1,157 +1,148 @@
-# Hedging Reality Check: A Rebuildable Multi-Regime Benchmark and Power Analysis for Deep vs Classical Option Hedging
+# Hedging Reality Check: A Rebuildable Multi-Regime Benchmark and Power Design for Deep vs Classical Option Hedging
 
-**One-line pitch:** An open, rebuildable real-quote hedging benchmark (Deribit BTC/ETH 2021–2026 plus SPX 2010–2023, all from free sources) on which tuned Whalley–Wilmott/no-trade-band rules and about 8 published deep/RL hedgers are tested *jointly* (Hansen SPA, Romano–Wolf StepM, model confidence set). A block-bootstrap power analysis reports how many independent test months are needed to detect a 5/10/20% CVaR improvement, and this curve is used to audit the test-sample sizes in the published real-data hedging literature.
+**One-line pitch:** A rebuildable real-quote hedging benchmark (Deribit BTC 2021–26, ETH 2024–26, SPX 2010–23, all from free sources) on which tuned Whalley–Wilmott/no-trade-band rules and the published deep/RL hedgers with released code are tested *jointly* on one pre-registered expected-shortfall hypothesis, plus an empirical power *design table* ("how many independent weeks at tenor T and frequency Δ are needed to detect a δ% ES gain").
 
-**Area(s):** Derivatives (deep hedging, RL hedging) + statistics/methods (multiple testing, bootstrap inference)
-**Contribution type:** (d) dataset/benchmark + (f) evaluation / negative-result audit. No new hedger is proposed.
+**Area(s):** Derivatives (deep/RL hedging) + statistics (multiple testing, bootstrap inference, power)
+**Contribution type:** (d) benchmark + (f) evaluation protocol / power design. No new hedger.
 
 **Target venues + 2027 deadlines:**
-- **ACM ICAIF 2027** (primary; the deep-hedging literature clusters there, e.g. FNUG and Conformal Trust Control at ICAIF 2026). 2027 TBA, expect ~early August 2027 (ICAIF 2026 deadline was 2 Aug, extended to 9 Aug 2026, per the 01 deep dive).
-- **NeurIPS 2027 Datasets & Benchmarks track** (stretch, if the power result is striking and the rebuild pipeline is clean). 2027 TBA, expect ~May 2027 (neurips.cc/Conferences/2027 returned 404 on 2026-12-12).
-- **KDD 2027 Datasets & Benchmarks track, cycle 2:** abstract **18 Jan 2027**, paper **25 Jan 2027** (AoE; verified 2026-12-12 on kdd2027.kdd.org, the D&B call lists the same two cycles as the research track). Too early. **KDD 2028 cycle 1** (expect ~late July 2027, by analogy with KDD 2027 cycle 1 = 26 Jul 2026) is the realistic KDD target.
+- **ACM ICAIF 2027** (primary). 2027 TBA, expect ~early Aug 2027 (2026: 2 Aug, extended to 9 Aug).
+- **KDD 2028 D&B cycle 1** (expect ~late Jul 2027) or **NeurIPS 2027 D&B** (TBA, expect ~May 2027) *only if* OptionsDX confirms a redistribution-compatible licence in writing.
 
 ## Problem & motivation
-**Finance.** A desk that sells options must decide whether to replace its rule-based delta hedger (often a Whalley–Wilmott band) by a learned policy. The published evidence cannot support that decision. On real Deribit BTC options, no deep hedger beat Whalley–Wilmott (WW) after costs, and the WW edge vanished in a calmer period (Kumar, 2608.29025); that study's test window (Sep 2023–Dec 2024) had 11,546 episodes but only 16 independent sampled days, because free Deribit data gives one day per month, and the author attributes the non-significant P&L and CVaR differences to exactly this small effective sample. Most strikingly, a distributional TD3 agent trained on SPX history 1996–2017 cuts CVaR₉₅ by 3.1% vs delta over a six-year test (2018–23), yet the 63-day calendar-block bootstrap CI [−2.1, +8.1] includes zero and the authors note the evidence rests on a single test path (Chen, Cheng, Hull & Li, 2611.10956, Nov 2026). On SPX, PPO also halves P&L standard deviation but the mean difference is not significant (2611.32790); a practical RL framework "stops short of claiming formal dominance" (2512.12420); a TD3 "delta haircut" fails in 2022 (2605.21696). Each paper uses a different data window, cost model and baseline, and each tests its own method against one or two baselines. Nobody knows how much data is needed to tell a 10% CVaR gain from noise, so nobody knows which claims are under-powered.
+**Finance.** Evidence on whether a learned policy should replace a Whalley–Wilmott (WW) band hedger is inconclusive. On Deribit BTC no deep hedger beat WW after costs (Kumar, 2608.29025), with 16 independent sampled test days. A distributional TD3 market-maker agent on SPX (Chen, Cheng, Hull, Li, Poulos, Shi, Veneris & Wang, 2611.10956) cuts CVaR₉₅ by 3.1% over six test years, but the calendar-block CI includes zero and the authors say the evidence rests on one test path. Here the cause is a *small effect*, not a short window. Other studies use ~17-year windows with Sharpe/IR metrics (2510.09247) or report P&L std (2611.32790). The literature thus mixes window lengths, products and metrics; each paper tests one method against one or two baselines, and none says how much data a given ES gain needs.
 
-**ML.** This is the hedging version of a general ML evaluation problem: many methods, few independent test periods, heavy-tailed and serially dependent losses, and tail-risk metrics (CVaR) that are not plain means. Benchmarks with data-snooping control and explicit power analysis are rare in sequential decision making. A clean protocol, with SPA over a model zoo and a minimum-detectable-effect (MDE) curve, transfers to RL for trading, execution and inventory control.
+**ML.** Many methods, few independent test periods, heavy-tailed dependent losses and a tail functional (ES) that is not a mean. Kazak & Pohlmeier (2019) showed OOS portfolio horse races are often under-powered; we study the question for hedging (ES targets, overlapping episodes, a zoo of learned policies).
 
 ## Gap in the literature
-- **Kumar (2608.29025)**: Deribit BTC, 3 deep-hedging configurations vs BS-delta, Leland and WW at 5 bps, day-blocked bootstrap, regime conditioning. One underlying, one test window (Sep 2023–Dec 2024, 16 sampled days), no ETH, no joint test, no power analysis, no released benchmark. The author asks for multiple independent regime windows.
-- **FNUG (ICAIF 2026)** and **Conformal Trust Control (ICAIF 2026)**: SPX real quotes, paired moving-block bootstrap with Holm correction, but for *their own* method against delta-vega or a fallback policy. No WW/no-trade-band baselines, not a reusable benchmark.
-- **Chen, Cheng, Hull & Li (2611.10956, Nov 2026)**: empirical-replay RL on SPX 1996–2017, tested 2018–23 against delta, tuned hedge-ratio rules (including a no-trade band) and the same agent trained in GBM/SABR/hybrid simulators; window-clustered and calendar-block bootstrap. The closest new paper: one agent, one test path, one asset; no joint test across published hedgers, no power analysis, no benchmark release. Its own conclusion (gain not distinguishable from zero after six years) is the strongest motivation for the MDE curve.
-- **Neagu, Godin & Kosseim (2504.05521)** and **Huang & Lawryshyn (JRFM 2025)**: many-algorithm horse races, but on simulated paths.
-- **François et al. (2407.14736)**: asks a pairwise question (deep hedging vs delta) about statistical arbitrage.
-- **Ruf & Wang (JBES 2021)**: real S&P 500 / Euro Stoxx data, shows linear regressions match neural hedgers on one-step hedging error; frictionless, no dynamic cost-aware hedging, no crypto.
-- **Meta-evaluation outside hedging** (Alpha Readiness Level, SSRN 2026; anytime-valid promotion tests, ICAIF 2026; spurious predictability audit 2604.15531): trading strategies or signals, never option hedging with CVaR.
+- **Kumar (2608.29025):** BTC, 3 deep configurations vs BS-delta/Leland/WW at 5 bps, one window, pairwise bootstrap; no joint test, power design or release.
+- **Chen et al. (2611.10956):** a *market-maker inventory* problem (stochastic client arrivals, an option book, an empirical replay environment on SPX 1996–2017). It is not single-option episodic hedging, so its agent is **not** a zoo member. It is the clearest small-effect, long-path case.
+- **Bracha, Sakowski & Michańków (2510.09247):** ~17 years walk-forward on ATM SPX calls vs BS delta with costs; Sharpe/IR, not ES; no joint test. Long windows already exist.
+- **FNUG, Conformal Trust Control (ICAIF 2026):** SPX quotes, block-bootstrap/Holm inference for their own method only; no WW/band baselines or benchmark.
+- **Neagu et al. (2504.05521):** an eight-algorithm horse race, simulated paths only.
+- **Kazak & Pohlmeier (IJF 2019):** power of OOS portfolio-performance tests. This is the precedent for our power question, but for Sharpe/variance comparisons of portfolios, not ES of hedged P&L under overlapping episodes.
+- **Hashimoto et al. (2608.20842):** generator choice can reorder deep hedgers on real data, so a common pre-training simulator must be reported as a design choice.
 
-**Missing:** (i) a rebuildable real-quote hedging benchmark with ≥6 independent regime windows and more than one asset class; (ii) a family-wise, data-snooping-robust test across all published hedgers against a *tuned* cost-aware classical rule; (iii) a power/MDE analysis for CVaR-type hedging claims, and a retrospective audit of published test-sample sizes against it; (iv) a "when" map over cost level, moneyness, tenor and regime.
+**Missing:** (i) a rebuildable real-quote hedging benchmark spanning several regimes and two asset classes; (ii) a joint, data-snooping-controlled ES test of published hedgers against a *tuned* cost-aware classical rule; (iii) an empirical power design table for ES hedging claims; (iv) a like-for-like audit of the published claims that report ES/CVaR.
 
 ## Proposed approach
-**Episodes.** An episode is a short option position (calls and puts; moneyness buckets 0.9/0.95/1.0/1.05/1.1; tenors 7, 14 and 30 days) opened at a quoted price and hedged in the underlying (BTC/ETH perpetual or the SPX index proxy) at hedge frequency Δ (daily for EOD data; hourly or 30-min for the intraday tier) until expiry, settled at the exchange delivery price. Loss L_h,i = −(hedged P&L of hedger h on episode i), in USD. Coin-margined (inverse) Deribit options are converted to USD P&L at the index price; we document this convention because it changes the hedge ratio.
+**Episodes.** A short option (call/put; moneyness 0.9–1.1; tenors 7/30 days) entered at **mid** plus half-spread, hedged at frequency Δ (daily in the primary analysis) to expiry, settled at the delivery price. Hedge instruments: BTC/ETH perpetual; for SPX, **SPY** with dividends and an SPX/SPY tracking-error term (ES futures intraday is not free). Loss L_h,i = −(hedged USD P&L). Inverse Deribit options are converted to USD, unit-tested against the Alexander–Chen–Imeraj formulas (2107.12041).
 
-**Costs.** Proportional cost κ·|Δposition|·S on the hedge instrument on a grid κ ∈ {1, 5, 10, 25} bps, plus the observed option half-spread at entry. The grid lets the benchmark map *when* learned hedgers win.
+**Costs.** Hedge-leg κ ∈ {1, 5, 10, 25} bps for crypto. SPY κ is calibrated to observed half-spreads. Option-leg spreads come from **one spread model in all BTC periods** (calibrated on Tardis first-of-month quotes), so costs do not change at the OptionsDX→Deribit-API boundary; observed bid/ask is a robustness check, and a boundary dummy a covariate.
 
-**Hedgers (the zoo).**
-- Classical, each with its free parameters tuned on the validation window only: BS delta (fixed rebalancing); fixed-bandwidth delta; **Whalley–Wilmott band** (risk-aversion λ tuned); **Leland** volatility-adjusted delta.
-- Learned, from published papers with code where possible: deep hedging FFN (Buehler et al. 2019); LSTM CVaR hedger (Kumar's setup); No-Transaction Band Network (Imaki et al.; pfhedge); WW-anchored NTBN (2603.29994); Ruf–Wang linear regression hedge (JBES 2021); TD3 delta-residual (2605.21696, code released); PPO practical framework (2512.12420, code released); uncertainty-aware LSTM ensemble (2603.10137). About 8 learned, 4 classical, 12 in all.
-- Training protocol, fixed for every learned hedger: pre-train on simulated paths from a GJR-GARCH model calibrated on data *before* the test window, then fine-tune on real episodes from earlier windows. Walk-forward: train ≤ t₀ − gap, validate on the next 3 months, test on the window.
+**Zoo (scoped down).** Classical, tuned on validation only: BS delta, fixed band, **WW** (λ tuned), Leland. Learned, **only methods with released code**: deep-hedging FFN and NTBN (pfhedge), TD3 delta-residual (2605.21696), PPO framework (2512.12420), and the Ruf–Wang linear regression (trivial to implement). WW-anchored NTBN (2603.29994) and the LSTM ensemble (2603.10137) are stretch goals. Each learned hedger runs under **(a) its own published training protocol** and **(b) a common protocol** (GJR-GARCH pre-train on pre-test data, then fine-tune on earlier real windows). Both are reported (2608.20842). Walk-forward: train ≤ t₀ − gap, validate 3 months, test.
 
-**Score that makes CVaR testable.** CVaR is not a mean, so SPA cannot use it directly. We use the Rockafellar–Uryasev form: CVaR_α(L) = min_c { c + E[(L−c)⁺]/(1−α) }. Fix c* = VaR_α of the benchmark's validation losses, define the per-episode score s_h,i = c* + (L_h,i − c*)⁺/(1−α), and test means of s. Mean s is an upper bound on CVaR and is tight at c = VaR; we also report results with c re-estimated per hedger as a robustness check. Mean-variance and mean P&L scores are run in parallel.
+**Pre-registered primary hypothesis (one).** BTC; 7-day ATM short straddle entered each Friday (non-overlapping weekly episodes); daily hedging; κ = 5 bps; target ES₉₀ of episode loss. H₀: no zoo hedger (common protocol) has lower ES₉₀ than tuned WW over the pooled BTC test weeks. Everything else is **labelled exploratory** (Holm-adjusted). Hypothesis, windows and seeds are committed before any test run.
 
-**Joint tests.** Episodes overlap in calendar time, so we aggregate scores to calendar days (or weeks) d_k,t = s̄_0,t − s̄_k,t (benchmark 0 = tuned WW) and use the stationary bootstrap (Politis–Romano) with an automatically chosen block length.
-- H₀ (SPA, Hansen 2005; White's Reality Check as the conservative variant): max_k E[d_k,t] ≤ 0, i.e. no hedger beats tuned WW.
-- Romano–Wolf StepM to name which hedgers beat WW with family-wise error control.
-- Model confidence set (Hansen, Lunde & Nason 2011) for the set of best hedgers per window.
+**ES test (replaces the fixed-threshold RU score).** The estimand is θ_k = ES_α(L_0) − ES_α(L_k). We estimate it by the plug-in (RU-minimised, i.e. empirical) ES of each hedger, **re-estimating each hedger's own VaR inside every bootstrap resample**. A paired stationary bootstrap over calendar weeks keeps the cross-hedger dependence. Joint inference uses Romano–Wolf StepM on studentised θ̂_k, which, unlike SPA, does not need a mean structure. SPA/RC and the MCS are kept only for mean-type scores (mean P&L, mean-variance). Fissler–Ziegel (VaR, ES) scores such as FZ0 (Fissler & Ziegel 2016; Patton, Ziegel & Chen 2019) rank *forecasts of one target variable*, whereas each hedger here creates a different loss variable; FZ0 is used only in a secondary check of each hedger's own validation-period (VaR, ES) forecast. **Size check:** before any real test, simulate hedgers with equal ES but different variance and tail co-movement and report StepM's empirical size at the primary sample size.
 
-**Power and MDE.** For a target relative CVaR improvement δ ∈ {5%, 10%, 20%} and a test length of M months:
-1. Take the benchmark's daily score series from all windows.
-2. Build an alternative hedger with a known effect: shrink the benchmark's tail excess, L′ = L − δ'·(L − c*)⁺, with δ' set so the CVaR gain is exactly δ. Add independent noise with the empirical variance of real hedger differentials, so the alternative is no easier to detect than real hedgers.
-3. Resample M months by stationary bootstrap (keeping cross-hedger and serial dependence), run the paired test and SPA with the full zoo, and record rejection rates.
-4. Report the power curve power(M; δ) and MDE(M) at 80% power, separately for BTC and SPX and per regime type.
+**Effective sample, reported up front.** For each window: raw episodes, independent calendar blocks (weeks for 7-day, months for 30-day tenors), and expected ES-tail observations (blocks × (1−α)). Pooled BTC 2021-06→2026-12 gives roughly 230–260 non-overlapping weeks after gaps, i.e. ~25 tail weeks at ES₉₀. 30-day tenors give ~60 blocks and are reported descriptively only.
 
-This is *design-based* power, not "observed power", so it avoids the post-hoc power fallacy. The retrospective audit takes each published real-data hedging paper (Kumar; Chen et al. 2611.10956; 2611.32790; 2605.21696; FNUG; 2504.06208; Mikkilä & Kanniainen), records its number of independent test months and the effect size it claims, and places it on our MDE curve.
+**Power design table (empirical alternatives).** No injected noise: alternatives are real hedger pairs with a known full-sample ES gap (WW vs BS delta; tuned WW vs WW with λ mis-set by factors of 2 and 4; NTBN vs FFN), so co-movement in crashes is preserved:
+1. Compute the full-sample gap δ_pair.
+2. Subsample M weeks (M = 26…260) by stationary block bootstrap and rerun the primary test with the full zoo present.
+3. Record rejection rates, and fit power(M; δ, T, Δ). Sensitivity: weaken pair correlation via mis-aligned weeks; block length ½×/2×.
 
-**"When" map.** Regress d_k,t on regime covariates (realised vol, DVOL/VIX level, observed spread, moneyness, tenor, κ) with HAC errors, and report heat maps of win rates over (κ, realised vol).
+Output: a **design table** of required independent weeks for δ ∈ {5, 10, 20}%, T ∈ {7, 30} days, Δ ∈ {daily, 30-min (paid tier, BTC 2021–24)}: a planning tool, not a "surprise".
 
-**Release.** A Python package with rebuild scripts (download → clean → surfaces → episodes → scores), fixed splits, all 12 hedger implementations, the testing library, and hashes of derived episode files. Raw vendor data is not redistributed (see Data).
+**Audit (restricted, one by one).** Only studies that report CVaR/ES of hedged P&L are audited: Kumar (2608.29025) and Chen et al. (2611.10956), plus any of FNUG, 2504.06208 and Mikkilä & Kanniainen (QF 2022) that report ES with dispersion (to be checked when read). Each MDE uses **that paper's own reported dispersion and block count**, tabulated with product, metric, test length and effect. Studies reporting other metrics (2510.09247: Sharpe/IR; 2611.32790: P&L std) are listed as "not mappable".
+
+**"When" map (exploratory, descriptive).** Regress weekly θ̂ on realised vol, DVOL/VIX, spread, moneyness, κ and the data-source dummy, with HAC errors. Window names are hindsight labels, not tested categories.
+
+**Release.** Rebuild scripts, fixed splits, hedger wrappers, testing library, hashes of derived files; no raw vendor data.
 
 ## Why this should work
-- WW is near-optimal for proportional costs in small-cost asymptotics (Whalley & Wilmott 1997), and Kumar already found it unbeaten on BTC. A tuned WW is a strong benchmark, so a credible null result is likely, and a credible null is exactly what reviewers of D&B tracks reward when it comes with power analysis.
-- Rough arithmetic: if a hedger's daily score differential has a standard deviation about 3× its mean (typical when CVaR gains are around 10% and tails are heavy), a t-test needs n ≈ (2.8·3)² ≈ 70 *effectively independent* days; with overlapping 30-day episodes and autocorrelation, the effective sample is far smaller than the raw count, so a year or more of test data may be needed. Kumar's 16 days and most single-window SPX studies would then be under-powered. This is a hypothesis the benchmark will test, not a result.
-- All components are standard and well understood (stationary bootstrap, SPA, StepM, MCS), so the risk is in engineering and data, not in theory.
+- WW is near-optimal under proportional costs in small-cost asymptotics (Whalley & Wilmott 1997) and was unbeaten on BTC (Kumar): a strong, honest benchmark.
+- Re-estimating VaR inside each resample and using StepM targets the ES difference itself; the size simulation checks this first.
+- Real hedger pairs, not an assumed noise model, set the power. ~250 independent weekly blocks (vs ~60 for 30-day tenors) make the design table informative rather than foregone.
+- All inference components are standard (e.g. the `arch` package, to be checked); the risk is data and engineering.
 
 ## Novelty delta
-| Dimension | Kumar 2608.29025 |Chen et al. 2611.10956| FNUG (ICAIF 2026) | Neagu et al. 2504.05521 | François et al. 2407.14736 | Ruf & Wang (JBES 2021) | **This work** |
-|---|---|---|---|---|---|---|---|
-| Real quotes | BTC, 16 sampled test days |SPX, test 2018–23 (one path)| SPX 2018–25 | no (GJR-GARCH sim) | sim + real | SPX/Euro Stoxx | BTC 2021–26 (daily), ETH 2024–26, SPX 2010–23 |
-| Independent regime windows | 1 test (+1 val) |1 test path, regime splits| several regimes, one method | — | — | 1 split | ≥6 BTC + ≥6 SPX |
-| Tuned cost-aware classical baselines | WW, Leland, BS-delta (5 bps only) |delta, tuned hedge-ratio rules incl. no-trade band| delta-vega, IV grid | BS delta | delta | BS delta | WW, Leland, band, BS delta, all tuned walk-forward |
-| Number of learned hedgers | 3 |1 agent × 4 training envs| 1 (own) | 8 DRL | 1 | 2–3 | ~8 published |
-| Data-snooping control across hedgers | no (pairwise bootstrap) |no (window-clustered + calendar-block CIs)| Holm, own method only | no | no | no | SPA / RC, StepM, MCS |
-| Power / MDE analysis | no |no| no | no | no | no | yes, + audit of published claims |
-| Rebuildable release | no |no| no | code + sim | no | no | yes (scripts + code) |
+| Dimension | Kumar 2608.29025 | Chen et al. 2611.10956 | Bracha et al. 2510.09247 | FNUG (ICAIF 2026) | Kazak & Pohlmeier (IJF 2019) | **This work** |
+|---|---|---|---|---|---|---|
+| Task | BTC single-option hedging | SPX market-maker book | SPX ATM-call hedging | SPX delta-vega | portfolio horse races | BTC/ETH/SPX single-option hedging |
+| Test length | 16 sampled days | 6 years, one path | ~17 years | 2018–25 | n/a | ~250 BTC weeks + SPX 2010–23 |
+| Tuned cost-aware classical baselines | WW, Leland (5 bps) | hedge-ratio rules, no-trade band | BS delta | delta-vega | n/a | WW, Leland, band, delta, tuned walk-forward |
+| Joint test across published hedgers | no | no | no | Holm, own method | n/a | StepM on ES differences |
+| Power analysis | no | no | no | no | yes (Sharpe/variance, portfolios) | yes (ES, hedging, empirical alternatives) |
+| Release | no | no | no | no | n/a | scripts + hashes |
 
 ## Data
-All links opened on 2026-12-12 from alex's Mac (curl or WebFetch).
+Checked 2026-12-12; re-checked 2026-12-13 where noted.
 
-| Dataset | Use | Coverage verified today | Licence / cost | Link check 2026-12-12 |
-|---|---|---|---|---|
-| **Deribit historical public API** (`history.deribit.com/api/v2/public/get_last_trades_by_currency_and_time`, `..._by_instrument_and_time`) | BTC and ETH option trades with `mark_price`, `iv` (mark IV), `index_price`, including **expired** instruments. Used to rebuild hourly mark-IV surfaces and to mark episodes, Nov 2024 → present | Queried BTC/ETH options: **empty for every date up to 2024-11-15; data from about 2024-11-25 onwards** (2024-12, 2025-01…2026-12 all returned trades; ~500 BTC option trades in one hour of 2025-06-02). The main `www.deribit.com` host returns empty for 2021. The window looks like a **rolling ~2-year retention**, so data must be downloaded **now** before Nov–Dec 2024 rolls off | Free, public, no key; Deribit API terms (not redistributable as a dataset; release scripts) | [docs](https://docs.deribit.com/api-reference/market-data/public-get_last_trades_by_currency_and_time.md): **OK**; endpoint: **OK** (JSON returned) |
-| Deribit `get_delivery_prices`, `get_tradingview_chart_data`, `get_volatility_index_data` | Settlement prices for expiry payoffs; BTC-PERPETUAL OHLCV; DVOL regime label | Delivery prices: 2,697 daily records back to ~2019-07; perpetual chart data back to 2019; DVOL returns ≤1,000 points per call (paginate) | Free | endpoints: **OK** |
-| **OptionsDX BTC Option Chains [Deribit]** | Daily (EOD) full BTC chains: bid/ask/size, mark IV, Greeks, underlying, OI. **The main BTC source for 2021-06 → 2024-09** | Product variants listed for every month **2021-06 to 2024-09** (40 months); frequencies EOD, 30/15/5-min, minutely. Store API prices (USD cents): **EOD = $0**; 30-min = $5/month; 15-min = $10; 5-min = $20–25; minutely = $50. Free sample file downloaded (94k rows, fields include BID_PRICE, ASK_PRICE, MARK_IV, DELTA) | EOD free after a no-billing checkout (account needed); intraday 30-min for all 40 months ≈ $200. Redistribution terms not stated on the terms page → treat as non-redistributable | [product](https://www.optionsdx.com/product/btc-option-chains/): **OK**; [sample](https://www.optionsdx.com/wp-content/uploads/2022/01/btc_sample.csv): **OK** |
-| **OptionsDX SPX Option Chains** | Daily SPX chains with bid/ask/last, IV, Greeks, **2010–2023**; the second asset class. **Replaces OptionMetrics [WRDS]** | Variants 2010–2023; **EOD = $0**; 30-min = $3/year; 5-min = $20/year | Free EOD; ~$42 for 30-min 2010–23. Non-redistributable (assumed) | [product](https://www.optionsdx.com/product/spx-option-chain/): **OK**; [FAQ](https://www.optionsdx.com/faq/) says free data needs no billing info: **OK** |
-| **Tardis.dev Deribit** (`options_chain`, `quotes`) | Tick-level bid/ask on the **first day of every month** (free, no key), from 2019; calibrates a bid/ask spread model (by moneyness, tenor, DVOL) for the Nov 2024+ API period, which has marks but no quotes; cross-checks OptionsDX | `options_chain/2020/09/01`, `2023/03/01`, `2026/11/01` and `quotes/2020/09/01`: **HTTP 206 (file served)**; non-first day `2020/09/02`: **401** (paid) | Free first-of-month; paid otherwise; no redistribution | [docs](https://docs.tardis.dev/historical-data-details/deribit): **OK**; [CSV overview](https://docs.tardis.dev/downloadable-csv-files/overview.md): **OK** |
-| Cboe VIX daily history | SPX regime labels | CSV served | Free | [VIX_History.csv](https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv): **OK** |
-| DoltHub `post-no-preference/options` | Free SQL option chains (bid/ask, IV, Greeks) for US tickers; SPY tested | **Sparse**: only 3–4 expiries and ~27 strikes per day; SPY rows found for 2020-03-16, 2024-06-03, 2025-06-02, 2026-12-10, but none for several other test dates (2019, 2021-06-01, 2023-06-01). **Not usable as a primary source**; optional SPY sanity check | Free | [repo](https://www.dolthub.com/repositories/post-no-preference/options): **OK** (API answered) |
-| Lai Hoang "Deribit Options Data" (all BTC option trades 2016-11 → 2020-10) | Would have added a 2018–2020 BTC window (incl. the March 2020 crash) | Page lists the dataset, but **both Google Drive download links return 404** | — | [page](https://sites.google.com/view/lai-hoang/research/data): OK; downloads: **FAIL** |
-| UWA "Deribit's options data" | Possible academic mirror | Page returned **HTTP 403** to curl and WebFetch | unknown | **FAIL** (not opened) |
-| pfhedge; Buehler deephedging | Hedger implementations (NTBN, deep hedging) | repos load | MIT / per repo | [pfhedge](https://github.com/pfnet-research/pfhedge): **OK**; [deephedging](https://www.github.com/hansbuehler/deephedging): **OK** |
-| OptionMetrics IvyDB [WRDS] | Optional SPX replication with the academic-standard dataset | not checked (no WRDS) | [WRDS] | not needed |
+| Dataset | Use | Status | Licence / cost |
+|---|---|---|---|
+| **Deribit history API** (`history.deribit.com/api/v2/public/get_last_trades_by_currency_and_time`) | BTC/ETH option trades (mark, mark IV, index); daily marks Nov 2024→ | Trades only from ~2024-11-21; **rolling ~2-year retention → download in Dec 2026** | Free; API terms; scripts only |
+| Deribit delivery prices, chart data, DVOL | Settlement, perpetual, regime label | Back to ~2019; DVOL from ~mid-2021 | Free |
+| **OptionsDX BTC Option Chains [Deribit]** ([product](https://www.optionsdx.com/product/btc-option-chains/)) | Daily BTC chains with bid/ask, mark IV and Greeks, **2021-06→2024-09** | Re-checked 2026-12-13 via the shop's public Store API (plain curl gets 406): 40 periods; **End-of-Day priced 0**, 30-min 500 cents/month. **Licence not stated**; written request in week 1 | Free EOD (account); ~$65 for 30-min Sep 2023–Sep 2024 if Kumar's intraday setting is replicated |
+| **OptionsDX SPX Option Chains** ([product](https://www.optionsdx.com/product/spx-option-chain/)) | SPX chains 2010–2023 | 2010–2023; EOD free per 2026-12-12 check; licence unstated | Free EOD (assumed non-redistributable) |
+| SPY daily prices + dividends (Yahoo chart endpoint, unofficial) | Tradable SPX hedge instrument | Endpoint returned SPY JSON 2026-12-13 | Free; unofficial |
+| **Tardis.dev Deribit** first-of-month `options_chain`/`quotes` | Option-leg spread model for all BTC periods; OptionsDX cross-check | First-of-month free (206); other days 401; 429 throttling → scripted retries | Free first-of-month |
+| Cboe VIX history | SPX covariate | OK | Free |
+| OptionMetrics [WRDS] | Optional SPX cross-check | Not needed | [WRDS] |
 
-**Plan adjustment from the data check.** The screening plan assumed free Deribit history back to 2019 and worried about Tardis sparsity. In fact: (1) the free Deribit history API reaches back only ~2 years (from late Nov 2024); (2) the 2021-06 → 2024-09 gap is filled by OptionsDX's free daily Deribit chains, which have real bid/ask; (3) Oct–Nov 2024 has only the Tardis first-of-month day, so it becomes a buffer between windows; (4) pre-2021 BTC data (2018 bear, March 2020) is not freely available (Lai Hoang links dead), so BTC windows start mid-2021; (5) SPX 2010–2023 EOD is free from OptionsDX, so the benchmark becomes **two-asset-class without WRDS**, which strengthens the paper. The ETH leg covers only Nov 2024 → present.
+**Fallback if OptionsDX is unusable:** BTC = Tardis first-of-month days (2021–24) plus Deribit history (Nov 2024→, ~110 weeks); the primary hypothesis is restricted to Nov 2024→; SPX needs WRDS or is dropped.
 
-**Regime windows (proposed, fixed before any test is run).** BTC: W1 2021-H2 (bull peak), W2 2022-H1 (LUNA crash), W3 2022-H2 (FTX), W4 2023 (low-vol recovery), W5 2024-Q1–Q3 (ETF rally), W6 2025, W7 2026 (decline). ETH: 2025, 2026. SPX: 2011 (debt ceiling), 2015–16, 2018 (Volmageddon), 2020 (COVID), 2022 (bear), 2023. Each window: ≥3 months test, preceded by a 3-month validation window and a gap equal to the longest tenor.
+**Regime windows (descriptive labels, fixed before testing).** BTC: 2021-H2, 2022-H1, 2022-H2, 2023, 2024-Q1–Q3, 2025, 2026. ETH: 2025, 2026. SPX: 2011, 2015–16, 2018, 2020, 2022, 2023. Each window has a 3-month validation period and a gap equal to the longest tenor. Oct–Nov 2024 is a buffer.
 
 ## Experiments & evaluation
-- **Baselines:** the 4 tuned classical rules; untuned BS delta as a floor.
-- **Metrics:** CVaR₉₅ and CVaR₉₉ of loss (RU score), mean P&L, P&L std, mean-variance utility, total cost, turnover, max drawdown of the hedged book.
-- **Statistical tests:** paired stationary-bootstrap CIs per hedger vs WW; SPA (consistent and lower/upper p-values) and White RC across the zoo; Romano–Wolf StepM; MCS at 90%; Holm across windows. Block length by an automatic block-length selection rule (Politis–White-type; reference not yet verified), with sensitivity at ½× and 2×.
-- **Power:** power(M; δ) and MDE(M) curves for BTC and SPX; audit table of published claims.
-- **Direct replication check:** rerun Kumar's setting (Sep 2023–Dec 2024, 5 bps, BS-delta/Leland/WW/LSTM) on (a) only the 16 first-of-month days and (b) every trading day from OptionsDX + the Deribit API (Oct–Nov 2024 missing). This shows concretely how the conclusion and CI widths change when the effective sample grows.
-- **Leakage safeguards:** surfaces built only from quotes at or before each decision time; no vendor-smoothed surfaces as features (Ruf & Wang's warning about cleaning leakage); simulator calibration and hyper-parameters fixed on pre-test data; gap of one maximum tenor between validation and test; all window boundaries and seeds pre-registered in the repo before the first test run.
-- **Robustness:** 5 seeds per learned hedger (report seed variance as part of the test noise); cost grid κ; hedge frequency (daily vs 30-min tier); with and without option-leg spreads; the API-marks period vs the OptionsDX-quotes period compared on overlapping Tardis days.
-- **Out-of-sample and regime splits:** as above; every hedger is retrained per window (walk-forward).
+- **Primary:** the pre-registered BTC 7-day ES₉₀ StepM test vs tuned WW (common protocol), with the size simulation reported first.
+- **Exploratory (Holm-adjusted):** everything else listed above (ES₉₅, mean-type scores, 30-day tenors, κ grid, ETH, SPX, protocols, spreads, boundary).
+- **Baselines:** 4 tuned classical rules; untuned BS delta floor.
+- **Kumar check (honest scope):** rerun Kumar's setting (Sep 2023–Dec 2024, 5 bps) on the 16 first-of-month days vs all available days at *daily* frequency. This is not an exact replication of his hourly setting unless the 30-min tier (~$65) is bought; the paper will say which was done.
+- **Leakage safeguards:** surfaces only from quotes at or before decision time; no vendor-smoothed surfaces as features; calibration and hyper-parameters fixed pre-test; one-tenor gap; 5 seeds, seed variance counted as noise.
 
 ## Expected results & what would count as failure
-- **Expected:** after SPA correction, no learned hedger beats tuned WW across BTC windows at κ ≥ 5 bps; some learned hedgers (band-based ones) win at very low κ or in specific SPX windows; MDE for a 10% CVaR gain is of the order of one or more years of test data at daily hedging, so most single-window published claims are under-powered.
-- **Also publishable:** a hedger (e.g. WW-NTBN) that survives SPA in several windows would be a positive, rigorously supported finding.
-- **Failure:** (a) the power curve shows that a few months suffice (then the "under-powered literature" headline disappears and the paper reduces to an ICAIF-level comparison); (b) the data pipeline cannot reproduce plausible P&L (e.g. inverse-option conventions or OptionsDX quality problems that cannot be fixed); (c) re-implementations cannot reproduce the original papers' own numbers on their own settings, which would make the zoo contestable.
+- **Expected:** at κ ≥ 5 bps, no learned hedger beats tuned WW on BTC ES₉₀. Own-protocol and common-protocol rankings differ for at least one hedger. The design table shows that detecting a 10% ES gain needs on the order of 100+ independent weeks of 7-day episodes, which is achievable only with the multi-year daily BTC data assembled here, and of the two audited ES studies at least one is below its MDE.
+- **Also publishable:** a learned hedger surviving StepM.
+- **Failure:** (a) the size simulation shows the ES-StepM test cannot hold size at the available sample (then only mean-type scores are tested, and the paper is weaker); (b) the pipeline cannot reproduce plausible P&L (inverse conventions, OptionsDX quality); (c) released-code hedgers cannot reproduce their own papers' numbers; (d) OptionsDX becomes unusable and the fallback leaves too few weeks.
 
 ## Risks & mitigations
 | Risk | Mitigation |
 |---|---|
-| Deribit history API retention rolls off before download | Download all BTC/ETH option trades from Nov 2024 in the first week (≈ a few GB; 1,000 trades per call, paginate by trade sequence) |
-| OptionsDX is a small vendor; data quality and licence unclear | Cross-check against Tardis first-of-month quotes and Deribit delivery prices; report discrepancies; release only scripts and derived-statistics hashes |
-| API period has marks but no bid/ask | Spread model calibrated on Tardis first-of-month quotes; report results with and without option-leg spreads |
-| "Benchmark of other people's methods" seen as low novelty | Lead with the power/MDE result and the audit; frame SPA-for-CVaR via the RU score as the reusable protocol |
-| Re-implementation unfaithful | Use released code (pfhedge, 2605.21696, 2512.12420); for others, reproduce the original paper's own simulated result first and report it |
-| Overlapping episodes inflate significance | Aggregate to calendar days; stationary bootstrap on calendar time; report effective sample size |
-| Scoop (e.g. Kumar extends 2608.29025, or Chen–Cheng–Hull–Li add markets as they propose) | Two asset classes plus the power audit go well beyond a multi-window extension; post a preprint early (~month 5) |
+| Deribit Nov–Dec 2024 rolls off | Download in Dec 2026; checksum |
+| OptionsDX licence/withdrawal | Written licence request in week 1; download all EOD months now; fallback above; D&B tracks only if a licence is confirmed |
+| "So what": large MDE is arithmetic | Lead with the design table and the joint ES test, not a "surprise"; 7-day weekly blocks give a non-trivial range |
+| Benchmark itself data-snoops | One pre-registered primary hypothesis |
+| Zoo called a strawman | Released code, own + common protocol, fidelity reproduction first |
+| Scoop (Kumar/Chen et al. extend) | Power design + joint test exceed a multi-window extension; preprint ~month 6 |
 
 ## Compute & timeline
-Compute: ~12 hedgers × ~15 windows × 5 seeds of small MLP/LSTM/TD3/PPO models on one consumer GPU: about 1–2 weeks wall-clock in total; bootstrap power simulations (≈ 10⁴ resamples × grid) on CPU overnight. Storage < 50 GB.
+Compute: ~9 hedgers × ~15 windows × 5 seeds × 2 protocols of small models: ~2 GPU-weeks; bootstrap on CPU; <50 GB.
 
-| Month (2027) | Milestone |
+| Month | Milestone |
 |---|---|
-| Jan | Download Deribit API history (urgent), OptionsDX EOD BTC + SPX, Tardis first-of-month; schema + cleaning; inverse-option P&L unit tests |
-| Feb | Episode generator, cost model, classical hedgers with walk-forward tuning; first WW vs BS-delta results on all windows |
-| Mar | Testing library (stationary bootstrap, SPA, StepM, MCS, RU score); **first power/MDE curves from classical hedgers only → first submittable-shape result** |
-| Apr | Port released learned hedgers (pfhedge NTBN, deep hedging, 2605.21696, 2512.12420); reproduce their own reported numbers |
-| May | Re-implement WW-NTBN, LSTM-CVaR, Ruf–Wang regression, ensemble; full zoo runs; (NeurIPS D&B decision point) |
-| Jun | Joint tests across all windows; "when" map; audit of published claims; arXiv preprint |
-| Jul | Robustness (30-min tier, κ grid, block lengths); package and docs; write paper |
-| Aug | Submit to ICAIF 2027; prepare KDD 2028 cycle-1 D&B version |
+| Dec 2026 | **Deribit history download**, OptionsDX EOD BTC+SPX download, licence email |
+| Jan 2027 | Tardis first-of-month pull; schemas; inverse P&L unit tests; spread model |
+| Feb | Episode generator; classical hedgers with walk-forward tuning; effective-sample table |
+| Mar | Testing library; ES-StepM size simulation; **classical-pair power design table → first submittable-shape result** |
+| Apr | Port pfhedge FFN/NTBN, 2605.21696, 2512.12420; fidelity reproductions |
+| May | Ruf–Wang; common-protocol runs; stretch hedgers if time allows |
+| Jun | Primary test; exploratory tests; audit table; preprint |
+| Jul | Robustness; package; write paper |
+| Aug | Submit to ICAIF 2027 |
 
 ## Skills to learn + reading list
-Skills: stationary/block bootstrap and SPA/StepM/MCS; power simulation under dependence; inverse (coin-margined) option P&L; leakage-safe walk-forward tuning; basic deep-hedging training.
+Skills: stationary bootstrap, StepM/SPA/MCS, power under dependence, ES estimation, inverse option P&L.
 
-Reading order:
 1. Buehler, Gonon, Teichmann & Wood, "Deep hedging", Quantitative Finance 2019.
-2. Whalley & Wilmott, Mathematical Finance 1997, and Leland, Journal of Finance 1985 (the classical baselines).
-3. Kumar, 2608.29025 (the BTC study to extend), Chen, Cheng, Hull & Li, 2611.10956 (empirical-replay RL on SPX with calendar-block inference) and Ruf & Wang, JBES 2021 (real-data hedging pitfalls).
+2. Whalley & Wilmott, Mathematical Finance 1997; Leland, Journal of Finance 1985.
+3. Kumar 2608.29025; Chen et al. 2611.10956; Bracha et al. 2510.09247; Ruf & Wang, JBES 2021.
 4. Politis & Romano, "The Stationary Bootstrap", JASA 1994.
-5. White, "A Reality Check for Data Snooping", Econometrica 2000; Hansen, "A Test for Superior Predictive Ability", JBES 2005.
-6. Romano & Wolf, "Stepwise Multiple Testing as Formalized Data Snooping", Econometrica 2005; Hansen, Lunde & Nason, "The Model Confidence Set", Econometrica 2011.
-7. Imaki et al., No-Transaction Band Network (JFDS 2023) and the pfhedge library.
-8. FNUG (ICAIF 2026) for a state-of-the-art real-quote evaluation protocol.
+5. Romano & Wolf, Econometrica 2005; Hansen, JBES 2005; Hansen, Lunde & Nason, Econometrica 2011.
+6. Kazak & Pohlmeier, "Testing out-of-sample portfolio performance", IJF 2019.
+7. Fissler & Ziegel, Annals of Statistics 2016; Patton, Ziegel & Chen, J. Econometrics 2019.
+8. Hashimoto et al. 2608.20842; Imaki et al., NTBN (JFDS 2023) and pfhedge.
 
 ## Scores
 | Criterion | Score | Justification |
 |---|---|---|
-| Novelty (×2) | 3 | No benchmark, no SPA across hedgers and no power analysis exist, but every component is standard ("novelty: medium"). |
-| Significance | 3 | Would set the evaluation standard for a busy ICAIF sub-field; impact beyond hedging depends on the power result being striking. |
-| Feasibility (×1.5) | 4 | Data now confirmed free for BTC 2021–26 (daily) and SPX 2010–23; small models; main cost is re-implementation and cleaning. |
-| Venue fit | 4 | ICAIF is a natural home; NeurIPS/KDD D&B plausible if the release is clean. |
-| Risk (higher = lower) | 3 | Vendor-data quality and the "just a comparison" critique; mitigated by two data sources and the power framing. |
-| Time to first result | 4 | Classical-hedger power curves on real data within ~3 months. |
-| **Weighted total** | **3×2 + 3 + 4×1.5 + 4 + 3 + 4 = 26.0 / 37.5** | |
+| Novelty (×2) | 3 | No hedging benchmark, joint ES test or ES power design exists; but power-of-OOS-tests has precedent (Kazak & Pohlmeier) and every component is standard ("novelty: medium"). |
+| Significance | 3 | Could set the evaluation standard for an active ICAIF sub-field; headline is now a design table, not a surprise. |
+| Feasibility (×1.5) | 4 | Zoo cut to released-code hedgers; OptionsDX EOD pricing re-confirmed; licence and Deribit retention remain open but have a fallback. |
+| Venue fit | 3 | ICAIF fits well; D&B tracks are unrealistic unless the licence is confirmed. |
+| Risk (higher = lower) | 3 | ES-test size and the vendor licence are real risks; the pre-registration and size simulation mitigate them. |
+| Time to first result | 4 | Classical-pair power table on real data by ~Mar 2027. |
+| **Weighted total** | **3×2 + 3 + 4×1.5 + 3 + 3 + 4 = 25.0 / 37.5** | |
+
+Pre-review score: 26.0 → post-review: 25.0. Venue fit drops 4→3 because the D&B tracks depend on an unconfirmed licence. Novelty stays at 3 but is now explicitly credited to Kazak & Pohlmeier. The fixes lower execution risk but remove the "striking under-powered literature" headline.

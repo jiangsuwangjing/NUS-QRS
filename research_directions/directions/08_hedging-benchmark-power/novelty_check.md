@@ -37,7 +37,7 @@ Queries 1–19 are from Phase 3/3b screening (`02_screening/hedging-reality-chec
 | 28 | **today**, last 6 months | arxiv.org web search (by date) | hedging benchmark real data | 15 | 1 (2608.29025) |
 | 29 | **today** | arxiv.org web search | deribit hedging | 7 | 3 (2608.29025; 2611.00958; 2107.12041 inverse options) |
 | 30 | **today**, last 6 months | arxiv.org web search (by date) | "deep hedging" (all 11 papers since June 2026 read by title/abstract) | 66 | 0 benchmarks: 2611.26652, 2611.25870, 2610.07162, 2609.34474, 2609.02014, 2608.20842, 2607.25258, 2607.13353 are methods/theory |
-| 31 | **today**, last 6 months | arxiv.org web search (by date) | option hedging reinforcement learning | 45 | **1 new close paper: 2611.10956** (Chen, Cheng, Hull, Li, Nov 2026) |
+| 31 | **today**, last 6 months | arxiv.org web search (by date) | option hedging reinforcement learning | 45 | **1 new close paper: 2611.10956** (Chen, Cheng, Hull, Li, Poulos, Shi, Veneris & Wang, Nov 2026) |
 | 32 | **today** | arxiv.org web search | hedging "statistical power" | 0 | 0 |
 | 33 | **today** | WebSearch | Deribit options historical data free download academic dataset | 16 | data only (Tardis, Amberdata, community downloaders); no benchmark |
 
@@ -57,12 +57,19 @@ Sources: arXiv (API + web), OpenAlex, Semantic Scholar (screening), Google-style
 | Paper | Real data / windows | Hedgers compared | Joint (data-snooping) test | Power / MDE | Release | Overlap with this work |
 |---|---|---|---|---|---|---|
 | Kumar 2608.29025 (arXiv 2026) | BTC, 1 window, 16 days | 3 deep vs BS-delta, Leland, WW | no (pairwise) | no (but names sample size as the cause of non-significance) | no | single-window version of the BTC leg |
-| **Chen, Cheng, Hull & Li 2611.10956 (arXiv, Nov 2026) — new today** | SPX, 1 test path 2018–23 | 1 TD3 agent (4 training envs) vs delta and tuned hedge-ratio/no-trade rules | no (clustered + calendar-block CIs) | no (CI includes zero; "single test path") | no | single-agent version of the SPX leg; strongest evidence that claims are under-powered |
+| **Chen et al. (8 authors) 2611.10956 (arXiv, Nov 2026) — new today** | SPX, 1 test path 2018–23 | 1 TD3 agent (4 training envs) vs delta and tuned hedge-ratio/no-trade rules | no (clustered + calendar-block CIs) | no (CI includes zero; "single test path") | no | single-agent version of the SPX leg; strongest evidence that claims are under-powered |
 | FNUG (ICAIF 2026) | SPX 2018–25 | own method vs delta-vega, IV grid | Holm within own settings | no | no | evaluation protocol for one method |
 | Neagu, Godin & Kosseim 2504.05521 (arXiv 2025) | simulated only | 8 DRL vs BS delta | no | no | code | many-hedger race, but simulated |
 | François et al. 2407.14736 (arXiv 2024) | sim + real | deep vs delta (pairwise) | no | no | no | pairwise statistical question |
 
 ## Verdict: NOVEL (novelty: medium)
 - No paper found (33 queries over arXiv, OpenAlex, Semantic Scholar, WebSearch/SSRN/OpenReview; two forward/backward traversals plus one extra hop) releases a real-quote hedging benchmark, runs SPA/RC/StepM/MCS across published hedgers, or reports a power/MDE analysis for hedging claims.
-- **New threat paper: 2611.10956** (Chen, Cheng, Hull & Li, Nov 2026). It is the most careful real-data RL-vs-rules comparison yet (tuned rules incl. a no-trade band; calendar-block bootstrap), and it concludes its own 3.1% CVaR gain is not distinguishable from zero over six years. It does not kill this direction (one agent, one asset, one path; no joint test, no power analysis, no benchmark), but it raises the bar: reviewers will expect our SPX leg to include its agent and to explain its non-significance via the MDE curve. It is also a likely scooper if the authors extend to "other markets and longer-term evaluations", as they propose.
+- **New threat paper: 2611.10956** (Chen, Cheng, Hull, Li, Poulos, Shi, Veneris & Wang, Nov 2026). It is the most careful real-data RL-vs-rules comparison yet (tuned rules incl. a no-trade band; calendar-block bootstrap), and it concludes its own 3.1% CVaR gain is not distinguishable from zero over six years. It does not kill this direction (one agent, one asset, one path; no joint test, no power analysis, no benchmark), but it raises the bar: reviewers will expect our SPX leg to include its agent and to explain its non-significance via the MDE curve. It is also a likely scooper if the authors extend to "other markets and longer-term evaluations", as they propose.
 - Skeptical reading: every statistical component is textbook and the evaluation design of FNUG/Chen et al. is already careful. The contribution stands on (a) the benchmark resource with two asset classes and ≥12 windows, (b) the CVaR-SPA protocol and (c) a striking power/MDE headline. If the MDE turns out small, the paper drops to an ICAIF-level comparison.
+
+## Phase 5 addendum (author revision, 2026-12-13)
+- **2611.10956 authors corrected.** The arXiv abstract page lists eight authors (Chen, Cheng, Hull, Li, Poulos, Shi, Veneris, Wang). It is also re-framed as a *market-maker inventory* task, so its agent is **not** a zoo member. Its non-significance is a small effect (3.1%) over a long window (six years), not a short window.
+- **Added precedent:** Kazak & Pohlmeier, "Testing out-of-sample portfolio performance", IJF 2019 (doi:10.1016/j.ijforecast.2018.09.010, `lit.py verify` OK). It studies the power of OOS portfolio horse races. This lowers the novelty of the generic "OOS comparisons are under-powered" framing; the hedging/ES instance (overlapping episodes, a zoo of learned policies, empirical alternatives) is still not covered.
+- **Long-window counterexample:** 2510.09247 (nearly 17 years OOS, Sharpe/IR metrics) is now in the gap section and the novelty table.
+- **2608.20842** (generator choice reorders hedgers) now motivates running each hedger under its own and the common protocol.
+- The verdict is unchanged (**novelty: medium**). No killer was found by the reviewer or in this revision.

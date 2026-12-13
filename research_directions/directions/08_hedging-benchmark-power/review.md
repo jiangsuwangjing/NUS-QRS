@@ -124,3 +124,34 @@ Killing paper: **none**.
    - Run each zoo hedger under its own published protocol as well as the common GJR-GARCH protocol.
 
 ## Author response
+Author revision, 2026-12-13. The proposal is now 2,800 words with the template headings unchanged. Re-score: 26.0 → 25.0.
+
+**Novelty findings**
+- **2611.10956 has eight authors.** Accepted. The arXiv abstract page lists Chen, Cheng, Hull, Li, Poulos, Shi, Veneris and Wang. Corrected in proposal.md (Problem), related_work.md (13b), novelty_check.md and references.bib.
+- **2611.10956 is a market-maker task, and its effect is small over a long window.** Accepted. It is removed from the zoo and re-framed in Problem, Gap and the Novelty table. It is now an ES audit entry only.
+- **2510.09247 (~17-year OOS) is a long-window counterexample.** Accepted. It is added to Problem, Gap and the Novelty table, and related_work.md entry 13 is revised. Its metrics are Sharpe/IR (per its abstract), so the audit lists it as "not mappable".
+- **Kazak & Pohlmeier (2019) not cited.** Accepted. Verified with `lit.py verify` and credited in ML motivation, Gap, the Novelty table, reading list item 6, related_work.md #39 and the bib. The novelty score justification now names it.
+- **2608.20842 not cited.** Partly rebutted, partly accepted. It was already in related_work.md (14a) and the bib, but the proposal did not use it. It now motivates the own-protocol vs common-protocol zoo (Gap, Zoo).
+
+**Evaluation attack**
+1. **RU score does not test CVaR.** Accepted on the critique. The fixed-c* RU score is removed. The test now bootstraps the plug-in ES difference, with each hedger's own VaR re-estimated inside every resample, and uses Romano–Wolf StepM on studentised differences (no mean structure needed). A size simulation is run before any real test. SPA and MCS are kept for mean-type scores only.
+   - Partly rebutted on the proposed fix. FZ0 (Fissler–Ziegel class) ranks *forecasts of one target variable*. Here each hedger creates its own loss variable, so FZ0 cannot directly compare ES_h across hedgers. It is used only as a secondary forecast check. Both papers are verified and cited.
+   - Accepted: one pre-registered primary hypothesis (BTC, weekly 7-day ATM straddle, daily hedging, κ = 5 bps, ES₉₀ vs tuned WW). Everything else is labelled exploratory.
+2. **Effective sample makes the headline foregone.** Accepted. The proposal now reports an effective-sample table (blocks and tail observations per window) up front. 7-day non-overlapping weeks are the primary power setting, and 30-day tenors are descriptive only. The MDE is framed as a design table. CVaR₉₉ is dropped and the primary level is ES₉₀. Intraday is a design-table axis only for BTC 2021–24 (paid tier), not the main setting, because the Deribit-API period has trades only.
+3. **Power simulation assumes its answer.** Accepted. Noise injection is replaced by real hedger pairs with known full-sample gaps (WW vs delta, λ mis-set ×2/×4, NTBN vs FFN), subsampled over M weeks, with correlation and block-length sensitivity.
+4. **Audit compares unlike studies.** Accepted. The audit is restricted to CVaR/ES studies (Kumar, Chen et al., plus FNUG/2504.06208/Mikkilä–Kanniainen if they report ES with dispersion). Each MDE uses the paper's own dispersion, and results go in a table. Non-ES studies are marked "not mappable". This may leave only 2–3 audited papers. That is stated honestly, and the audit is no longer the headline.
+5. **Data source confounded with regime.** Accepted. One Tardis-calibrated option-spread model is used for all BTC periods, the primary analysis uses daily hedging throughout, and a data-source dummy is added. The Kumar check now says it is daily, not hourly, unless the ~$65 30-min tier is bought.
+   - Not addressable: the two sources cannot be compared on overlapping days. OptionsDX ends 2024-09 and the API starts 2024-11-21, so the boundary is tested only through the dummy and the shared cost model.
+6. **SPX hedge instrument unrealistic.** Accepted. SPY is the hedge, with dividends and an SPX/SPY tracking term. κ is calibrated to SPY spreads. A free SPY source (Yahoo chart endpoint, unofficial) returned data on 2026-12-13.
+7. **Benchmark's own multiple testing.** Accepted. There is one primary hypothesis, the other tests are Holm-adjusted and labelled exploratory, and the pre-registration is committed before testing.
+8. **Zoo not faithful.** Accepted. The zoo is cut to hedgers with released code (pfhedge FFN/NTBN, 2605.21696, 2512.12420) plus Ruf–Wang. Each runs under its own published protocol and the common protocol, and each must first reproduce its own paper's number.
+9. **Minor issues.** Accepted. Windows are labelled as hindsight descriptions. Entry is at mid plus half-spread. Inverse-option P&L is unit-tested against 2107.12041.
+
+**Feasibility attack**
+- **Deribit retention.** Accepted in the plan. The download is moved to Dec 2026 (timeline and risks).
+  - Not addressable by this author agent: the actual download is a researcher action item that is not run here.
+- **OptionsDX BTC not independently verified.** Partly addressed. On 2026-12-13 the shop's public WooCommerce Store API (browser user-agent; plain curl gets 406) listed 40 periods (2021-06…2024-09). The End-of-Day variants are priced 0, and 30-min is 500 cents/month.
+  - Not addressable now: the licence is still unstated, and only a written reply from OptionsDX can settle it. A licence request and a fallback (Tardis first-of-month + Deribit history; primary hypothesis restricted to Nov 2024→; SPX via WRDS or dropped) are added.
+- **D&B venue.** Accepted. D&B tracks are targeted only if a licence is confirmed in writing, and venue fit drops 4→3.
+- **Tardis throttling.** Accepted. Scripted backoff is added (Data table).
+- **Engineering load.** Accepted. The zoo is cut to released code, with stretch hedgers optional.
