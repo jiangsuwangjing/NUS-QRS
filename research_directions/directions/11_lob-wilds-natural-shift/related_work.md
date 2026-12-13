@@ -120,3 +120,21 @@ Every entry was verified today. arXiv ids were checked from the fetched arxiv.or
 37. [LOB-Bench: Benchmarking Generative AI for Finance — an Application to Limit Order Book Data](https://arxiv.org/abs/2502.09172) (arXiv 2025; ICML 2025 per OpenAlex; Nagy et al.)
     - *What it does:* An evaluation standard for generative LOB models.
     - *Relation:* A benchmark-paper precedent in the LOB area (generative, not forecasting under shift).
+
+## E. Added after Phase 5 review (verified 2026-12-13)
+38. [An Open Book: Level 4 Order Book Data from the Hyperliquid Exchange](https://doi.org/10.5281/zenodo.18184441) (Zenodo dataset, 2026-03-25, CC-BY-4.0; Albers, Cucuringu, Howison, Shestopaloff; verified via the Zenodo API)
+    - *What it does:* Releases Hyperliquid order lifecycles (incl. rejected orders) and raw book diffs for BTC/ETH/SOL perps for Dec 2025 (book diffs 49.6 GB), plus trades for 250+ perps from Oct 2025 to Jan 2026.
+    - *Relation:* It is now the second venue for S2 (Bybit↔Hyperliquid, same coins and month) and the hosted, redistributable component of the benchmark. It is a dataset release with no forecasting-under-shift protocol.
+39. [METT: High-Frequency Return Forecasting from Event Streams](https://doi.org/10.1145/3858063.3858779) (ICAIF 2026; Wang, Wang, Mansi, Lu, Chen; verified via lit.py)
+    - *What it does:* Event-stream return forecasting on equities, across stocks.
+    - *Relation:* A recent ICAIF LOB forecaster. It has no shift-cause labels and no rule events.
+40. [Event History Over Scale: Compact Transformers for Low-Latency Limit Order Book Forecasting](https://arxiv.org/abs/2610.02917) (arXiv preprint, 2026; Schaurecker, Strand, O'Sullivan, Jakob)
+    - *What it does:* MBOFormer/MBOFusion are tiny L3 transformers evaluated on equity and intraday-electricity markets.
+    - *Relation:* It spans multiple markets but has no shift protocol. A possible optional zoo member.
+41. [Zero-shot adaptation to order book dynamics](https://arxiv.org/abs/2605.21707) (arXiv preprint, 2026; Asadulaev)
+    - *What it does:* Adapts an Avellaneda–Stoikov market maker to regime changes.
+    - *Relation:* The adaptation is of a market-making policy, not forecasting, and there is no benchmark.
+42. [When Bigger is Better: The Impact of a Tiny Tick Size on Undercutting Behavior](https://doi.org/10.1017/S0022109022001077) (Journal of Financial and Quantitative Analysis, 2022 online / 2023; Dyhrberg, Foley, Svec)
+    - *What it does:* A tick-size increase on a crypto exchange reduced undercutting, raised depth and lowered short-term volatility.
+    - *Relation:* Evidence that tick changes alter the *market*. This motivates separating Δ^market from Δ^model in S3.
+- Tick-size changes across 7 crypto exchanges (420 increases / 434 decreases), Auckland University of Technology working paper, acfr.aut.ac.nz **[unverified: PDF returned 403; title/authors not confirmed]**. Not cited in references.bib.

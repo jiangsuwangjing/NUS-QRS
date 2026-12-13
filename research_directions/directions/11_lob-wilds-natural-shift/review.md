@@ -136,3 +136,33 @@ So the core data claims hold. Remaining problems:
 
 ## Author response
 
+
+Author revision, 2026-12-13. proposal.md was cut from 3,455 to 2,799 words, and all template headings were kept.
+
+**Novelty findings**
+- **N1 (no killer):** Accepted. No change was needed.
+- **N2 (dzkv7 covers S4/S5 most easily):** Accepted — changed in Gap, Proposed approach and Risks. The core is now S0+S1+S2+S3, with S4/S5 moved to an appendix with quarterly folds. The Gap section states explicitly what dzkv7 does not register.
+- **N3 (tick changes move the market):** Accepted — changed in Problem & motivation, Gap and the S3 estimand. Dyhrberg, Foley & Svec (JFQA, DOI 10.1017/S0022109022001077, verified) is now cited for market-level tick effects. The AUT working paper is logged in related_work.md as [unverified]; it is not cited in the proposal's evidence.
+- **N4 (Hyperliquid L4, Zenodo 18184441):** Accepted — changed in Data, the S2 split, Novelty delta, related_work #38 and the bib. I verified it via the Zenodo API: CC-BY-4.0, and book_diffs_202512.tar is 49.6 GB. Self-recorded websockets and Tardis were dropped.
+- **N5 (Pindza weakens S1/S5 surprise):** Accepted. The headline is now S3's breakage-vs-predictability split and the label-shift decomposition. S1 is presented as expected-small.
+
+**Evaluation findings**
+- **E1 (degenerate P&L metric):** Accepted — changed in Metrics. Log-loss/Brier on fixed-bps labels plus IC/R² are now primary. After-cost P&L is a secondary tradability track, reported with trade counts.
+- **E2 (labels manufacture label shift):** Accepted — changed in Labels and Metrics. L-fixed (same bps threshold everywhere) is now primary and L-cost secondary. Each gap is decomposed into a p_t(y)/p_s(y)-reweighted label-shift part and a residual, and per-domain p(y) is reported.
+- **E3 (S3 identifies predictability change, and the unit-bug confound):** Accepted — changed in the S3 estimand and Representation. Δ^model is now the DiD of (oracle − frozen); Δ^market is reported separately. The primary input is bps, z-scored and matched across models; tick-unit inputs are an ablation only.
+- **E4 (S3 power, clustering, control verification, MDE):** Accepted — changed in the S3 estimand, Data (week-1 gate) and Pre-registration. The event is the unit and pairs are clustered. "No tick change" for controls is verified from the archive price grid, which replaces instrument-info snapshots: those are not available point-in-time. The placebo MDE is pre-registered on OSF before unblinding. Power is still unknown until the week-1 count.
+- **E5 (multiple testing, τ CI):** Accepted. Holm correction now applies over the cause × adapter interaction family, and Kendall τ is descriptive only.
+- **E6 (Group DRO, Tent collapse, label-access tiers):** Accepted. Group DRO is dropped, Tent is run with a class-balance prior, and the adapters are grouped into Tier 0/1/2 by label access.
+- **E7 (leakage and realism):** Accepted. The proposal now specifies strictly trailing normalisation and ex-ante regime tags. S0 is shown as null under top-10 and non-null beyond level 200 as a positive control. Latency is labelled a retail-API assumption, and the maker upper bound is dropped.
+- **E8 (survivorship in S5):** Accepted. S5 now uses a point-in-time universe from the archive listing, with delisted symbols included.
+
+**Feasibility findings**
+- **F1 (CPU/bandwidth under-estimated):** Accepted — changed in Scale, Risks and Compute. The plan now states ≈4–5k coin-days, ~1–2 TB of downloads and 80–800 CPU-hours, with a compiled top-10 incremental reconstructor whose throughput is benchmarked in week 2. GPU is re-estimated at ~50–100 h. The CPU figure is lower than the reviewer's "thousands" only because the scope was cut; it is an estimate, not a measurement.
+- **F2 (scope):** Accepted. The plan now has 5 models and 4 adapter families. NeurIPS E&D is dropped and the targets are ICAIF 2027 and KDD 2028 D&B.
+- **F3 (licence / D&B norms):** Partly addressed. The Hyperliquid-derived CC-BY component will be hosted on Zenodo with a datasheet, SHA-256 manifests and loaders. **Not addressable today:** the Bybit redistribution terms. The ToS page fetched on 2026-12-13 is JS-rendered with no extractable text, so a written request to Bybit is scheduled for week 1, and the status stays [unverified].
+- **F4 (event catalogue is the critical path):** Accepted. A week-1 go/no-go gate now uses tick changes detected from the archive itself, requiring ≥6 liquid events with ≥3 controls each, with a fallback paper defined. **Not addressable without running the count:** the Bybit perp events and the spot pair lists are still unverified.
+- **F5:** Accepted; no change needed.
+
+**Required changes 1–3:** all addressed as above. The exceptions are the Bybit licence and the S3 event count, which need week-1 actions and cannot be resolved on paper.
+
+**Re-score:** 26.0 → 24.5 / 37.5. Feasibility drops from 4 to 3; the other scores are unchanged.
