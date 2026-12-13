@@ -11,12 +11,12 @@ Where an author revision already ran, its post-review score was used. Deep-dive 
 | 3 | 13 | sbi-misspecified-abm | generative/simulation | 3 | 3 | 4 | 4 | 2 | 4 | **25.0** | 5 (3 NeurIPS) | keep |
 | 4 | 05 | post-publication-survival-audit | stats + asset pricing | 3 | 3 | 4 | 4 | 3 | 3 | **25.0** | 5 (6 ICAIF) | keep |
 | 5 | 02 | edgar-supply-chain-graph | industry/firm | 3 | 3 | 4 | 4 | 3 | 3 | **25.0** | 5 (~7 rescoped) | keep |
-| 6 | 16 | report-judge-validity | NLP/LLM agents | 3 | 3 | 4 | 4 | 2 | 4 | **25.0** | 5 | keep (LLM-agent #1) |
+| — | 16 | report-judge-validity | NLP/LLM agents | 2 | 3 | 3 | 4 | 2 | 4 | **21.5** | 5 | dropped after author revision (Karvetski et al. 2606.30987 narrows novelty to medium-low) |
 | 7 | 07 | portfolio-cross-paradigm-bench | portfolio | 2.5 | 3 | 3.5 | 4 | 3 | 3 | **23.25** | 4 (6 ICAIF) | keep |
 | 8 | 11 | lob-wilds-natural-shift | microstructure | 3 | 3 | 3 | 4 | 3 | 4 | **24.5** | 5 (6–7 ICAIF) | keep |
 | 9 | 15 | memorisation-home-bias | NLP/LLM | 3 | 3 | 4 | 4 | 2 | 4 | **25.0** | 5 | keep |
 | 10 | 12 | adverse-selection-conformal-quoting | microstructure + stats | 2 | 3 | 4 | 3 | 2 | 4 | **22.0** | 5 (6–7 fixed) | keep (diversity tiebreak, see below) |
-| 11 | 03 | pit-twin-firm-similarity | industry/firm + NLP | 3 | 3 | 3 | 4 | 3 | 3 | 23.5 | 5 | drop |
+| 11→in | 03 | pit-twin-firm-similarity | industry/firm + NLP | 3 | 3 | 3 | 4 | 3 | 3 | 23.5 (pre-revision) | 5 | **brought in** to replace 16; revision pending |
 | 12 | 14 | llm-sim-leakage-protocol | generative/sim + NLP | 2 | 4 | 3 | 4 | 3 | 4 | 23.5 | 5 | drop |
 | 13 | 17 | agent-eval-power-audit | LLM agents + stats | 2 | 3 | 3 | 4 | 3 | 4 | 22.5 | 4 | drop |
 | 14 | 04 | conformal-fdr-stock-selection | stats + asset pricing | 2 | 3 | 4 | 3 | 2 | 4 | 22.0 | 3 (5 ICAIF) | drop |
@@ -46,3 +46,6 @@ Where an author revision already ran, its post-review score was used. Deep-dive 
 - **≥2 feasible on one GPU with fully public data:** 01, 05, 08, 11, 12, 13 (all public; 02 public with optional [WRDS] check) ✓. No selected direction needs WRDS.
 
 Dropped folders moved to `02_screening/dropped_deep_dives/` and logged in `02_screening/rejected.md`.
+
+## Update 2026-12-13 (after author revisions)
+Author revisions lowered every score (by 0.5–5.5 points). 16 fell to 21.5, below the reserve 03 and below 12, so 16 was dropped and 03 brought back from `dropped_deep_dives/`; 03 then received its own author revision. Without 16 the set has **0 LLM-agent directions** (cap ≤2 ✓) and still covers 8 areas. Final ranks are in README.md.

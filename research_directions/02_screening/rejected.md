@@ -76,3 +76,4 @@ screening agents; details and links are in each `<slug>.md` screening note in th
 | agent-eval-power-audit (17) | Chowdhury & Sadat SSRN doi:10.2139/ssrn.7729500; Hardy et al. arXiv 2610.00651 | Review 4/10: noise-band audit pre-empted; logs too thin; Phase 6 22.5. |
 | ncl-llm-forecasters (18) | Stratified Policies arXiv 2611.23154; MoDA arXiv 2609.14896 | Review 4/10: core theory wrong as written; compute 3–5× under; Phase 6 20.0. |
 | probe-order-collusion-test (19) | Arslan et al. arXiv 2609.35402; Tran & Yu arXiv 2610.28787 | Review 4/10: probe not identified for quote-watching rivals; wrong null; Phase 6 20.5. |
+| report-judge-validity (16) | Karvetski et al. arXiv 2606.30987; arXiv 2607.18867 | Selected in Phase 6, then dropped after author revision: novelty medium-low (LLM-scored rationale quality already validated against outcomes), leaky-judge arm only exploratory; 21.5/37.5. Replaced by 03. |

@@ -132,4 +132,4 @@ The arXiv API returned HTTP 429 on every call today, so arXiv ids were verified 
 
 ## Author response
 
-*Lead (2026-12-13):* No point-by-point revision was made. In Phase 6 this direction was re-scored at 23.5/37.5 after this review and was **not selected** for the final 10 (see `research_directions/03_selection/scores.md`). The reviewer's points are accepted as the main reasons; the folder was moved to `02_screening/dropped_deep_dives/` and kept as a record.
+*Lead (2026-12-13):* No point-by-point revision was made. In Phase 6 this direction was re-scored at 23.5/37.5 after this review and was first left out of the final 10 as reserve; it was **brought back** on 2026-12-13 after 16 fell to 21.5 in its revision. A full author revision follows below this note (see `research_directions/03_selection/scores.md`). The reviewer's points are accepted as the main reasons; the folder was moved to `02_screening/dropped_deep_dives/` and kept as a record.
