@@ -15,7 +15,7 @@ Where an author revision already ran, its post-review score was used. Deep-dive 
 | 7 | 07 | portfolio-cross-paradigm-bench | portfolio | 3 | 4 | 3 | 4 | 3 | 3 | **24.5** | 4 (6 ICAIF) | keep |
 | 8 | 11 | lob-wilds-natural-shift | microstructure | 3 | 3 | 3 | 4 | 3 | 4 | **24.5** | 5 (6–7 ICAIF) | keep |
 | 9 | 15 | memorisation-home-bias | NLP/LLM | 3 | 3 | 3 | 4 | 3 | 4 | **24.5** | 5 | keep |
-| 10 | 12 | adverse-selection-conformal-quoting | microstructure + stats | 2 | 3 | 4 | 3 | 3 | 4 | **23.0** | 5 (6–7 fixed) | keep (diversity tiebreak, see below) |
+| 10 | 12 | adverse-selection-conformal-quoting | microstructure + stats | 2 | 3 | 4 | 3 | 2 | 4 | **22.0** | 5 (6–7 fixed) | keep (diversity tiebreak, see below) |
 | 11 | 03 | pit-twin-firm-similarity | industry/firm + NLP | 3 | 3 | 3 | 4 | 3 | 3 | 23.5 | 5 | drop |
 | 12 | 14 | llm-sim-leakage-protocol | generative/sim + NLP | 2 | 4 | 3 | 4 | 3 | 4 | 23.5 | 5 | drop |
 | 13 | 17 | agent-eval-power-audit | LLM agents + stats | 2 | 3 | 3 | 4 | 3 | 4 | 22.5 | 4 | drop |
@@ -39,6 +39,7 @@ Where an author revision already ran, its post-review score was used. Deep-dive 
 
 ## Selection and diversity constraints (METHOD.md)
 - **Tiebreak for slot 10.** 03 and 14 tie at 23.5, 0.5 above 12. Both would be the second and third "LLM look-ahead / memorisation audit" in the set (with 15), so they add little diversity. 12 is the only contribution-type (a) *method* with a guarantee and the second microstructure/stats paper. We therefore take 12 and record 03 as the first reserve (it can replace 12 if alex prefers an LLM-text direction).
+  *Update after 12's author revision (2026-12-13):* 12 fell to 22.0 (Risk 3→2 after the guarantee was restated for clipped markout with a per-day budget). 03's 23.5 is a post-review estimate *without* a revision; every revision so far lowered scores by 1.0–2.0, so 03 would likely land near 22–22.5. The gap is within scoring noise, and we keep 12 for diversity. This is the most marginal choice in the set and is flagged in README.md.
 - **≥6 of 12 areas:** industry/firm (01, 02), statistics/methods (01, 05, 12), asset pricing (05), derivatives (08), generative/simulation (13), NLP/LLM (15, 16), LLM agents (16), portfolio (07), microstructure (11, 12) → **9 areas** ✓. Not covered: risk (10 dropped), market integrity (19 dropped), TS forecasting (no survivor).
 - **≤2 mainly LLM-agent directions:** 16 only (15 is an LLM memorisation audit, not an agent system) ✓.
 - **≥1 industry/firm:** 01, 02 ✓.  **≥1 statistics/methods:** 01, 05, 12 ✓.

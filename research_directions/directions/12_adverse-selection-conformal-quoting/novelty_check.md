@@ -70,3 +70,12 @@ Because the solution is a known argument applied to a new loss, the *theory* nov
   - **2605.14953** (theory overlap);
   - **2609.13597** (queue partial identification; overlaps our bracket idea);
   - **2605.21707** (adaptive AS with a markout term; empirical overlap, no guarantee).
+
+## Addendum after Phase 5 review (2026-12-13)
+The reviewer's searches (R1–R12 in review.md) added five papers, all verified with `lit.py verify`:
+- 2612.10763 (Online Conformal Shielding): the closest structural precedent;
+- 2611.06159 and 2610.09691: regret-optimal online market making;
+- 2603.07752: FX slippage control;
+- 2502.18625: the Binance maker-order experiment.
+
+None of them is a killer. The verdict stays at **novelty: medium-low**. The theory novelty is now lower still, and the paper rests on efficiency against equally guaranteed (kill-switch) baselines.

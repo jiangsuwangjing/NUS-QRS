@@ -63,3 +63,20 @@
 31. [Probabilistic Limit Order Book Forecasting with Conditional Diffusion Models](https://arxiv.org/abs/2610.25495) (arXiv preprint, 2026). Chen, Liu, Xu, Yang. *Relation:* calibration as a by-product, with no quoting rule.
 32. [Conformal Kelly: When Marginal Coverage Transfers and the Economics Do Not](https://arxiv.org/abs/2608.01494) (ICAIF, 2026, per the arXiv comment). Ryan. *Relation:* a warning that a guarantee does not imply profit. Our frontier analysis addresses it directly.
 33. [Bridging the Reality Gap in Limit Order Book Simulation](https://arxiv.org/abs/2603.24137) (arXiv preprint, 2026). Noble, Rosenbaum, Souilmi. *Relation:* the limits of replay and simulation, and the no-impact assumption.
+
+## E. Added after Phase 5 review (2026-12-13; all checked with `lit.py verify` and abstract read via `lit.py text`)
+34. [Online Conformal Shielding: Safe Adaptation under Coupled Distribution Shifts](https://arxiv.org/abs/2612.10763) (arXiv preprint, Dec 2026). Choi, Jung, Lee, Park.
+   - *What it does:* A pre-execution safety layer that either executes a proposed action or intervenes. Its threshold is updated online from partial safety feedback, and the safety cost of executed actions is controlled.
+   - *Relation:* **The closest structural precedent.** It charges cost only on executed actions and treats intervention as the safe action, which is exactly our "cost only on filled quotes, no-quote is safe" structure. It is a robotics paper with no finance, queue or per-fill ratio loss. It confirms that our theory is not new.
+35. [Regret Bounds for Market Making with Persistent Orders](https://arxiv.org/abs/2611.06159) (arXiv preprint, Nov 2026). Cesa-Bianchi, Cesari, Colomboni, Foscari, Pathak.
+   - *What it does:* Adversarial market making with orders that persist until execution and are hedged on a secondary market, with regret bounds.
+   - *Relation:* The regret-optimal alternative to a risk-budgeted rule. It has no toxicity budget and no real data. We discuss it, but cannot compare against it directly, because its two-market hedging model does not match a single-venue replay.
+36. [Optimal Regret for Online Market Making with Limit Order Book](https://arxiv.org/abs/2610.09691) (arXiv preprint, Oct 2026). Vischi, Stradi, Marchesi.
+   - *What it does:* Improves the regret of Maran & Restelli's LOB-feedback market-making model, in which the trader's valuation is revealed only when no transaction occurs.
+   - *Relation:* Its action-dependent feedback is a stylised cousin of our fill selection. It has regret guarantees only and no risk constraint.
+37. [Dynamic slippage control and rejection feedback in spot FX market making](https://arxiv.org/abs/2603.07752) (arXiv preprint, Mar 2026). Barzykin.
+   - *What it does:* An Avellaneda–Stoikov-style OTC FX dealer that rejects trades when latency-driven slippage breaches a tolerance threshold, solved by stochastic control.
+   - *Relation:* A model-based "toxicity tolerance" lever. It has no distribution-free guarantee and works in an RFQ/last-look setting, not a public LOB.
+38. [The Market Maker's Dilemma: Navigating the Fill Probability vs. Post-Fill Returns Trade-Off](https://arxiv.org/abs/2502.18625) (arXiv preprint, 2025). Albers, Cucuringu, Howison, Shestopaloff.
+   - *What it does:* A live trading experiment with about 233k minimum-size maker orders on the Binance BTC perpetual. It documents a negative correlation between fill probability and post-fill return, and finds that maker profits come from imbalance reversals. It reports the best-tier maker fee as −0.5 bp and the tick size as ≈0.03 bp.
+   - *Relation:* Empirical motivation and the source of our rebate-tier fee scenario. Its resting-order design informs our replay. It gives no guarantee or controller.

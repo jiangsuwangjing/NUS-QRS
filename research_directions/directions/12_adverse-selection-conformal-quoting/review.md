@@ -123,3 +123,34 @@ All of these are fixable before writing. With the fixes, the paper would be a so
    - Make the M1 bracket-width measurement a go/no-go gate.
 
 ## Author response
+(Author-revision subagent, 2026-12-13. The proposal was revised in place and is now 2,794 words by `wc -w`.)
+
+**Guarantee check**
+- **G1, clipped markout.** Accepted. Changed: the pitch, Proposed approach (Setup, Step 1, Proposition) and "What the bound does not cover". The bound is now stated on Ā = min(A, B₀) only; the lower clip is dropped. The unclipped tail Σ F(A − B₀)⁺ and the clip frequency are reported daily, with crash days reported separately.
+- **G2, cumulative and bankable.** Accepted. Changed: Step 3 now has a windowed version, with λ restarting each UTC day (a 4 h window is an ablation). The Proposition is now stated per window w. The "daily violation" metric is replaced by per-day toxicity against α + S/N_w.
+- **G3, the λ < −1 sign bug.** Accepted. Changed: Step 3 now uses the update λ_{t+1} = max(λ_min, λ_t + ηℓ^U_{t−d}) with λ_min = 0. The proof sketch notes that the lower projection only raises λ, so validity is preserved.
+- **G4, slack not O(1/N).** Accepted. S is now called a daily budget in bp-fills. The ≈3,100 bp-fill figure at h = 30 s is stated, h = 5 s (S ≈ 250 + (λ_max−λ_1)/η) is made primary, and the realised S/N_w is reported. "S/N_w ≥ α" is added as failure mode (iii).
+- **G5, a kill switch has the same guarantee.** Accepted. Changed: the pitch, Why this should work, Risks, and the Baselines (a)/(b). Validity is explicitly no longer the claim. The practitioner wiki is not cited, because it is not an academic source.
+- **G6, F^L must be a certain fill (latency, RPI).** Accepted. Changed: Step 2. There is now a latency L (default 50 ms; sensitivity at 0 and 200 ms), RPI prints are excluded from F^L, and the F^L-free fallback ℓ^U = F^U(Ā−α)⁺ is added. Also new: in guarantee mode an order is ended at its first possible fill, so the action path does not depend on the queue history. This was needed for the bracket to remain valid once orders rest across steps.
+
+**Novelty attack**
+- **Cite 2612.10763 and 2506.14067 as structural precedents.** Accepted. They are in the Gap, Proposition remark and Novelty delta (OCS row). 2612.10763 is related_work #34 and in the bib.
+- **Adversarial market-making regret line (2611.06159, 2610.09691).** Accepted for related work and the Gap/Novelty table (#35, #36). Partially rebutted on a direct empirical comparison: 2611.06159 assumes two-market hedging and 2610.09691 assumes a valuation-revelation feedback model, so neither maps onto a single-venue L2 replay without a new adaptation. We discuss them rather than benchmark against them.
+- **2603.07752 and 2502.18625 surfaced in R2/R12.** Accepted. Both were verified (the latter is no longer [unverified]) and added as #37 and #38. 2502.18625 is also used as the source for the rebate tier and as motivation.
+- **R10 forward-citation traversal not completed.** Not addressed in this revision; it remains open for the lead or a re-run.
+
+**Evaluation attack**
+- **E1, missing baselines.** Accepted. Baselines (a) kill-switch fixed spread/AS with bound S, (b) ACI-on-spread, and (c) ex-post oracle are added.
+- **E2, unrealistic economics.** Accepted. The δ-grid is now in bps, gross P&L is the primary economic measure, and there are three fee scenarios: Bybit 2 bps per the reviewer's help-centre check (not independently re-verified by me), −0.5 bps best-tier as reported in 2502.18625, and 0. The small-cap is reported separately.
+- **E3, re-posting every second.** Accepted. Orders now rest until the target price changes. In guarantee mode an order also ends at its first possible fill (see G6). This still re-queues after touches, a residual pessimism we state; point-estimate modes keep resting through touches.
+- **E4, loose bracket / F^L′.** Accepted. The queue-volume lower bound is now the F^L in Step 2, flagged [unverified] on hidden/iceberg size. The bracket width at δ ≤ 1 bps is the M1 go/no-go gate.
+- **E5, leakage.** Accepted. There is now a label delay and Δ + h embargo for the forecaster, a pre-registered day rule (1st and 15th of each month, 92 days per symbol), and an expanding window with ≥ 10 training days at the first fold, with per-fold counts reported.
+- **E6, statistics.** Accepted. There is one pre-registered primary test (h = 5 s, α = 1 bps, BTC/ETH/SOL pooled, fills against baseline (a) at matched toxicity), Benjamini–Hochberg over the full grid for everything else, the minimum detectable effect reported, and Diebold–Mariano dropped.
+- **E7, T1/T2/T3 confound.** Accepted. One fixed label queue rule is used, T3 is reported under both front and back rules, ε-randomisation is confined to training months, and all regimes are evaluated in the same deterministic controller.
+- **E8, external validity.** Accepted. The Stated assumption now says that the replay guarantee covers the replay world and that live validity comes from ℓ being observed.
+
+**Feasibility**
+- **ob500→ob200 depth change.** Accepted. The δ-grid is capped at the common visible depth (≈4 bps on BTC ob200).
+- **Compute.** The numba replay is kept as the main cost, but the per-day runtime is marked as an estimate to be measured in M1. Binance was not re-tested, and I did not re-test it either.
+
+**Scores.** Re-scored. Novelty 2, Significance 3, Feasibility 4, Venue 3, Risk 2 (down from 3), Time 4, giving 22.0/37.5 (from 23.0). This is consistent with the reviewer's view that the fixes are necessary but do not raise the ceiling: the paper still stands or falls on efficiency at equal guarantees.
