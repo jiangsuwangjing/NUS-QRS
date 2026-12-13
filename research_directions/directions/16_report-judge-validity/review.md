@@ -116,3 +116,24 @@ Weaknesses:
    - Take W2 realised EPS from EX-99.1, not from Q4 XBRL.
 
 ## Author response
+
+**Novelty attack**
+- **Finding 1 (2606.30987 pre-empts the generic claim):** Accepted. Changed the title, the pitch, Problem & motivation (removed "validated almost only against humans"; cited 2606.30987), Gap (first bullet), the Novelty delta (new first row; columns re-cut to text type, judge type, FE, judge-forecast control and leaderboard audit), and the contribution type (now "domain replication-and-extension"). The EQM-style marker judge is a new baseline, and H3 tests the rubric against the markers. We adopt its pre-registration structure (reading list #1). novelty_check.md verdict downgraded to medium-low.
+- **Findings 3–4 (HindsightBench, WorldReasoner):** Accepted. Both are cited in the proposal (cutoff gate; Gap) and added to related_work.md (§A0) and references.bib. 2601.13717, 2506.00723, 2602.01684 and 2605.26770, all from the search log, were verified and added (2605.26770 is also in Gap).
+- **Finding 5 (finance gap survives):** Agreed. This is now the paper's stated scope.
+
+**Evaluation attack**
+1. **Leaky arm infeasible:** Accepted. It is redesigned as a conditional exploratory pilot. A monthly EPS-recall probe estimates b_j for two 2026-generation judges. The contrast is within judge (events before vs after b_j), differenced against the pre-cutoff judges on the same events, with W2 as a placebo. The go/no-go rule is b_j ≥ Mar 2026; otherwise only the probe results are reported. The arm was removed from the headline and the confirmatory set (Proposed approach; Risks).
+2. **Note count, FE and power:** Accepted. The design is now 12 writer configs (14 on W2) × 1 sample × 2 note types, i.e. 12 notes per event × type. W1 is sampled to 1,200 events. That gives 28.8k W1 notes and 22.4k W2 notes. Power for H1 uses EPS error, which is continuous, so within-event variance does not need sign disagreement. It includes the date-cluster design effect (~150/220 dates, intra-date correlation 0.01–0.03), giving an MDE of ≈0.037–0.050 on W2. Sign outcomes are powered on a 30% disagreement subset (MDE ≈0.06–0.09) and demoted to exploratory. The ICC and disagreement rate are pilot-measured before freezing ("Why this should work").
+3. **Judge's own forecasting confound:** Accepted. Each judge produces a standalone EPS/direction forecast. Agreement A_{r,j} with it enters the estimand, and H1 is defined net of A. Masking now also redacts directional adjectives, and H2 is secondary. "Effect vanishes after A" is listed as a failure mode.
+4. **Writer external validity:** Partly accepted. On W2 we add a frontier API writer and a 2026 open ≥27B writer, re-estimate H1 excluding notes with arithmetic or packet-number errors, and test score-quintile asymmetry. Not fully addressable: W1 must use pre-2025-06 models to avoid leakage, so the main estimate still rests mostly on 7–14B writers. Claims are scoped to the writer pool.
+5. **W2 EPS ground truth:** Accepted. Realised GAAP diluted EPS now comes from the EX-99.1 income-statement table (regex plus LLM fallback, with disagreements and a 5% sample hand-checked). Q1–Q3 are cross-checked against 10-Q XBRL, Q4 is never derived as FY − 9M, and writers are prompted for GAAP diluted EPS explicitly.
+6. **Multiple testing:** Accepted. There are three confirmatory hypotheses (H1 rubric → EPS error; H2 masked; H3 marker increment), Holm-adjusted. Everything else is exploratory with BH-FDR within families.
+7. **Kendall τ on 6 writers; LoRA on return signs:** Accepted. With 14 writers on W2, we report pairwise rank-flip probabilities plus τ with its CI. The LoRA and reweighting targets are restricted to EPS-error tercile and direction, and the calibrated judge is now exploratory.
+8. **Minor (FF3 lag, Yahoo, TOST):** Accepted. The market model is primary and FF3 is robustness. Yahoo is used only for CARs. TOST is applied to EPS outcomes only, with the bound tied to the MDE.
+
+**Feasibility attack**
+- **Compute at the true scale:** Accepted. Compute is restated at ~315k judge calls with masked and marker conditions on preview notes only, using prefix caching (event-ordered, so the rubric and packet are cached). That comes to ≈225 GPU-h. This is an estimate [unverified until the pilot].
+- **Timeline / pre-registration by ~20 Jan and W2 operations:** Partly addressable. Only H1–H3 are frozen first. If registration is late, W2 starts at the registration date (≈10% of events lost if by 31 Jan). Preview notes are batched weekly and reaction notes run on a nightly cron. The calendar risk remains real, so the Feasibility and Risk scores were lowered.
+
+**Score:** re-scored 27.0 → 21.5 / 37.5 (Novelty 2, Significance 3, Feasibility 3, Venue 4, Risk 2, Time 4).
