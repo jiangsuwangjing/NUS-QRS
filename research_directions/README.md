@@ -174,7 +174,12 @@ These hosts were unreachable from the cloud sandbox during the final audit and n
 
 ## Folder guide
 
-Each `directions/NN_slug/` holds `proposal.md` (template from the brief: problem, gap, approach, novelty-delta table,
+**Resource packs:** each direction has its own `directions/NN_slug/RESOURCES.md` for the person who carries it out. It
+covers the reading list, closest work, datasets, code repositories, venues, every paper cited (with titles and links),
+extra papers from screening, and open checks. The shared index and a catalogue of papers from ideas that were not
+selected are in [resources/](resources/README.md).
+
+Each `directions/NN_slug/` also holds `proposal.md` (template from the brief: problem, gap, approach, novelty-delta table,
 data, evaluation safeguards, failure criteria, risks, month-by-month timeline, skills and reading list, scores),
 `related_work.md` (≥15 annotated, verified papers), `novelty_check.md` (search logs, closest-paper comparison, Phase 7
 citation audit, 6-month re-check and format check), `review.md` (Reviewer 2 report and author response) and
