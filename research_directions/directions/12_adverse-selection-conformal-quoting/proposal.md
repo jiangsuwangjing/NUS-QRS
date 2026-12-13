@@ -18,7 +18,7 @@
 ## Gap in the literature
 - **Fill/toxicity models** (2306.05479, 2512.05734, 2612.12087, 2502.18625): point predictions or descriptive evidence, no guarantee. **LOB UQ** (2609.31491, 2610.25495): calibrated forecasts, no quoting decision.
 - **Regret-optimal online market making** (2605.19584; Vischi et al. 2610.09691; Cesa-Bianchi et al. 2611.06159): adversarial, stylised feedback, no risk/toxicity budget, no real data.
-- **Conformal decisions with safe/abstain actions** already give the theorem: CDT (2310.05921), ACI with boundary actions (2605.14953), online conformal abstention (2506.14067), and **Online Conformal Shielding** (2612.10763), which charges safety cost only on *executed* actions, structurally our setting. The only trading use is energy arbitrage (2511.01032).
+- **Conformal decisions with safe/abstain actions** already give the theorem: CDT (2310.05921), ACI with boundary actions (2605.14953), online conformal abstention (2506.14067), and **Online Conformal Shielding** (2612.10763), which charges safety cost only on *executed* actions, structurally our setting. Trading uses: energy arbitrage (2511.01032); CRC trust control of option hedging (Li et al., ICAIF 2026).
 - **Queue partial identification** (Danait et al. 2609.13597): sensitivity envelopes, no policy guarantee.
 
 **Missing:** a quoting rule with a per-day bound on per-fill adverse selection under fill selection, unidentified queue position and delayed markouts, shown to beat *equally guaranteed* baselines on real L2 data; and a measurement of the cost of fill-only training data.
@@ -59,7 +59,7 @@ Hence the per-fill clipped markout in window w is at most α + S/N_w, where N_w 
 
 *Proof sketch.* Lower projection only raises λ, so λ_end − λ_1 ≥ ηΣℓ^U over losses received in the window. Positive losses need a quote and none is posted once λ ≥ λ_max, so λ_end < λ_max + (d+1)ηB. At most d losses (each ≤ B) are pending at the window end.
 
-Only ℓ ≤ B is used; no monotonicity or exchangeability. This is CDT's eventual-safety argument, with the same structure as 2605.14953 and 2612.10763. We claim no new theorem.
+Only ℓ ≤ B is used; no monotonicity or exchangeability. This is CDT's eventual-safety argument (cf. 2605.14953, 2612.10763, 2610.15011). We claim no new theorem.
 
 **What the bound does not cover (stated in the paper):**
 - **Tail.** Fills with A > B₀ are excluded; we report daily Σ F(A − B₀)⁺, clip frequency, and crash days separately.
@@ -87,10 +87,11 @@ Only ℓ ≤ B is used; no monotonicity or exchangeability. This is CDT's eventu
 The theory is **not** new. Contributions: (1) the market-making formulation (linearised clipped per-fill loss, windowing, queue-robust bracket with RPI/latency handling); (2) evidence on whether forecaster-driven control beats a kill switch at equal guarantees; (3) the measured cost of fill selection. **Novelty: medium-low.**
 
 ## Data
-- **Bybit L2, linear perpetuals:** BTC/ETH/SOL-USDT plus one wide-tick small-cap (reported separately). Daily `*_ob500` (2023) / `*_ob200` (later) `.data.zip` (~280 MB/day BTC), JSON snapshot/delta lines with ms `ts`, at https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/. Free, no login. *Checked 2026-12-12; re-checked and parsed (2023 and 2026 files) by the reviewer 2026-12-13.* The δ-grid is capped at the common visible depth.
+- **Bybit L2, linear perpetuals:** BTC/ETH/SOL-USDT plus one wide-tick small-cap (reported separately). Daily `*_ob500` (2023) / `*_ob200` (later) `.data.zip` (~280 MB/day BTC), JSON snapshot/delta lines with ms `ts`, at https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/. Free, no login. *Checked 2026-12-12; parsed by the reviewer 2026-12-13; re-checked 2026-12-13.* The δ-grid is capped at the common visible depth.
 - **Bybit trades:** https://public.bybit.com/trading/BTCUSDT/, daily CSV with aggressor `side` and `RPI` flag (checked 2026-12-13).
-- **Binance USDⓈ-M** (https://data.binance.vision/), cross-venue check: `bookTicker` 2023-05-16 → 2024-03-30 only; `aggTrades` to 2026-11; licence not stated [unverified].
+- **Binance USDⓈ-M** (https://data.binance.vision/), cross-venue check: `bookTicker` 2023-05-16 → 2024-03-30 only; `aggTrades` to 2026-11.
 - **Fees:** Bybit non-VIP maker 2 bps (Bybit help centre, per the reviewer's check); best-tier maker rebate −0.5 bps (Binance, reported by Albers et al.); zero.
+- **Licence:** none stated on the Bybit/Binance download pages or Binance's public-data repo (checked 2026-12-13); exchange terms apply; no redistribution.
 - **[WRDS]:** not needed. **Cost:** free. ~100 GB raw, streamed to 100 ms book features plus a trade tape.
 
 ## Experiments & evaluation
@@ -115,14 +116,14 @@ The theory is **not** new. Contributions: (1) the market-making formulation (lin
 - **Failure.** (i) The M1 bracket is so wide that guarantee mode cannot quote at δ ≤ 1 bps on BTC (then: fallback loss, or guarantee-mode results only on wider-tick symbols). (ii) No win over (a) or (b) on the primary test. (iii) S/N_w ≥ α on typical days (bound vacuous at that horizon). Outcome (ii) is a negative result, publishable at ICAIF only with a careful frontier.
 
 ## Risks & mitigations
-- **"Just CDT/OCS; a kill switch does the same."** Conceded up front; baselines (a) and (b) are therefore central.
-- **Replay realism.** Resting orders, latency, RPI and the FIFO queue-volume bound are modelled; no impact is assumed and stated; results by liquidity.
+- **"Just CDT/OCS; a kill switch does the same."** Conceded; baselines (a) and (b) are central.
+- **Replay realism.** Resting orders, latency, RPI and the FIFO queue-volume bound are modelled; no impact (stated); results by liquidity.
 - **Tail toxicity.** Explicit clip; unclipped tail reported.
 - **Scoop** (Kanniainen group, Cheung et al., Park group). arXiv preprint ~M5.
 - **Bybit data quirks** (resets, gaps). Validate reconstruction against trades; drop gap intervals.
 
 ## Compute & timeline
-CPU plus one consumer GPU. The main cost is a numba replay of ms deltas with snapshot resets, run once per day and cached; a BTC day should take minutes [estimate, measured in M1]. The controller grid runs on cached data.
+CPU plus one consumer GPU. The main cost is a numba replay of ms deltas with snapshot resets, run once per day and cached; a BTC day should take minutes [estimate, measured in M1].
 - **M1 (Jan 2027):** loaders, book reconstruction, resting-order replay, the F^L/F^U bracket, latency and RPI handling, on 2 symbols × 20 days. **Go/no-go gate:** the bracket width at δ ≤ 1 bps.
 - **M2:** baselines (a) and (b), the controller with a naive forecaster, and the proposition written out. *First result: per-day toxicity within α + S/N_w, and fills against the kill switch.*
 - **M3:** forecasters and the T1/T2/T3 regimes.

@@ -137,7 +137,7 @@ All of these are fixable before writing. With the fixes, the paper would be a so
 - **Cite 2612.10763 and 2506.14067 as structural precedents.** Accepted. They are in the Gap, Proposition remark and Novelty delta (OCS row). 2612.10763 is related_work #34 and in the bib.
 - **Adversarial market-making regret line (2611.06159, 2610.09691).** Accepted for related work and the Gap/Novelty table (#35, #36). Partially rebutted on a direct empirical comparison: 2611.06159 assumes two-market hedging and 2610.09691 assumes a valuation-revelation feedback model, so neither maps onto a single-venue L2 replay without a new adaptation. We discuss them rather than benchmark against them.
 - **2603.07752 and 2502.18625 surfaced in R2/R12.** Accepted. Both were verified (the latter is no longer [unverified]) and added as #37 and #38. 2502.18625 is also used as the source for the rebate tier and as motivation.
-- **R10 forward-citation traversal not completed.** Not addressed in this revision; it remains open for the lead or a re-run.
+- **R10 forward-citation traversal not completed.** Not addressed in this revision; it remains open for the lead or a re-run. *Phase 7 (2026-12-13):* completed; 2609.13597 has 0 forward citations, 2310.05921 has 97 (OpenAlex). Two new adjacent papers (ICAIF 2026 doi:10.1145/3858063.3858769; arXiv 2610.15011) were added; see novelty_check.md, Phase 7 novelty re-check.
 
 **Evaluation attack**
 - **E1, missing baselines.** Accepted. Baselines (a) kill-switch fixed spread/AS with bound S, (b) ACI-on-spread, and (c) ex-post oracle are added.

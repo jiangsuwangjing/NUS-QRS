@@ -80,3 +80,11 @@
 38. [The Market Maker's Dilemma: Navigating the Fill Probability vs. Post-Fill Returns Trade-Off](https://arxiv.org/abs/2502.18625) (arXiv preprint, 2025). Albers, Cucuringu, Howison, Shestopaloff.
    - *What it does:* A live trading experiment with about 233k minimum-size maker orders on the Binance BTC perpetual. It documents a negative correlation between fill probability and post-fill return, and finds that maker profits come from imbalance reversals. It reports the best-tier maker fee as −0.5 bp and the tick size as ≈0.03 bp.
    - *Relation:* Empirical motivation and the source of our rebate-tier fee scenario. Its resting-order design informs our replay. It gives no guarantee or controller.
+
+## F. Added in Phase 7 verification (2026-12-13; DOI via `lit.py verify`, arXiv via fetched abs page; abstracts read)
+39. [Conformal Trust Control for Learned Sequential Policies under Regime Shift](https://doi.org/10.1145/3858063.3858769) (ICAIF, 2026). Li, Guo, Luk.
+   - *What it does:* Anchors a learned residual policy to a trusted fallback and sets a trust factor by conformal risk control from completed outcomes; evaluated on S&P 500 weekly-option hedging across held-out regimes (2018–2024).
+   - *Relation:* A second trading application of decision-level conformal control, already at our main venue. It is hedging, not quoting; no fill selection, queue or per-fill loss. It shows ICAIF accepts this genre and weakens any "first trading use" framing.
+40. [Conformal Sequential Decision Making With Cost and Sublinear Policy Regret Guarantees](https://arxiv.org/abs/2610.15011) (arXiv preprint, Oct 2026). Naram, Durisi, Zecchin, Simeone.
+   - *What it does:* An episodic agent that meets a hard per-episode cost budget for every state sequence by switching to a zero-cost action once the remaining budget cannot absorb one more worst-case round, with sublinear policy regret.
+   - *Relation:* Structurally our windowed proposition (per-window budget, no-quote as zero-cost action) plus a regret guarantee. A further theory precedent; no finance.
