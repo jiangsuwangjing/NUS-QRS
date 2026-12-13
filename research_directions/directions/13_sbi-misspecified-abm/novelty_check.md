@@ -93,3 +93,105 @@ Queries 1–9 are from Phase 3 screening (`02_screening/sbi-misspecified-abm.md`
 - Per-summary criticism is RNPE's own selling point.
 
 Verdict narrowed: **novelty: medium-low to medium**. It rests on the ground-truth localisation benchmark across mechanisms, plus the market domain.
+
+## Phase 7 citation audit
+Run 2026-12-13. DOIs via `lit.py verify` (Crossref; one via OpenAlex). arXiv ids: the API returned 429 (a `lit.py verify` batch hung on retries and was stopped), so every id was **verified via its abs page** (`citation_title` / `citation_author` / `citation_date` meta tags). Venue notes were checked against the arXiv comments field or the venue page. Status OK = title, authors and year match the claims in all five files.
+
+| id | status | fix |
+|---|---|---|
+| 1705.03233 Ntakaris FI-2010 | OK (abs page) | — |
+| 1708.01974 Frazier–Robert–Rousseau | OK (abs page) | — |
+| 1804.06788 Talts SBC | OK (abs page) | — |
+| 1902.05938 Platt | OK (abs page) | — |
+| 2110.06581 Hermans Trust Crisis | OK (abs page; comment "TMLR version") | — |
+| 2112.08866 Schmitt (GCPR) | OK (abs page); GCPR venue confirmed via Crossref doi 10.1007/978-3-031-54605-1_35 (LNCS, 2024 issue) | DOI added to bib |
+| 2208.14207 Gao Chiarella | OK (abs page) | — |
+| 2209.01845 Cannon | OK (abs page) | — |
+| 2210.06564 RNPE | OK (abs page; "Accepted at NeurIPS 2022") | — |
+| 2301.13368 RSNL | OK (abs page) | — |
+| 2305.15208 Gao ACE | OK (abs page) | — |
+| 2305.15340 Quera-Bofarull | OK (abs page) | — |
+| 2305.15871 Huang robust stats | OK (abs page; "Published at NeurIPS 2023") | — |
+| 2311.11913 Stillman | OK (abs page + DOI 10.1145/3604237.3626881) | none (Crossref spells "Dingqui", arXiv "Dingqiu"; bib keeps arXiv spelling) |
+| 2405.08719 RoPE | OK (abs page) | — |
+| 2406.03154 Schmitt extended | OK (abs page) | — |
+| 2407.16566 Wang non-identifiability | OK (abs page) | — |
+| 2409.07486 MarS | OK (abs page; comment "ICLR 2025") | — |
+| 2411.17337 sbi reloaded | OK (abs page) | — |
+| 2412.15100 Anau Montel | OK (abs page) | — |
+| 2503.12315 Kelly review | OK (abs page) | — |
+| 2504.00538 Yang HF calibration | OK (abs page) | — |
+| 2504.09475 Wang–Evans–Nott | OK (abs page; arXiv lists first author as "Yuyan, Wang") | — |
+| 2508.02404 Tomaselli | OK (abs page) | — |
+| 2509.03303 Quera-Bofarull AD | OK (abs page) | — |
+| 2509.05724 RVNP | OK (abs page; "Accepted to NeurIPS 2026") | — |
+| 2509.23385 FMCPE | OK (abs page); ICML 2026 confirmed on icml.cc/virtual/2026 paper search | — |
+| 2510.22206 Right Place Right Time | OK (abs page; "accepted to ICAIF 2025") | — |
+| 2601.06920 ANTR | OK (abs page) | — |
+| 2601.07413 Zhang adapting NPE | OK (abs page) | — |
+| 2601.22367 GB-NPE | OK (abs page; "Accepted at ICML 2026") | — |
+| 2602.09161 Khoo | OK (abs page) | — |
+| 2602.15572 Lopes Alves labour ABM | OK (abs page) | — |
+| 2602.18004 PRNPE | OK (abs page) | — |
+| 2605.05652 SPIN | OK (abs page) | — |
+| 2606.16923 MA-SBI | OK (abs page) | — |
+| 2606.22981 Wang–Nott distance | OK (abs page) | — |
+| 2606.29556 Persona MC | OK (abs page) | — |
+| 2608.13082 LOB-ID | OK (abs page) | — |
+| 2609.22563 NEE | OK (abs page) | — |
+| 2609.24012 Shao et al. | OK (abs page) | — |
+| 2609.36950 Zaballa diffusion SBI | OK (abs page) | — |
+| 2610.12537 Thumm impact | OK (abs page) | — |
+| 2610.35442 DF-NPE | OK (abs page) | — |
+| 2606.17098 Akbari (new, Phase 7) | OK (abs page) | added to bib |
+| doi 10.1016/S0165-1889(98)00011-6 Brock–Hommes | OK | — |
+| doi 10.1016/j.jebo.2026.107658 Kukačka–Zila | OK | — |
+| doi 10.1016/j.jedc.2014.10.006 Grazzini SMD | OK | — |
+| doi 10.1016/j.jedc.2017.01.014 Grazzini Bayesian | OK | — |
+| doi 10.1016/j.jedc.2019.103791 Majewski Chiarella | OK | — |
+| doi 10.1016/j.jedc.2021.104082 Shiono | OK | — |
+| doi 10.1016/j.jedc.2024.104827 Dyer | OK | — |
+| doi 10.1016/j.jedc.2026.105444 Manzan–Wang | OK (Crossref year 2027; bib already notes it) | — |
+| doi 10.1016/j.simpat.2026.103351 EvoMarket | OK | — |
+| doi 10.1080/713665670 Cont | OK | — |
+| doi 10.1111/rssb.12312 Bernton | OK | — |
+| doi 10.1145/3383455.3422561 Get Real | OK | — |
+| doi 10.1145/3604237.3626857 Dyer gradient | OK | — |
+| doi 10.1145/3768292.3770338 Hashimoto–Izumi | OK | — |
+| doi 10.1209/epl/i2006-10139-0 Preis PGPS | OK | — |
+| doi 10.18564/jasss.6393 Renzini (review.md only) | OK | — |
+| doi 10.5204/thesis.eprints.266874 Kelly thesis | OK (Crossref, no year; 2026 from QUT eprints) | — |
+| doi 10.5287/ora-koqbarkqn Limmer thesis | OK (OpenAlex) | — |
+| https://data.binance.vision | 200 | — |
+| https://fred.stlouisfed.org/series/SP500 | connection failed from this host (curl 000/exit 56, twice); reviewer opened it 2026-12-13 | none; Yahoo is the main source anyway |
+| Yahoo chart API ^GSPC, ^NDX, ^RUT, ^STOXX50E, ^N225 | all 200 (^NDX from 1985, ^N225 from 1984) | proposal's [unverified] tag on extra indices removed |
+| github sbi-dev/sbi, danielward27/rnpe, huangdaolang/robust-sbi | 200; licences Apache-2.0 / MIT / MIT (GitHub API) | licences added to proposal Data |
+
+**Counts:** 65 checked (44 arXiv ids, 19 DOIs, plus 1 new DOI for the GCPR version and 1 new arXiv id); URLs: 10 checked. 0 failed and 0 removed. 3 fixes: GCPR DOI added to bib; [unverified] index tag removed after the check; licences added to Data. The MarS venue (ICLR 2025) is confirmed by its arXiv comment. Remaining [unverified] text in review.md (RSNL run time) is a compute estimate, not a citation, and is not used as evidence.
+
+## Phase 7 novelty re-check
+Window: 2026-06-13 → 2026-12-13. The arXiv API returned 429, so arXiv queries used the arxiv.org advanced-search listing (all fields, submitted-date range, cross-lists included, newest first).
+
+| # | source | query | hits | relevant |
+|---|---|---|---|---|
+| P7-1 | arXiv listing, last 6 months | misspecification "simulation-based inference" agent-based | 0 | — |
+| P7-2 | arXiv listing, last 6 months | misspecification simulation-based inference | 50+ (first page read) | known: 2609.36950, 2609.22563, 2606.16923. New adjacent: **2606.17098** (Akbari, X-ray spectra): a misspecification *detection* benchmark with injected families, AUC per spectrum, PPC/importance-sampling/evidence checks. Astrophysics, per-observation detection, no per-summary localisation, no robust-SBI arms, no market. **Not a threat**, but useful precedent for "detection benchmark with injected families". Also 2610.35311 (TD calibration of black-box simulators under misspecification): parameter-calibration theory, no diagnostics. |
+| P7-3 | arXiv listing, last 6 months | agent-based market calibration posterior | 2 | 0 (LLM forecasting; buying agents) |
+| P7-4 | arXiv listing, last 6 months | misspecification summary statistics localisation robust neural posterior | 0 | — |
+| P7-5 | arXiv listing, last 6 months | agent-based model simulation-based inference financial | 1 | 0 (2611.18613: LLM-agent market simulator, no SBI) |
+| P7-6 | arXiv listing, last 6 months | robust neural posterior estimation misspecified | 2 | 0 new (2509.05724 known) |
+| P7-7 | arXiv listing, last 6 months | stylized facts simulator calibration misspecification | 0 | — |
+| P7-8 | OpenAlex from 2026-06-13 | misspecification simulation-based inference agent-based market model per-summary diagnostic benchmark | 117 (top 15) | 0 (HANK benchmark, Cournot ABM causal estimators, others off-topic) |
+
+**Verdict: unchanged, NOVEL — novelty medium-low to medium.** No paper from the last 6 months runs robust SBI on market ABMs or benchmarks per-summary localisation against ground-truth labels. The only new adjacent work, 2606.17098, benchmarks *whether* misspecification is detectable in X-ray spectra (per observation), not *which* summary is at fault, and has no market or robust-SBI arms. It can be cited in Gap as a detection-benchmark precedent outside finance.
+
+## Phase 7 format check
+| # | criterion | result | reason |
+|---|---|---|---|
+| 1 | Template, ≤2,800 words, Scores with weighted total | **pass** | All 12 template headings plus pitch/area/contribution/venues present; 2,799 words (`wc -w`) after trimming two notes (was 2,800, then 2,825 after the licence line); Scores table has the weighted total 25.0/37.5. |
+| 2 | ≥15 annotated, verified papers incl. closest 3–5 | **pass** | ~46 annotated entries across 6 sections; closest marked [closest]; all verified in the audit above. |
+| 3 | ≥8 queries, ≥3 sources, ≥2 last-6-months, traversal on 2 closest, comparison table, verdict | **pass** | 22 Phase 4 queries + 8 Phase 7 queries over arXiv, OpenAlex, WebSearch/SSRN, citation graph; 4 + 8 last-6-months; forward/backward on Stillman and DF-NPE (plus Dyer); closest-papers table; verdict. |
+| 4 | Every dataset link opened; cost and licence stated; WRDS flagged | **pass** | Yahoo (5 tickers) and Binance returned 200 today; FRED opened by the reviewer on 2026-12-13 (unreachable from this host today); cost (free), licences and "no [WRDS]" now stated in Data. |
+| 5 | All citations pass verification; no [unverified] used as evidence | **pass** | 65/65 ids and DOIs verified; the only [unverified] left is a compute estimate in review.md. |
+| 6 | Fresh review.md with Author response covering every required change | **pass** | All 3 ranked required changes (and each novelty/evaluation/feasibility point) have an "Accepted" response with the edit made. |
+| 7 | Timeline reaches a first submittable result for 2027 on one consumer GPU | **pass** | First AUROC table by M3; ICAIF 2027 (~Aug) submission in M7; ~1,000 CPU-h plus hours of GPU for flows. |

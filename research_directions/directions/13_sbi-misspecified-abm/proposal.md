@@ -6,7 +6,7 @@
 **Contribution type:** (c) evaluation/diagnostic methodology (a localisation benchmark with operational labels), with (f) an empirical audit. All estimators already exist. Per-summary criticism is RNPE's own selling point, so what is new is the *systematic, ground-truth-labelled comparison across mechanisms* and the market domain.
 
 **Target venues + 2027 deadlines:**
-- **ACM ICAIF 2027** (only primary target; Stillman et al. 2023 and Dyer et al.'s gradient-assisted calibration appeared there). 2027 TBA, expect ~early August 2027. The ICAIF 2026 deadline was 2 Aug, extended to 9 Aug 2026 (CFP mailing-list post found via search; icaif2026.org not opened).
+- **ACM ICAIF 2027** (only primary target; Stillman et al. 2023 and Dyer et al.'s gradient-assisted calibration appeared there). 2027 TBA, expect ~early August 2027. ICAIF 2026's deadline was 2 Aug, extended to 9 Aug (CFP mailing-list post; icaif2026.org not opened).
 - **Fallback:** KDD 2028 ADS cycle 1 (TBA, expect ~late July 2027) or a NeurIPS 2027 SBI/finance workshop. NeurIPS main track dropped (no method contribution).
 
 ## Problem & motivation
@@ -69,8 +69,8 @@ FMCPE/RoPE need labelled real (θ, x) pairs and are excluded.
 | **This work** | ✓ BH + Chiarella | ✓ S&P/indices + BTC/ETH | ✓ RNPE, RSNL, p-values, MMD gate | ✓ pre-registered | ✓ | ✓ within-window + GARCH-t/HAR reference |
 
 ## Data
-All public; no [WRDS] needed.
-- **S&P 500 daily:** FRED SP500 (https://fred.stlouisfed.org/series/SP500). The CSV **starts 2016-12-12** (checked by reviewer, 2026-12-13). Longer history (2000–2026) comes from the unofficial Yahoo chart API for ^GSPC (https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC, returned 200 on 2026-12-12). It can break without notice and its terms restrict redistribution, so it is **cached in month 1** and only code is released. Extra indices (^NDX, ^RUT, ^STOXX50E, ^N225) come from the same endpoint [unverified: to be checked when caching in M1].
+All public and free; no [WRDS] needed. Licences: FRED SP500 is S&P Dow Jones Indices data (personal use, no redistribution); Binance data under Binance's terms; code is Apache-2.0 (sbi) or MIT (rnpe, robust-sbi).
+- **S&P 500 daily:** FRED SP500 (https://fred.stlouisfed.org/series/SP500). The CSV **starts 2016-12-12** (checked by reviewer, 2026-12-13). Longer history (2000–2026) comes from the unofficial Yahoo chart API for ^GSPC (https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC, returned 200 on 2026-12-12). It can break without notice and its terms restrict redistribution, so it is **cached in month 1** and only code is released. Extra indices (^NDX, ^RUT, ^STOXX50E, ^N225) come from the same endpoint (all returned 200 on 2026-12-13).
 - **Crypto BTCUSDT/ETHUSDT:** Binance public data (https://data.binance.vision), free.
   - Spot daily and 1-second/1-minute klines and spot trades: checked OK.
   - Futures **bookTicker exists only ~2023-06 → 2024-03-30** (reviewer: 2023-06-01 and 2024-01-15 OK; 2020–22, 2024-03-31 onward and all of 2025 return 404). It is used only in the PGPS/ZI appendix, and no regime claims are made for spread summaries.
@@ -155,4 +155,4 @@ Skills: normalising flows and NPE; MCMC (NumPyro); SBC and coverage; posterior p
 | Time to first result | 4 | Localisation AUROC table on Brock–Hommes by ~M3. |
 | **Weighted total** | **3×2 + 3 + 4×1.5 + 4 + 2 + 4 = 25.0 / 37.5** | |
 
-Pre-review score: 26.0 → post-review: 25.0. Risk 3→2: the fingerprint may add nothing over plain p-values, and drift confounds real-data coverage; both are now tested but make a weaker paper likelier. Novelty stays 3 but narrower (benchmark + domain). Feasibility stays 4 only because of the scope cut; the original plan understated compute ~5–10×.
+Pre-review 26.0 → post-review 25.0: Risk 3→2 (plain p-values may suffice; drift confounds real-data coverage); Novelty 3 but narrower (benchmark + domain); Feasibility 4 only after the scope cut (original compute understated ~5–10×).
